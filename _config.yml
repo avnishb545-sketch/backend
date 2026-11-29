@@ -1,3 +1,16 @@
 theme: primer
 title: "Backend Development – UPES 2026"
 description: "Lab experiments, theory units, assignments and PBL project by Avnish Bhatt"
+
+# Tell Jekyll to skip these large/non-website folders so the build doesn't crash
+exclude:
+  - venv/
+  - .dist/
+  - node_modules/
+  - "**/__pycache__/"
+  - "**/*.pyc"
+  - "LAB/EXP1/node_modules/"
+  - "LAB/Exp15-Realtime-Chat-SocketIO/node_modules/"
+  - "LAB/NodeJS-Express-EJS/node_modules/"
+  - "LAB/MongoDB-Auth/node_modules/"
+  - "LAB/PostgreSQL/node_modules/"
