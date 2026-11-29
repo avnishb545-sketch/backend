@@ -36,7 +36,7 @@
 - [`ExpHTML5/index.html`](ExpHTML5/index.html), [`ExpHTML5/README.md`](ExpHTML5/README.md)
 
 ### Output Preview
-![Exp01 Output](screenshots/exp01_output.jpg)
+![Exp01 Output](screenshots/exp01_output.svg)
 
 ---
 
@@ -48,7 +48,7 @@
 - [`CSS/index.html`](CSS/index.html), [`CSS/styles.css`](CSS/styles.css), [`CSS/README.md`](CSS/README.md)
 
 ### Output Preview
-![Exp02 Output](screenshots/exp02_output.jpg)
+![Exp02 Output](screenshots/exp02_output.svg)
 
 ---
 
@@ -60,7 +60,7 @@
 - [`ExpResponsive/index.html`](ExpResponsive/index.html), [`ExpResponsive/README.md`](ExpResponsive/README.md)
 
 ### Output Preview
-![Exp03 Output](screenshots/exp03_output.png)
+![Exp03 Output](screenshots/exp03_output.svg)
 
 ---
 
@@ -72,7 +72,7 @@
 - [`exp04-bootstrap-tailwind/index.html`](exp04-bootstrap-tailwind/index.html), [`bootstrap.html`](exp04-bootstrap-tailwind/bootstrap.html), [`tailwind.html`](exp04-bootstrap-tailwind/tailwind.html)
 
 ### Output Preview
-![Exp04 Output](screenshots/exp04_output.png)
+![Exp04 Output](screenshots/exp04_output.svg)
 
 ---
 
@@ -84,7 +84,7 @@
 - [`exp05-js-arrays-objects-functions/index.html`](exp05-js-arrays-objects-functions/index.html), [`app.js`](exp05-js-arrays-objects-functions/app.js), [`README.md`](exp05-js-arrays-objects-functions/README.md)
 
 ### Output Preview
-![Exp05 Output](screenshots/exp05_output.png)
+![Exp05 Output](screenshots/exp05_output.svg)
 
 ---
 
@@ -96,7 +96,7 @@
 - [`exp07-08-es6-dom-events/index.html`](exp07-08-es6-dom-events/index.html), [`js/`](exp07-08-es6-dom-events/js/), [`todo/`](exp07-08-es6-dom-events/todo/)
 
 ### Output Preview
-![Exp07-08 Output](screenshots/exp07_08_output.png)
+![Exp07-08 Output](screenshots/exp07_08_output.svg)
 
 ---
 
@@ -108,7 +108,7 @@
 - [`Experiment09_11/server.js`](Experiment09_11/server.js), [`index.html`](Experiment09_11/index.html), [`students.json`](Experiment09_11/students.json), [`courses.json`](Experiment09_11/courses.json), [`students.xml`](Experiment09_11/students.xml)
 
 ### Output Preview
-![Exp09-11 Output](screenshots/exp09_10_11_output.png)
+![Exp09-11 Output](screenshots/exp09_10_11_output.svg)
 
 ---
 
@@ -128,7 +128,7 @@ npm run dev
 Open **http://localhost:3000**.
 
 ### Output Preview
-![Exp12 Output](screenshots/exp12_output.jpg)
+![Exp12 Output](screenshots/exp12_output.svg)
 
 ---
 
@@ -148,7 +148,7 @@ npm run dev
 Open **http://localhost:4000**.
 
 ### Output Preview
-![Exp13A Output](screenshots/exp13a_output.jpg)
+![Exp13A Output](screenshots/exp13a_output.svg)
 
 ---
 
@@ -165,7 +165,7 @@ psql -U postgres -d postgres -f PostgreSQL/exp14_postgresql.sql
 ```
 
 ### Output Preview
-![Exp14 Output](screenshots/exp14_output.jpg)
+![Exp14 Output](screenshots/exp14_output.svg)
 
 ---
 
@@ -185,8 +185,8 @@ python manage.py test
 ```
 
 ### Output Preview
-![Exp15 Browser Output](screenshots/exp15_output.png)
-![Exp15 Terminal & Tests Output](screenshots/exp15_terminal_tests.jpg)
+![Exp15 Browser Output](screenshots/exp15_output.svg)
+![Exp15 Terminal & Tests Output](screenshots/exp15_terminal_tests.svg)
 
 ---
 

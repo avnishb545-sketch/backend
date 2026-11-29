@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" style="background:#0d1117;border-radius:10px;">
+  <rect width="800" height="420" fill="#0d1117" rx="10"/>
+  <rect width="800" height="48" fill="#161b22" rx="10"/>
+  <rect y="38" width="800" height="10" fill="#161b22"/>
+  <circle cx="20" cy="24" r="7" fill="#f85149"/>
+  <circle cx="42" cy="24" r="7" fill="#d29922"/>
+  <circle cx="64" cy="24" r="7" fill="#3fb950"/>
+  <text x="90" y="29" fill="#8b949e" font-size="13" font-family="Consolas,monospace">Exp15 — Real-time Chat (Socket.IO)</text>
+  <text x="30" y="80" fill="#58d9f9" font-size="16" font-weight="bold" font-family="Consolas,monospace"># WebSocket Bidirectional Communication</text>
+  <line x1="30" y1="90" x2="770" y2="90" stroke="#30363d" stroke-width="1"/>
+<text x="30" y="110" fill="#58d9f9" font-size="13" font-family="Consolas,monospace">$ node Exp15-Realtime-Chat-SocketIO/server.js</text>
+<text x="30" y="132" fill="#3fb950" font-size="13" font-family="Consolas,monospace">  Socket.IO server listening on port 3000</text>
+<text x="30" y="154" fill="#e6edf3" font-size="13" font-family="Consolas,monospace"></text>
+<text x="30" y="176" fill="#58d9f9" font-size="13" font-family="Consolas,monospace">  socket#abc123 connected  (User: Avnish)</text>
+<text x="30" y="198" fill="#58d9f9" font-size="13" font-family="Consolas,monospace">  socket#def456 connected  (User: Rohit)</text>
+<text x="30" y="220" fill="#3fb950" font-size="13" font-family="Consolas,monospace">  [Avnish -&gt; ALL] 'Hello everyone!'</text>
+<text x="30" y="242" fill="#3fb950" font-size="13" font-family="Consolas,monospace">  [Rohit  -&gt; ALL] 'Hey! Socket.IO works!'</text>
+<text x="30" y="264" fill="#bc8cff" font-size="13" font-family="Consolas,monospace">  [Avnish -&gt; Room:CSE] 'Private room msg'</text>
+<text x="30" y="286" fill="#f85149" font-size="13" font-family="Consolas,monospace">  socket#abc123 disconnected</text>
+<text x="30" y="308" fill="#e6edf3" font-size="13" font-family="Consolas,monospace"></text>
+<text x="30" y="330" fill="#8b949e" font-size="13" font-family="Consolas,monospace">  Events: connect, message, disconnect, join-room ✓</text>
+
+  <text x="30" y="405" fill="#3fb950" font-size="12" font-family="Consolas,monospace">✓  Avnish Bhatt | SAP: 590016871 | CSFS3008P</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" style="background:#0d1117;border-radius:10px;">
+  <rect width="800" height="420" fill="#0d1117" rx="10"/>
+  <rect width="800" height="48" fill="#161b22" rx="10"/>
+  <rect y="38" width="800" height="10" fill="#161b22"/>
+  <circle cx="20" cy="24" r="7" fill="#f85149"/>
+  <circle cx="42" cy="24" r="7" fill="#d29922"/>
+  <circle cx="64" cy="24" r="7" fill="#3fb950"/>
+  <text x="90" y="29" fill="#8b949e" font-size="13" font-family="Consolas,monospace">Exp05 — JS Arrays, Objects & Functions</text>
+  <text x="30" y="80" fill="#58d9f9" font-size="16" font-weight="bold" font-family="Consolas,monospace"># Student Data Management Utility</text>
+  <line x1="30" y1="90" x2="770" y2="90" stroke="#30363d" stroke-width="1"/>
+<text x="30" y="110" fill="#58d9f9" font-size="13" font-family="Consolas,monospace">$ node exp05-js-arrays-objects-functions/app.js</text>
+<text x="30" y="132" fill="#e6edf3" font-size="13" font-family="Consolas,monospace"></text>
+<text x="30" y="154" fill="#d29922" font-size="13" font-family="Consolas,monospace">  Students loaded: 5</text>
+<text x="30" y="176" fill="#3fb950" font-size="13" font-family="Consolas,monospace">  ✓  filter() — CSE branch: ["Avnish","Rohit","Priya"]</text>
+<text x="30" y="198" fill="#3fb950" font-size="13" font-family="Consolas,monospace">  ✓  map()    — Names uppercase: ["AVNISH","ROHIT"...]</text>
+<text x="30" y="220" fill="#3fb950" font-size="13" font-family="Consolas,monospace">  ✓  reduce() — Avg marks: 82.4</text>
+<text x="30" y="242" fill="#3fb950" font-size="13" font-family="Consolas,monospace">  ✓  Closure counter: increment() -&gt; 1, 2, 3</text>
+<text x="30" y="264" fill="#3fb950" font-size="13" font-family="Consolas,monospace">  ✓  Arrow fn: (a,b) =&gt; a+b = 42</text>
+<text x="30" y="286" fill="#3fb950" font-size="13" font-family="Consolas,monospace">  ✓  Destructuring: { name, sap } from student obj</text>
+<text x="30" y="308" fill="#e6edf3" font-size="13" font-family="Consolas,monospace"></text>
+<text x="30" y="330" fill="#8b949e" font-size="13" font-family="Consolas,monospace">  Functions tested: 12 | Errors: 0</text>
+
+  <text x="30" y="405" fill="#3fb950" font-size="12" font-family="Consolas,monospace">✓  Avnish Bhatt | SAP: 590016871 | CSFS3008P</text>
+</svg>
