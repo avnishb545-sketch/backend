@@ -2,152 +2,227 @@
 
 **Student:** Avnish Bhatt ([@avnishb545-sketch](https://github.com/avnishb545-sketch))  
 **SAP / Roll No:** 590016871  
-**Course:** Backend Development Laboratory (`CSFS3008P`) | UPES, Dehradun  
-**Navigation:** [Course Home](../) | [Theory Coursework](../Theory/) | [PBL Task](../PBL/DockerAPI/)
+**Institution:** UPES, Dehradun  
+**Course Reference:** [UPES SoCS Backend Development Lab Manual](https://upessocs.github.io/#d=/Lectures/Backend%20Development/Lab&f=list.txt)  
+**Final Report:** [Backend Development — Final Laboratory Report](LAB_FINAL_REPORT.md)
 
 ---
 
 ## Experiment Index
 
-| # | Experiment | Directory | Webpage / Docs | How to Run | Core Concepts |
-|---|---|---|---|---|---|
-| **01** | [HTML5 Elements](#exp-01--all-html5-elements) | `ExpHTML5/` | [Open Webpage](ExpHTML5/) · [Docs](ExpHTML5/README.md) | Open `index.html` in browser | Semantic markup, forms, Canvas, SVG, native dialog & media |
-| **02** | [CSS Types and Selectors](#exp-02--cascading-style-sheets) | `CSS/` | [Open Webpage](CSS/) · [Docs](CSS/README.md) | Open `index.html` in browser | Specificity order, Flexbox, Grid, keyframe animations, variables |
-| **03** | [Responsive Web Design](#exp-03--responsive-web-page) | `ExpResponsive/` | [Open Webpage](ExpResponsive/) · [Docs](ExpResponsive/README.md) | Open `index.html` in browser | Media queries, `clamp()` fluid scaling, responsive mobile drawer |
-| **04 (UI)** | [Bootstrap & Tailwind CSS](#exp-04-ui--responsive-web-pages-with-bootstrap-and-tailwind-css) | `exp04-bootstrap-tailwind/` | [Open Webpage](exp04-bootstrap-tailwind/) · [Docs](exp04-bootstrap-tailwind/README.md) | Open `index.html` in browser | Component-first vs utility-first CSS, breakpoints |
-| **04 (BE)** | [Express Middleware](#exp-04-be--express-middleware) | `Exp04-Middleware/` | [View Docs](Exp04-Middleware/) | `npm install && node app.js` | Request logging, custom auth guards, body parsing, error handler |
-| **05 (JS)** | [JS Arrays, Objects & Functions](#exp-05-js--javascript-arrays-objects-and-functions) | `exp05-js-arrays-objects-functions/` | [Open Webpage](exp05-js-arrays-objects-functions/) · [Docs](exp05-js-arrays-objects-functions/README.md) | Open `index.html` or `node tests.js` | Array methods, destructuring, closures, Student Data Manager |
-| **05 (BE)** | [EJS Templating Engine](#exp-05-be--ejs-templating-engine) | `Exp05-EJS-Templating/` | [View Docs](Exp05-EJS-Templating/) | `npm install && npm run dev` | Server-side rendering, loops, conditionals, form processing |
-| **07 & 08 (JS)** | [ES6, DOM Manipulation & Events](#exp-07--08-js--es6-dom-manipulation-and-event-handling) | `exp07-08-es6-dom-events/` | [Open Webpage](exp07-08-es6-dom-events/) · [To-Do App](exp07-08-es6-dom-events/todo/) | Live Server or `node tests.js` | ES6 classes/modules, `async`/`await`, DOM updates, delegation |
-| **07 & 08 (API)** | [RESTful API & JWT Auth](#exp-07--08-api--restful-api-and-jwt-authentication) | `Exp07-REST-API-and-Auth/` | [View Docs](Exp07-REST-API-and-Auth/) | `npm install && npm run dev` | Books CRUD, `bcryptjs` hashing, JWT Bearer tokens |
-| **09–11 (AJAX)** | [AJAX, XML, JSON, jQuery & Node API](#exp-09-10--11-ajax--ajax-xml-json-jquery--nodejs-api-integration) | `Experiment09_11/` | [Open Webpage](Experiment09_11/) · [Docs](Experiment09_11/README.md) | `node server.js` or Live Server | `fetch`, `DOMParser` XML, `$.ajax`, `/api/students` & `/api/courses` |
-| **09–11 (Sec)** | [Security, Rate Limiting & Docker](#exp-09-10--11-sec--security-rate-limiting-and-deployment) | `Exp09-11-Security-RateLimit-Deploy/` | [View Docs](Exp09-11-Security-RateLimit-Deploy/) | `npm install && npm run dev` | Helmet headers, CORS allowlists, `express-rate-limit`, Docker |
-| **12** | [Node.js, Express and EJS](#exp-12--nodejs-express-and-ejs) | `NodeJS-Express-EJS/` | [View Docs](NodeJS-Express-EJS/) | `npm install && npm run dev` | Route params, query strings, static asset serving, custom 404 |
-| **13A** | [MongoDB Authentication System](#exp-13a--mongodb-and-express-authentication) | `MongoDB-Auth/` | [View Docs](MongoDB-Auth/) | `npm install && npm run dev` | Mongoose models, session storage, protected `/dashboard` |
-| **14** | [PostgreSQL Relational Database](#exp-14--postgresql-relational-database) | `PostgreSQL/` | [View Docs](PostgreSQL/) | Execute script in `psql` | DDL constraints, SQL CRUD, aggregations, B-tree indexes |
-| **15 (Django)** | [Django To-Do Application](#exp-15-django--django-to-do-application) | `django_todo_app/` | [View Docs](django_todo_app/) | `python manage.py runserver` | Django MVT, `Task` model CRUD, static files, modular partials |
-| **15 (Socket)** | [Real-time Chat with Socket.IO](#exp-15-socket--real-time-chat-with-socketio) | `Exp15-Realtime-Chat-SocketIO/` | [View Docs](Exp15-Realtime-Chat-SocketIO/) | `npm install && npm run dev` | WebSocket bidirectional events, broadcast, live user tracking |
-| **CMS** | [Content Management System](#cms--content-management-system-nodejs-express-mongodb--ejs) | `EXP1/` | [View Docs](EXP1/) | `npm install && node app.js` | Express 5 routing, EJS SSR, MongoDB CRUD (`cms_lab`) |
+| # | Experiment | Directory | How to Run | Core Concepts |
+|---|---|---|---|---|
+| **01** | [HTML5 Elements](#exp-01--html5-elements) | `ExpHTML5/` | Open `index.html` in browser | Semantic markup, forms, Canvas, SVG, native audio/video |
+| **02** | [CSS Types and Selectors](#exp-02--css-types-and-selectors) | `CSS/` | Open `index.html` in browser | Inline, internal, external, `@import`, and print stylesheets |
+| **03** | [Responsive Web Design](#exp-03--responsive-web-design) | `ExpResponsive/` | Open `index.html` in browser | Mobile-first breakpoints, fluid sizing, CSS Grid, nav toggle |
+| **04** | [Bootstrap vs Tailwind CSS](#exp-04--bootstrap-vs-tailwind-css) | `exp04-bootstrap-tailwind/` | Open `index.html` in browser | Component-based vs utility-first CSS comparison |
+| **05** | [JavaScript Fundamentals & Library](#exp-05--javascript-fundamentals--library) | `exp05-js-arrays-objects-functions/` | Open `index.html` in browser | Arrays, objects, functions, reusable JS utility library |
+| **07 & 08** | [ES6 Modules & DOM Events](#exp-07--08--es6-modules--dom-events) | `exp07-08-es6-dom-events/` | Open `index.html` / `node es6-demo.mjs` | ES6 `import`/`export`, classes, DOM event listeners |
+| **09–11** | [AJAX, XML, JSON & Node HTTP Server](#exp-0911--ajax-xml-json--node-http-server) | `Experiment09_11/` | `node server.js` | Fetch API, jQuery `$.ajax`, XML `DOMParser`, Node HTTP API |
+| **12** | [Node.js, Express and EJS](#exp-12--nodejs-express-and-ejs) | `NodeJS-Express-EJS/` | `npm install && npm run dev` | Route parameters, query strings, static assets, custom 404 |
+| **13A** | [MongoDB Authentication System](#exp-13a--mongodb-authentication-system) | `MongoDB-Auth/` | `npm install && npm run dev` | Mongoose schema models, session storage, protected dashboard |
+| **14** | [PostgreSQL Relational Database](#exp-14--postgresql-relational-database) | `PostgreSQL/` | Execute script in `psql` | DDL constraints, SQL CRUD operations, aggregations, B-Tree indexes |
+| **15** | [Django To-Do Application](#exp-15--django-to-do-application) | `django_todo_app/` | `python manage.py runserver` | Django MTV, SQLite ORM, partial templates, unit tests |
+| **CMS** | [CMS Lab (Express, EJS, MongoDB & Docker)](#cms--content-management-system) | `cms-lab/` | `npm install && npm start` | Full blog CRUD (create, read, edit, delete), Docker persistence |
+| **Bonus** | [Real-time Chat – Socket.IO](#bonus--real-time-chat--socketio) | `Exp15-Realtime-Chat-SocketIO/` | `npm install && node server.js` | WebSockets, event broadcasting, live client presence |
 
 ---
 
-## Exp 01 – All HTML5 Elements
+## Exp 01 – HTML5 Elements
 
-**Course Outcome:** CO2 – Create and build web pages and applications  
-**Overview:** Comprehensive demonstration of semantic landmarks (`header`, `nav`, `main`, `article`, `aside`, `footer`), HTML5 form inputs (`date`, `datetime-local`, `color`, `range`, `datalist`), Canvas 2D drawing, SVG graphics, and native `<dialog>`, `<details>`, `<template>` tags.  
-- [Open Interactive Webpage](ExpHTML5/) | [Documentation](ExpHTML5/README.md)
+**Overview:** A comprehensive demonstration of core HTML5 elements without third-party frameworks, showcasing semantic layout containers, form validation controls, native audio/video, Canvas 2D drawing, and SVG graphics.
 
----
+### Files
+- [`ExpHTML5/index.html`](ExpHTML5/index.html), [`ExpHTML5/README.md`](ExpHTML5/README.md)
 
-## Exp 02 – Cascading Style Sheets
-
-**Course Outcome:** CO2 – Create and build web pages and applications  
-**Overview:** Explores CSS cascading precedence (`Inline > ID > Class > Element`), Box Model visualization, 1D Flexbox vs 2D CSS Grid layouts, transitions, keyframe animations, and `:root` theme switching.  
-- [Open Interactive Webpage](CSS/) | [Stylesheet](CSS/styles.css) | [Documentation](CSS/README.md)
+### Output Preview
+![Exp01 Output](screenshots/exp01_output.jpg)
 
 ---
 
-## Exp 03 – Responsive Web Page
+## Exp 02 – CSS Types and Selectors
 
-**Course Outcome:** CO2 – Create and build web pages and applications  
-**Overview:** Mobile-first responsive landing page built with CSS media queries (`480px`, `768px`, `1024px`), fluid `clamp()` typography, `repeat(auto-fit, minmax(260px, 1fr))` Grid cards, and an accessible mobile drawer toggle.  
-- [Open Interactive Webpage](ExpResponsive/) | [Documentation](ExpResponsive/README.md)
+**Overview:** Demonstrates all CSS inclusion methods (inline, internal, external, `@import`, and print stylesheets), selector specificity, Box Model mechanics, Flexbox, and CSS Grid.
 
----
+### Files
+- [`CSS/index.html`](CSS/index.html), [`CSS/styles.css`](CSS/styles.css), [`CSS/README.md`](CSS/README.md)
 
-## Exp 04 (UI) – Responsive Web Pages with Bootstrap and Tailwind CSS
-
-**Overview:** Builds the **NovaGrid Studio** landing page in both **Bootstrap 5.3** and **Tailwind CSS** to compare component-first vs utility-first workflows and breakpoints.  
-- [Launcher & Class Mapping (`exp04-bootstrap-tailwind/`)](exp04-bootstrap-tailwind/) · [Bootstrap Version](exp04-bootstrap-tailwind/bootstrap.html) · [Tailwind Version](exp04-bootstrap-tailwind/tailwind.html) · [Docs](exp04-bootstrap-tailwind/README.md)
+### Output Preview
+![Exp02 Output](screenshots/exp02_output.jpg)
 
 ---
 
-## Exp 04 (BE) – Express Middleware
+## Exp 03 – Responsive Web Design
 
-**Overview:** Implements Express.js request logging, JSON/URL-encoded body parsing, custom `x-auth-token` route authentication guards, and a 4-parameter error handler `(err, req, res, next)` on port `3004`.  
-- [Documentation](Exp04-Middleware/) · [`app.js`](Exp04-Middleware/app.js)
+**Overview:** A standalone responsive landing page built with pure HTML5 and CSS3 using mobile-first breakpoints, fluid sizing, CSS Grid (`auto-fit`), and a responsive navigation menu.
 
----
+### Files
+- [`ExpResponsive/index.html`](ExpResponsive/index.html), [`ExpResponsive/README.md`](ExpResponsive/README.md)
 
-## Exp 05 (JS) – JavaScript Arrays, Objects, and Functions
-
-**Course Outcome:** CO2 – Create and build web pages and applications  
-**Overview:** Interactive web application and modular Node.js scripts covering array methods, object destructuring/optional chaining, closures, and a validated Student Data Management Utility (`createDataManager`).  
-- [Open Interactive Web App](exp05-js-arrays-objects-functions/) · [Docs](exp05-js-arrays-objects-functions/README.md) · Run `node tests.js`
+### Output Preview
+![Exp03 Output](screenshots/exp03_output.png)
 
 ---
 
-## Exp 05 (BE) – EJS Templating Engine
+## Exp 04 – Bootstrap vs Tailwind CSS
 
-**Overview:** Dynamic server-side rendering (SSR) using Express and EJS views (`index.ejs`, `students.ejs`, `student-detail.ejs`, `form.ejs`, `404.ejs`) on port `3005`.  
-- [Documentation](Exp05-EJS-Templating/) · [`app.js`](Exp05-EJS-Templating/app.js)
+**Overview:** Side-by-side comparison of component-based CSS (Bootstrap) and utility-first CSS (Tailwind CSS) across responsive grids, cards, forms, and navigation components.
 
----
+### Files
+- [`exp04-bootstrap-tailwind/index.html`](exp04-bootstrap-tailwind/index.html), [`bootstrap.html`](exp04-bootstrap-tailwind/bootstrap.html), [`tailwind.html`](exp04-bootstrap-tailwind/tailwind.html)
 
-## Exp 07 & 08 (JS) – ES6, DOM Manipulation, and Event Handling
-
-**Overview:** Interactive Lab Hub demonstrating ES6 classes/modules, `async`/`await`, DOM manipulation, event delegation, and a standalone ES6 To-Do List app.  
-- [Open Lab Hub](exp07-08-es6-dom-events/) · [Open ES6 To-Do App](exp07-08-es6-dom-events/todo/) · [Docs](exp07-08-es6-dom-events/README.md)
+### Output Preview
+![Exp04 Output](screenshots/exp04_output.png)
 
 ---
 
-## Exp 07 & 08 (API) – RESTful API and JWT Authentication
+## Exp 05 – JavaScript Fundamentals & Library
 
-**Overview:** Books catalog REST API (`/api/books`, `/api/books/:id`) paired with `bcryptjs` password hashing and JWT Bearer token authentication (`/auth/login`, `/auth/me`) on port `3007`.  
-- [Documentation & Route Table](Exp07-REST-API-and-Auth/) · [`server.js`](Exp07-REST-API-and-Auth/server.js)
+**Overview:** Explores JavaScript arrays, objects, functions, DOM interaction, and modular script organization with a reusable Student Data Management utility.
 
----
+### Files
+- [`exp05-js-arrays-objects-functions/index.html`](exp05-js-arrays-objects-functions/index.html), [`app.js`](exp05-js-arrays-objects-functions/app.js), [`README.md`](exp05-js-arrays-objects-functions/README.md)
 
-## Exp 09, 10 & 11 (AJAX) – AJAX, XML, JSON, jQuery & Node.js API Integration
-
-**Overview:** Interactive Student & Course Directory built with `Fetch API`, `DOMParser` XML parsing, `jQuery $.ajax`, and a zero-dependency Node.js HTTP server exposing `/api/students` and `/api/courses`.  
-- [Open Webpage](Experiment09_11/) · [Docs](Experiment09_11/README.md)
+### Output Preview
+![Exp05 Output](screenshots/exp05_output.png)
 
 ---
 
-## Exp 09, 10 & 11 (Sec) – Security, Rate Limiting and Deployment
+## Exp 07 & 08 – ES6 Modules & DOM Events
 
-**Overview:** Production-hardened Express API using `dotenv`, `helmet`, `cors`, multi-tier `express-rate-limit`, `/health` probe, `Dockerfile`, and `docker-compose.yml` on port `3009`.  
-- [Documentation](Exp09-11-Security-RateLimit-Deploy/) · [`server.js`](Exp09-11-Security-RateLimit-Deploy/server.js)
+**Overview:** Demonstrates ES6 `import`/`export` modules, classes, arrow functions, array methods, and DOM event propagation through an interactive ES6 To-Do app and DOM events playground.
+
+### Files
+- [`exp07-08-es6-dom-events/index.html`](exp07-08-es6-dom-events/index.html), [`js/`](exp07-08-es6-dom-events/js/), [`todo/`](exp07-08-es6-dom-events/todo/)
+
+### Output Preview
+![Exp07-08 Output](screenshots/exp07_08_output.png)
+
+---
+
+## Exp 09–11 – AJAX, XML, JSON & Node HTTP Server
+
+**Overview:** Demonstrates asynchronous client-server communication using Fetch API, jQuery `$.ajax`, `DOMParser` for XML, JSON datasets, and a custom Node.js `http` server serving `/api/students` & `/api/courses`.
+
+### Files
+- [`Experiment09_11/server.js`](Experiment09_11/server.js), [`index.html`](Experiment09_11/index.html), [`students.json`](Experiment09_11/students.json), [`courses.json`](Experiment09_11/courses.json), [`students.xml`](Experiment09_11/students.xml)
+
+### Output Preview
+![Exp09-11 Output](screenshots/exp09_10_11_output.png)
 
 ---
 
 ## Exp 12 – Node.js, Express and EJS
 
-**Overview:** Foundation Express + EJS application covering route parameters (`/users/:username`), query string filtering (`?q=`), `POST` body parsing, static assets, and custom `404` pages on port `3000`.  
-- [Documentation](NodeJS-Express-EJS/) · [`app.js`](NodeJS-Express-EJS/app.js)
+**Overview:** Foundation Express backend demonstrating route parameters, query strings, form payload parsing, static asset serving, custom 404 handling, and EJS template rendering.
+
+### Files
+- [`NodeJS-Express-EJS/app.js`](NodeJS-Express-EJS/app.js) | [`views/`](NodeJS-Express-EJS/views/) | [`README.md`](NodeJS-Express-EJS/README.md)
+
+### How to Run
+```bash
+cd NodeJS-Express-EJS
+npm install
+npm run dev
+```
+Open **http://localhost:3000**.
+
+### Output Preview
+![Exp12 Output](screenshots/exp12_output.jpg)
 
 ---
 
-## Exp 13A – MongoDB and Express Authentication
+## Exp 13A – MongoDB Authentication System
 
-**Overview:** Persistent authentication service using Express, Mongoose, 10-round `bcryptjs` pre-save hashing, `express-session`, password projection exclusion (`select: false`), and `/dashboard` protection on port `4000`.  
-- [Documentation](MongoDB-Auth/) · [`server.js`](MongoDB-Auth/server.js)
+**Overview:** Persistent user authentication service built on Express, Mongoose, and MongoDB featuring bcrypt password hashing, session management, protected dashboard access, and password field exclusions.
+
+### Files
+- [`MongoDB-Auth/server.js`](MongoDB-Auth/server.js) | [`MongoDB-Auth/package.json`](MongoDB-Auth/package.json)
+
+### How to Run
+```bash
+cd MongoDB-Auth
+npm install
+npm run dev
+```
+Open **http://localhost:4000**.
+
+### Output Preview
+![Exp13A Output](screenshots/exp13a_output.jpg)
 
 ---
 
 ## Exp 14 – PostgreSQL Relational Database
 
-**Overview:** PostgreSQL schema with `PRIMARY KEY`, `UNIQUE`, `FOREIGN KEY`, and `CHECK` constraints, B-tree indexing, `GROUP BY` aggregations, and `CASE` grade expressions.  
-- [Documentation](PostgreSQL/) · [`exp14_postgresql.sql`](PostgreSQL/exp14_postgresql.sql)
+**Overview:** Relational database management using PostgreSQL covering DDL constraints, SQL CRUD operations, grouped aggregations, conditional `CASE` evaluation, and B-Tree indexing.
+
+### Files
+- [`PostgreSQL/exp14_postgresql.sql`](PostgreSQL/exp14_postgresql.sql)
+
+### How to Run
+```bash
+psql -U postgres -d postgres -f PostgreSQL/exp14_postgresql.sql
+```
+
+### Output Preview
+![Exp14 Output](screenshots/exp14_output.jpg)
 
 ---
 
-## Exp 15 (Django) – Django To-Do Application
+## Exp 15 – Django To-Do Application
 
-**Overview:** Full-stack Django To-Do web application using SQLite, modular templates, static CSS/JS/logo assets, Django Admin integration, and full task CRUD.  
-- [Full Project Documentation](django_todo_app/) · [`todo/models.py`](django_todo_app/todo/models.py)
+**Overview:** Full-stack Django To-Do web application implementing MTV architecture, SQLite ORM persistence, reusable partial templates, task toggling/deletion, and automated Django unit tests.
+
+### Files
+- [`django_todo_app/manage.py`](django_todo_app/manage.py), [`todo/`](django_todo_app/todo/), [`todo_project/`](django_todo_app/todo_project/)
+
+### How to Run
+```bash
+cd django_todo_app
+python manage.py migrate
+python manage.py runserver
+python manage.py test
+```
+
+### Output Preview
+![Exp15 Browser Output](screenshots/exp15_output.png)
+![Exp15 Terminal & Tests Output](screenshots/exp15_terminal_tests.jpg)
 
 ---
 
-## Exp 15 (Socket) – Real-time Chat with Socket.IO
+## CMS – Content Management System
 
-**Overview:** Full-duplex WebSocket chat server built with Express and Socket.IO supporting live online user tracking, join/leave presence notifications, and broadcast chat on port `3015`.  
-- [Documentation](Exp15-Realtime-Chat-SocketIO/) · [`server.js`](Exp15-Realtime-Chat-SocketIO/server.js)
+**Overview:** A full-CRUD blog Content Management System built with Node.js, Express, EJS templates, and MongoDB (with automatic JSON file persistence fallback and Docker containerization). Supports creating, listing, viewing, editing, and deleting posts.
+
+### Files
+- [`cms-lab/app.js`](cms-lab/app.js) | [`Dockerfile`](cms-lab/Dockerfile) | [`docker-compose.yml`](cms-lab/docker-compose.yml) | [`cms-lab/README.md`](cms-lab/README.md)
+
+### How to Run
+```bash
+cd cms-lab
+npm install && npm start
+# Or with Docker:
+docker compose up --build
+```
+
+### Output Preview
+![CMS Home Posts](cms-lab/screenshots/01_cms_home_posts_list.png)
+![CMS Create Post](cms-lab/screenshots/02_cms_create_new_post.png)
+![CMS Post Details](cms-lab/screenshots/03_cms_post_detail_vscode.png)
 
 ---
 
-## CMS – Content Management System (Node.js, Express, MongoDB & EJS)
+## Bonus – Real-time Chat – Socket.IO
 
-**Overview:** Server-side rendered **MyCMS** built with Express 5, the official `mongodb` Node.js driver, and EJS templates connected to `mongodb://127.0.0.1:27017` (`cms_lab` database).  
-- [Full Project Documentation](EXP1/) · [`app.js`](EXP1/app.js)
+**Overview:** Real-time multi-user chat application using Node.js and Socket.IO demonstrating WebSocket event broadcasting and live client presence tracking.
+
+### Files
+- [`Exp15-Realtime-Chat-SocketIO/server.js`](Exp15-Realtime-Chat-SocketIO/server.js), [`public/`](Exp15-Realtime-Chat-SocketIO/public/), [`README.md`](Exp15-Realtime-Chat-SocketIO/README.md)
+
+### How to Run
+```bash
+cd Exp15-Realtime-Chat-SocketIO
+npm install
+node server.js
+```
+Open **http://localhost:3000**.
