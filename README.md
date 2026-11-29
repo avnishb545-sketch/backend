@@ -64,6 +64,8 @@ A server-side rendered Content Management System (**MyCMS**) built with **Node.j
 - `GET /`: Lists stored entries sorted by `createdAt` descending.
 - `GET /new` and `POST /posts`: Form interface and persistence for titled entries with author metadata.
 - `GET /posts/:id`: Detailed view querying documents via BSON `ObjectId` with `404` fallback.
+- `GET /posts/:id/edit` and `POST /posts/:id/edit`: Edit and update existing entries.
+- `POST /posts/:id/delete`: Delete an entry from the database.
 
 Open the [CMS Project Page](LAB/EXP1/) for route tables, directory layout, and setup steps.
 
@@ -80,7 +82,11 @@ Open the [CMS Project Page](LAB/EXP1/) for route tables, directory layout, and s
 
 **PBL Assignment – DockerAPI (Containerized FastAPI Service)**
 
-A containerized Student Management API built with FastAPI, tested automatically with `pytest`, and wired with a GitHub Actions CI pipeline ([`.github/workflows/ci.yml`](https://github.com/avnishb545-sketch/backend/blob/main/.github/workflows/ci.yml)).
+A containerized Student Management API built with FastAPI, tested automatically with `pytest`, and deployed through a GitHub Actions CI/CD pipeline to Docker Hub.
+
+- **Repository:** [avnishb545-sketch/backend – PBL/DockerAPI](https://github.com/avnishb545-sketch/backend/tree/main/PBL/DockerAPI)
+- **Docker Hub Image:** `avnishb545/student-api`
+- **Live Hosted URL:** [Student Management API](https://avnishb545-sketch.github.io/backend/PBL/)
 
 ### What Was Implemented
 
@@ -98,4 +104,5 @@ A containerized Student Management API built with FastAPI, tested automatically 
 - **Backend:** Node.js, Express.js, Python, FastAPI, Django, Socket.IO
 - **Templating:** EJS, Django Templates
 - **Databases:** MongoDB, PostgreSQL, SQLite
-- **DevOps & Security:** Docker, Docker Compose, GitHub Actions, Helmet, CORS, Rate Limiting, JWT, bcrypt
+- **Auth & Security:** Sessions, Cookies, JWT, bcrypt, RBAC, Helmet, CORS, Rate Limiting
+- **DevOps:** Docker, Docker Compose, GitHub Actions
