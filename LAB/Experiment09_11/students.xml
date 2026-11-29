@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<students>
+    <student id="101">
+        <name>Aarav Sharma</name>
+        <course>B.Tech CSE</course>
+        <email>aarav.sharma@college.edu</email>
+        <semester>4</semester>
+    </student>
+    <student id="102">
+        <name>Meera Nair</name>
+        <course>B.Tech IT</course>
+        <email>meera.nair@college.edu</email>
+        <semester>4</semester>
+    </student>
+    <student id="103">
+        <name>Kabir Mehta</name>
+        <course>B.Tech CSE</course>
+        <email>kabir.mehta@college.edu</email>
+        <semester>6</semester>
+    </student>
+    <student id="104">
+        <name>Diya Patel</name>
+        <course>B.Tech ECE</course>
+        <email>diya.patel@college.edu</email>
+        <semester>4</semester>
+    </student>
+    <student id="105">
+        <name>Rohan Verma</name>
+        <course>B.Tech IT</course>
+        <email>rohan.verma@college.edu</email>
+        <semester>6</semester>
+    </student>
+</students>

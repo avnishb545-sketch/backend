@@ -1,0 +1,31 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Add New Task — Django Exp 15{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <h1>Add a New Task</h1>
+    <a class="btn" href="{% url 'task_list' %}">&larr; Back to List</a>
+  </div>
+
+  <form method="post" class="form-stack">
+    {% csrf_token %}
+    {% if error %}
+      <div class="error-box">{{ error }}</div>
+    {% endif %}
+    <label for="titleInput"><strong>Task Title</strong></label>
+    <input
+      id="titleInput"
+      type="text"
+      name="title"
+      placeholder="e.g. Complete Experiment 15 Django Migrations"
+      maxlength="200"
+      required
+    />
+    <div>
+      <button type="submit" class="btn btn-primary">Add Task</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

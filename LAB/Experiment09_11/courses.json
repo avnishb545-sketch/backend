@@ -1,0 +1,44 @@
+{
+  "courses": [
+    {
+      "code": "CSFS3008P",
+      "title": "Backend Development Laboratory",
+      "department": "CSE",
+      "credits": 2,
+      "semester": 4,
+      "instructor": "Prof. A. Kulkarni"
+    },
+    {
+      "code": "CS3001",
+      "title": "Database Management Systems",
+      "department": "CSE",
+      "credits": 4,
+      "semester": 4,
+      "instructor": "Dr. S. Deshmukh"
+    },
+    {
+      "code": "IT3004",
+      "title": "Web Technologies & REST APIs",
+      "department": "IT",
+      "credits": 3,
+      "semester": 4,
+      "instructor": "Prof. R. Iyer"
+    },
+    {
+      "code": "CS3012",
+      "title": "Operating Systems",
+      "department": "CSE",
+      "credits": 4,
+      "semester": 4,
+      "instructor": "Dr. N. Joshi"
+    },
+    {
+      "code": "EC3007",
+      "title": "Computer Networks",
+      "department": "ECE",
+      "credits": 3,
+      "semester": 6,
+      "instructor": "Prof. P. Menon"
+    }
+  ]
+}

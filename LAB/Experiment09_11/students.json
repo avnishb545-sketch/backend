@@ -1,0 +1,39 @@
+{
+  "students": [
+    {
+      "id": 101,
+      "name": "Aarav Sharma",
+      "course": "B.Tech CSE",
+      "email": "aarav.sharma@college.edu",
+      "semester": 4
+    },
+    {
+      "id": 102,
+      "name": "Meera Nair",
+      "course": "B.Tech IT",
+      "email": "meera.nair@college.edu",
+      "semester": 4
+    },
+    {
+      "id": 103,
+      "name": "Kabir Mehta",
+      "course": "B.Tech CSE",
+      "email": "kabir.mehta@college.edu",
+      "semester": 6
+    },
+    {
+      "id": 104,
+      "name": "Diya Patel",
+      "course": "B.Tech ECE",
+      "email": "diya.patel@college.edu",
+      "semester": 4
+    },
+    {
+      "id": 105,
+      "name": "Rohan Verma",
+      "course": "B.Tech IT",
+      "email": "rohan.verma@college.edu",
+      "semester": 6
+    }
+  ]
+}

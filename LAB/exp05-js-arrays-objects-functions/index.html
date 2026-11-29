@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Experiment 05 — JavaScript Arrays, Objects &amp; Functions</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <span class="meta-pill">Unit II &bull; Course Outcome: CO2 &bull; Bloom's Level: Apply</span>
+      <h1>Lab Experiment 05: JavaScript Arrays, Objects &amp; Functions</h1>
+      <p>
+        Interactive lab runner demonstrating core JavaScript data structures and functions, paired with the PBL Student Data Management Utility.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item"><span>Lecture / Lab</span>Exp 05</div>
+        <div class="meta-item"><span>Skills Developed</span>JS Programming, Data Structures, Functions</div>
+        <div class="meta-item"><span>Applications</span>Web Data Handling, API Processing, UI Logic</div>
+        <div class="meta-item"><span>PBL Activity</span>Data Management Utility (Arrays &amp; Objects)</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Section 1: Core Programs Runner -->
+    <section class="panel" aria-labelledby="programsHeading">
+      <div class="panel-header">
+        <div>
+          <h2 id="programsHeading">Core Demonstration Programs</h2>
+          <p class="subtitle">Execute the standalone JavaScript modules for Arrays, Objects, and Functions.</p>
+        </div>
+        <div class="tab-group">
+          <button type="button" class="btn btn-primary" data-program="arrays">1. Arrays</button>
+          <button type="button" class="btn" data-program="objects">2. Objects</button>
+          <button type="button" class="btn" data-program="functions">3. Functions</button>
+          <button type="button" class="btn" data-program="all">Run All</button>
+        </div>
+      </div>
+      <pre id="consoleOutput" class="console-box" aria-live="polite"></pre>
+    </section>
+
+    <!-- Section 2: PBL Activity -->
+    <section class="panel" aria-labelledby="pblHeading">
+      <div class="panel-header">
+        <div>
+          <h2 id="pblHeading">PBL Activity: Student Data Management Utility</h2>
+          <p class="subtitle">Manage an array of student objects with validation, search, filtering, sorting, and live <code>reduce()</code> analytics.</p>
+        </div>
+        <button type="button" id="resetDataBtn" class="btn">Reset Sample Data</button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Students</div>
+          <div id="kpiTotal" class="kpi-value">0</div>
+          <div class="kpi-sub">Active array records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Average Marks</div>
+          <div id="kpiAverage" class="kpi-value">—</div>
+          <div class="kpi-sub">Computed via reduce()</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Highest Score</div>
+          <div id="kpiHighest" class="kpi-value">—</div>
+          <div id="kpiHighestSub" class="kpi-sub">No records</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pass Rate (&ge; 40)</div>
+          <div id="kpiPassRate" class="kpi-value">—</div>
+          <div class="kpi-sub">Across all departments</div>
+        </div>
+      </div>
+
+      <!-- Department Breakdown -->
+      <div id="deptBreakdown" class="dept-pills"></div>
+
+      <!-- Feedback Banner -->
+      <div id="feedbackBanner" class="alert hidden" role="status" aria-live="polite"></div>
+
+      <!-- Add Record Form -->
+      <form id="addRecordForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="studentId">Student ID</label>
+          <input type="number" id="studentId" placeholder="e.g. 107" min="1" step="1" required />
+        </div>
+        <div class="field">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" placeholder="e.g. Vikram Rao" required />
+        </div>
+        <div class="field">
+          <label for="studentDept">Department</label>
+          <input type="text" id="studentDept" placeholder="e.g. CSE" required />
+        </div>
+        <div class="field">
+          <label for="studentMarks">Marks (0–100)</label>
+          <input type="number" id="studentMarks" placeholder="e.g. 85" min="0" max="100" step="0.5" required />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Add Record</button>
+        </div>
+      </form>
+
+      <!-- Query Toolbar -->
+      <div class="toolbar">
+        <div class="field">
+          <label for="searchInput">Search (Name / ID / Dept)</label>
+          <input type="text" id="searchInput" placeholder="Search records..." />
+        </div>
+        <div class="field">
+          <label for="deptFilter">Department</label>
+          <select id="deptFilter">
+            <option value="ALL">All Departments</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="ALL">All Statuses</option>
+            <option value="Pass">Pass (&ge; 40)</option>
+            <option value="Fail">Fail (&lt; 40)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sortBySelect">Sort By</label>
+          <select id="sortBySelect">
+            <option value="id">ID</option>
+            <option value="name">Name</option>
+            <option value="marks">Marks</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sortOrderSelect">Order</label>
+          <select id="sortOrderSelect">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Records Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/01_arrays.js"></script>
+  <script src="js/02_objects.js"></script>
+  <script src="js/03_functions.js"></script>
+  <script src="js/dataManager.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

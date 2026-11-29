@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 04 — Bootstrap vs Tailwind CSS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    .hero {
+      background: #0f172a;
+      color: #fff;
+      padding: 2rem;
+      border-radius: 1rem;
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.9rem;
+    }
+    .hero p {
+      margin: 0 0 1.25rem;
+      color: #cbd5e1;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.15rem;
+      border-radius: 0.6rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-bootstrap {
+      background: #7952b3;
+      color: #fff;
+    }
+    .btn-tailwind {
+      background: #0ea5e9;
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.85rem;
+      padding: 1.25rem;
+    }
+    .card h2, .card h3 {
+      margin-top: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 0.12rem 0.35rem;
+      border-radius: 0.3rem;
+      font-size: 0.86em;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Experiment 04: Responsive Web Pages with Bootstrap &amp; Tailwind CSS</h1>
+      <p>
+        Both implementations render the same <strong>NovaGrid Studio</strong> responsive landing page (navbar, hero, 3-column feature grid, pricing cards, contact form, and footer) using each framework's idiomatic patterns.
+      </p>
+      <div class="actions">
+        <a class="btn btn-bootstrap" href="bootstrap.html">Open Bootstrap 5 Page</a>
+        <a class="btn btn-tailwind" href="tailwind.html">Open Tailwind CSS Page</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Bootstrap 5 Philosophy</h3>
+        <p>
+          <strong>Component-first:</strong> Provides pre-styled UI components (<code>.navbar</code>, <code>.card</code>, <code>.btn</code>, <code>.form-control</code>) and a 12-column grid (<code>.row</code> / <code>.col-*</code>), plus bundled JavaScript for interactive collapse/modals.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Tailwind CSS Philosophy</h3>
+        <p>
+          <strong>Utility-first:</strong> Provides low-level atomic classes (<code>flex</code>, <code>grid-cols-3</code>, <code>p-6</code>, <code>bg-indigo-600</code>) so you compose custom designs directly in HTML without fighting pre-styled component CSS.
+        </p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Side-by-Side Class &amp; Breakpoint Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>UI Pattern</th>
+            <th>Bootstrap 5 (<code>bootstrap.html</code>)</th>
+            <th>Tailwind CSS (<code>tailwind.html</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Centered container</td>
+            <td><code>.container</code></td>
+            <td><code>max-w-7xl mx-auto px-4 sm:px-6 lg:px-8</code></td>
+          </tr>
+          <tr>
+            <td>Responsive 1&rarr;2&rarr;3 grid</td>
+            <td><code>.row &gt; .col-12 .col-md-6 .col-lg-4</code></td>
+            <td><code>grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6</code></td>
+          </tr>
+          <tr>
+            <td>Card component</td>
+            <td><code>.card &gt; .card-body .rounded-4 .shadow-sm</code></td>
+            <td><code>bg-white rounded-2xl border shadow-sm p-6</code></td>
+          </tr>
+          <tr>
+            <td>Primary button</td>
+            <td><code>.btn .btn-primary</code> (or custom <code>.btn-indigo</code>)</td>
+            <td><code>bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg</code></td>
+          </tr>
+          <tr>
+            <td>Mobile navbar toggle</td>
+            <td>Built-in JS via <code>data-bs-toggle="collapse"</code></td>
+            <td>Responsive classes (<code>hidden lg:flex</code>) + 4 lines of vanilla JS</td>
+          </tr>
+          <tr>
+            <td>Breakpoints (<code>sm</code> / <code>md</code> / <code>lg</code> / <code>xl</code>)</td>
+            <td><code>576px</code> / <code>768px</code> / <code>992px</code> / <code>1200px</code></td>
+            <td><code>640px</code> / <code>768px</code> / <code>1024px</code> / <code>1280px</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

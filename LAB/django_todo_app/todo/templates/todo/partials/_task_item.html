@@ -1,0 +1,17 @@
+<li class="task-item">
+  <div class="task-meta">
+    <span class="task-title {% if task.completed %}done{% endif %}">
+      {{ task.title }}
+    </span>
+    <span class="task-time">
+      Created: {{ task.created_at|date:"M d, Y H:i" }} &bull;
+      Status: {% if task.completed %}Completed{% else %}Pending{% endif %}
+    </span>
+  </div>
+  <div class="task-actions">
+    <a class="btn" href="{% url 'toggle_task' task.id %}">
+      {% if task.completed %}Mark Pending{% else %}Toggle Done{% endif %}
+    </a>
+    <a class="btn btn-danger" href="{% url 'delete_task' task.id %}">Delete</a>
+  </div>
+</li>

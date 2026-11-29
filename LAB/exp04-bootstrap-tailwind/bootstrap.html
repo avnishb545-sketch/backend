@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaGrid Studio — Bootstrap 5 Version</title>
+  <!-- Bootstrap 5.3 CSS CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <style>
+    /* Minimal custom styling to match the shared visual design system */
+    :root {
+      --brand-indigo: #4f46e5;
+      --brand-indigo-dark: #4338ca;
+      --hero-bg: #0f172a;
+    }
+    .bg-hero {
+      background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.28), transparent 55%),
+                  var(--hero-bg);
+    }
+    .btn-indigo {
+      background-color: var(--brand-indigo);
+      border-color: var(--brand-indigo);
+      color: #fff;
+    }
+    .btn-indigo:hover,
+    .btn-indigo:focus {
+      background-color: var(--brand-indigo-dark);
+      border-color: var(--brand-indigo-dark);
+      color: #fff;
+    }
+    .text-indigo {
+      color: var(--brand-indigo);
+    }
+    .border-indigo {
+      border-color: var(--brand-indigo) !important;
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background-color: #eef2ff;
+      color: var(--brand-indigo);
+    }
+  </style>
+</head>
+<body class="bg-light text-dark">
+
+  <!-- Framework Comparison Banner -->
+  <div class="bg-primary-subtle text-primary-emphasis py-2 border-bottom">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+      <span><strong>Framework:</strong> Bootstrap 5.3 (Component-first + Utility helpers)</span>
+      <div class="d-flex gap-3">
+        <a href="index.html" class="link-primary fw-semibold text-decoration-none">Comparison Hub</a>
+        <a href="tailwind.html" class="link-primary fw-semibold text-decoration-none">Switch to Tailwind CSS &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Responsive Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm" style="background-color: #0f172a;">
+    <div class="container py-1">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-2 px-2 py-1 text-white" style="background-color: #4f46e5; font-size: 0.9rem;">NG</span>
+        <span>NovaGrid</span>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-indigo btn-sm px-3 py-2 fw-semibold rounded-3" href="#contact">Get Started</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="bg-hero text-white py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-12 col-lg-7 text-center text-lg-start">
+          <span class="badge rounded-pill text-bg-light text-indigo px-3 py-2 mb-3 fw-semibold">
+            Experiment 04 &bull; Responsive Design
+          </span>
+          <h1 class="display-5 fw-bold mb-3">
+            Ship responsive web interfaces twice as fast.
+          </h1>
+          <p class="lead text-white-50 mb-4">
+            A modern cloud workspace for product teams to prototype, test breakpoints, and deploy accessible user interfaces across mobile, tablet, and desktop screens.
+          </p>
+          <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
+            <a href="#pricing" class="btn btn-indigo btn-lg px-4 fw-semibold rounded-3">View Plans</a>
+            <a href="#features" class="btn btn-outline-light btn-lg px-4 fw-semibold rounded-3">Explore Features</a>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div class="card bg-dark border border-secondary border-opacity-50 text-white rounded-4 shadow-lg">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="small text-uppercase text-white-50 fw-semibold">Live Breakpoint Metrics</span>
+                <span class="badge bg-success-subtle text-success">99.9% Uptime</span>
+              </div>
+              <div class="row g-3 text-center">
+                <div class="col-4">
+                  <div class="p-3 rounded-3 bg-secondary bg-opacity-25">
+                    <div class="fs-4 fw-bold">1 col</div>
+                    <div class="small text-white-50">&lt; 768px</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-3 rounded-3 bg-secondary bg-opacity-25">
+                    <div class="fs-4 fw-bold">2 col</div>
+                    <div class="small text-white-50">&ge; 768px</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-3 rounded-3 bg-secondary bg-opacity-25">
+                    <div class="fs-4 fw-bold">3 col</div>
+                    <div class="small text-white-50">&ge; 992px</div>
+                  </div>
+                </div>
+              </div>
+              <hr class="border-secondary border-opacity-50 my-4" />
+              <div class="d-flex justify-content-between align-items-center small text-white-50">
+                <span>Built with Bootstrap Grid</span>
+                <span class="text-white fw-semibold">12-column system</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Grid -->
+  <section id="features" class="py-5 bg-white">
+    <div class="container py-lg-3">
+      <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+        <p class="text-indigo fw-semibold text-uppercase small mb-2">Core Capabilities</p>
+        <h2 class="fw-bold mb-3">Built for every screen size</h2>
+        <p class="text-secondary mb-0">
+          Responsive grids, consistent spacing, and accessible components adapt seamlessly from phones to widescreen monitors.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 bg-light">
+            <div class="card-body p-4">
+              <div class="feature-icon rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Fluid 12-Column Grid</h3>
+              <p class="text-secondary mb-0">
+                Stack cards on mobile (<code>col-12</code>), split into pairs on tablets (<code>col-md-6</code>), and align three across on desktop (<code>col-lg-4</code>).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 bg-light">
+            <div class="card-body p-4">
+              <div class="feature-icon rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Prebuilt Components</h3>
+              <p class="text-secondary mb-0">
+                Ready-to-use navbars, cards, badges, alerts, and form controls accelerate prototyping with consistent design defaults.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 bg-light">
+            <div class="card-body p-4">
+              <div class="feature-icon rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                </svg>
+              </div>
+              <h3 class="h5 fw-bold mb-2">Interactive JavaScript</h3>
+              <p class="text-secondary mb-0">
+                Built-in Collapse and Dropdown plugins wire up mobile navigation drawers via <code>data-bs-*</code> attributes with zero custom JS.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-5 bg-light border-top border-bottom">
+    <div class="container py-lg-3">
+      <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+        <p class="text-indigo fw-semibold text-uppercase small mb-2">Simple Pricing</p>
+        <h2 class="fw-bold mb-3">Plans that scale with your team</h2>
+        <p class="text-secondary mb-0">Start free and upgrade when your projects need shared workflows and priority support.</p>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <!-- Starter -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 rounded-4 border shadow-sm">
+            <div class="card-body p-4 d-flex flex-column">
+              <h3 class="h5 fw-bold">Starter</h3>
+              <p class="text-secondary small mb-3">For solo learners and prototypes</p>
+              <div class="mb-4">
+                <span class="display-6 fw-bold">$0</span>
+                <span class="text-secondary">/month</span>
+              </div>
+              <ul class="list-unstyled text-secondary small d-grid gap-2 mb-4">
+                <li>&#10003; 3 active projects</li>
+                <li>&#10003; Responsive preview mode</li>
+                <li>&#10003; Community forum support</li>
+              </ul>
+              <button type="button" class="btn btn-outline-dark mt-auto w-100 rounded-3 fw-semibold" onclick="selectPlan('Starter')">
+                Choose Starter
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pro (Featured) -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 rounded-4 border-2 border-indigo shadow">
+            <div class="card-body p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <h3 class="h5 fw-bold mb-0">Pro</h3>
+                <span class="badge rounded-pill text-bg-primary" style="background-color: #4f46e5 !important;">Popular</span>
+              </div>
+              <p class="text-secondary small mb-3">For growing frontend teams</p>
+              <div class="mb-4">
+                <span class="display-6 fw-bold">$19</span>
+                <span class="text-secondary">/month</span>
+              </div>
+              <ul class="list-unstyled text-secondary small d-grid gap-2 mb-4">
+                <li>&#10003; Unlimited projects</li>
+                <li>&#10003; Shared design tokens</li>
+                <li>&#10003; Priority email support</li>
+              </ul>
+              <button type="button" class="btn btn-indigo mt-auto w-100 rounded-3 fw-semibold" onclick="selectPlan('Pro')">
+                Choose Pro
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="col-12 col-md-12 col-lg-4">
+          <div class="card h-100 rounded-4 border shadow-sm">
+            <div class="card-body p-4 d-flex flex-column">
+              <h3 class="h5 fw-bold">Team</h3>
+              <p class="text-secondary small mb-3">For agencies and classrooms</p>
+              <div class="mb-4">
+                <span class="display-6 fw-bold">$49</span>
+                <span class="text-secondary">/month</span>
+              </div>
+              <ul class="list-unstyled text-secondary small d-grid gap-2 mb-4">
+                <li>&#10003; Up to 25 seats included</li>
+                <li>&#10003; Custom component library</li>
+                <li>&#10003; Dedicated onboarding</li>
+              </ul>
+              <button type="button" class="btn btn-outline-dark mt-auto w-100 rounded-3 fw-semibold" onclick="selectPlan('Team')">
+                Choose Team
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section id="contact" class="py-5 bg-white">
+    <div class="container py-lg-3">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <div class="card border shadow-sm rounded-4">
+            <div class="card-body p-4 p-md-5">
+              <h2 class="h3 fw-bold mb-2">Request a Demo</h2>
+              <p class="text-secondary mb-4">Fill out the responsive form below and our team will reach out within one business day.</p>
+
+              <div id="formSuccess" class="alert alert-success d-none" role="alert">
+                Thanks! Your Bootstrap form submission was captured locally.
+              </div>
+
+              <form id="contactForm" class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label for="fullName" class="form-label fw-semibold">Full Name</label>
+                  <input type="text" class="form-control" id="fullName" placeholder="Ada Lovelace" required />
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="emailAddress" class="form-label fw-semibold">Email Address</label>
+                  <input type="email" class="form-control" id="emailAddress" placeholder="ada@novagrid.dev" required />
+                </div>
+                <div class="col-12">
+                  <label for="planSelect" class="form-label fw-semibold">Selected Plan</label>
+                  <select id="planSelect" class="form-select">
+                    <option value="Starter">Starter ($0/mo)</option>
+                    <option value="Pro" selected>Pro ($19/mo)</option>
+                    <option value="Team">Team ($49/mo)</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="messageBox" class="form-label fw-semibold">Project Notes</label>
+                  <textarea class="form-control" id="messageBox" rows="3" placeholder="Tell us about your responsive layout goals..."></textarea>
+                </div>
+                <div class="col-12 d-flex justify-content-end">
+                  <button type="submit" class="btn btn-indigo px-4 py-2 fw-semibold rounded-3">Send Request</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white-50 py-4">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-12 col-md-6 text-center text-md-start small">
+          &copy; <span id="year"></span> NovaGrid Studio &bull; Bootstrap 5.3 Implementation
+        </div>
+        <div class="col-12 col-md-6 d-flex justify-content-center justify-content-md-end gap-4 small">
+          <a href="#features" class="text-white-50 text-decoration-none">Features</a>
+          <a href="#pricing" class="text-white-50 text-decoration-none">Pricing</a>
+          <a href="tailwind.html" class="text-white text-decoration-none fw-semibold">View Tailwind Version</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle (includes Popper for navbar collapse) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function selectPlan(planName) {
+      const select = document.getElementById('planSelect');
+      select.value = planName;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const plan = document.getElementById('planSelect').value;
+      const alertBox = document.getElementById('formSuccess');
+      alertBox.textContent = `Thanks, ${name}! Your request for the ${plan} plan was captured locally.`;
+      alertBox.classList.remove('d-none');
+      this.reset();
+    });
+  </script>
+</body>
+</html>

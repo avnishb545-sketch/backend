@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 07 &amp; 08 — ES6, DOM Manipulation &amp; Event Handling</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <span class="pill">Experiment 07 &amp; 08 &bull; ES6, DOM Manipulation &amp; Event Handling</span>
+      <h1>Modern JavaScript (ES6), DOM &amp; Event Handling Lab</h1>
+      <p>
+        Interactive lab covering ES6 syntax &amp; modules, DOM selection/manipulation/traversal, event bubbling &amp; delegation, and the Practical To-Do List application.
+      </p>
+      <div class="top-actions">
+        <a href="todo/index.html" class="btn btn-primary">Open Section 6: Interactive To-Do App &rarr;</a>
+        <a href="#part-a" class="btn">Part A: ES6</a>
+        <a href="#part-b" class="btn">Part B: DOM</a>
+        <a href="#part-c" class="btn">Part C: Events</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Part A: ES6 -->
+    <section id="part-a" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Part A: ES6 (ECMAScript 2015) Features</h2>
+          <p class="sub">Demonstrates <code>let/const</code>, arrow functions, template literals, destructuring, spread/rest, classes, async/await, enhanced literals, and ES modules.</p>
+        </div>
+        <button type="button" id="runEs6Btn" class="btn btn-primary">Re-run ES6 Demo</button>
+      </div>
+      <pre id="es6Console" class="console-box" aria-live="polite"></pre>
+      <div id="moduleOutput" class="module-badge">Loading ES6 module (math.js)...</div>
+    </section>
+
+    <!-- Part B: DOM Manipulation -->
+    <section id="part-b" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Part B: DOM Manipulation &amp; Traversal</h2>
+          <p class="sub">Safely update <code>textContent</code>, toggle <code>classList</code>, set attributes, create/prepend/append/remove nodes, and inspect DOM children.</p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <input type="text" id="domHeadingInput" placeholder="New heading text..." aria-label="New heading text" />
+        <button type="button" id="applyHeadingBtn" class="btn btn-primary">Set Heading (textContent)</button>
+        <button type="button" id="toggleHighlightBtn" class="btn">Toggle Highlight Class</button>
+        <button type="button" id="appendCardBtn" class="btn">Append Node</button>
+        <button type="button" id="prependCardBtn" class="btn">Prepend Node</button>
+        <button type="button" id="removeCardBtn" class="btn">Remove Last</button>
+      </div>
+
+      <div id="domStage" class="dom-stage" data-status="normal">
+        <h3 id="domHeading" style="margin-top: 0;">Dynamic DOM Heading</h3>
+        <div id="domList" class="dom-list">
+          <div class="dom-card">Initial Node #1</div>
+          <div class="dom-card">Initial Node #2</div>
+        </div>
+      </div>
+      <p id="domInspector" class="sub" style="margin-top: 0.75rem;"></p>
+    </section>
+
+    <!-- Part C: Event Handling -->
+    <section id="part-c" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Part C: Event Handling, Bubbling &amp; Delegation</h2>
+          <p class="sub">Test <code>addEventListener</code>, <code>event.preventDefault()</code>, <code>stopPropagation()</code>, keyboard events, and event delegation.</p>
+        </div>
+        <button type="button" id="clearEventLogBtn" class="btn">Clear Log</button>
+      </div>
+
+      <div class="two-col">
+        <div class="box-muted">
+          <h3 style="margin-top: 0;">1. Event Bubbling &amp; Form Events</h3>
+          <div id="outerZone" class="outer-zone">
+            <p>#outerZone (click listener attached)</p>
+            <button type="button" id="innerBtn" class="btn btn-primary">Click #innerBtn</button>
+          </div>
+          <label style="display: flex; align-items: center; gap: 0.4rem; margin: 0.75rem 0; font-size: 0.88rem;">
+            <input type="checkbox" id="stopPropCheck" />
+            Enable <code>event.stopPropagation()</code> on #innerBtn
+          </label>
+
+          <form id="eventForm" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <input type="text" id="keyInput" placeholder="Type &amp; press Submit..." style="flex: 1;" />
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </form>
+          <p id="charCount" class="sub" style="margin-top: 0.4rem;">Characters: 0</p>
+        </div>
+
+        <div class="box-muted">
+          <h3 style="margin-top: 0;">2. Event Delegation</h3>
+          <p class="sub">Single listener on <code>&lt;ul&gt;</code> handles both existing and dynamically added items.</p>
+          <button type="button" id="addDelegatedBtn" class="btn" style="margin-top: 0.6rem;">+ Add Dynamic List Item</button>
+          <ul id="delegatedList" class="delegation-list">
+            <li>Task 1 (click me)</li>
+            <li>Task 2 (click me)</li>
+            <li>Task 3 (click me)</li>
+          </ul>
+        </div>
+      </div>
+
+      <pre id="eventLog" class="console-box" style="margin-top: 1rem;">Interact with the controls to inspect live DOM events...</pre>
+    </section>
+  </main>
+
+  <script src="js/es6Demos.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/moduleBridge.js"></script>
+</body>
+</html>

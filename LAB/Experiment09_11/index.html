@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment 9, 10 &amp; 11 — AJAX, XML, JSON &amp; jQuery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <span class="pill">CSFS3008P &bull; Experiments 9, 10 &amp; 11 (Combined)</span>
+      <h1>Asynchronous Data Exchange: AJAX, XML, JSON &amp; jQuery</h1>
+      <p>
+        Interactive directory retrieving and parsing JSON, XML, jQuery AJAX, and live Node backend API data without full-page reloads.
+      </p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Section 1: Student Directory (Fetch JSON, jQuery AJAX, XML, Backend API, Search & Filter) -->
+    <section class="panel" aria-labelledby="studentsHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="studentsHeading">Student Directory (AJAX Data Sources)</h2>
+          <p class="sub">Parts C–F &amp; Tasks 1–3, 5: Retrieve <code>id</code>, <code>name</code>, <code>course</code>, <code>email</code>, and <code>semester</code> asynchronously.</p>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button type="button" id="loadJsonFetch" class="btn btn-primary">Load JSON (Fetch API)</button>
+        <button type="button" id="loadJsonJquery" class="btn btn-indigo-outline">Load JSON (jQuery $.ajax)</button>
+        <button type="button" id="loadXml" class="btn">Load XML (Fetch + DOMParser)</button>
+        <button type="button" id="loadBackendApi" class="btn">Load from API (/api/students)</button>
+        <button type="button" id="testErrorBtn" class="btn btn-danger">Test 404 Error</button>
+      </div>
+
+      <div id="status" class="status-banner" role="status" aria-live="polite">
+        Select an option above to load student data asynchronously.
+      </div>
+
+      <div id="requestMeta" class="meta-bar">
+        Last Request: None yet — open Browser DevTools &rarr; Network tab to inspect live HTTP requests.
+      </div>
+
+      <!-- Task 2 & Task 3: Client-side Search & Course Filter (Native JS + jQuery) -->
+      <div class="filter-bar">
+        <div class="field">
+          <label for="searchInput">Search by Name / ID / Email (No extra HTTP request)</label>
+          <input type="text" id="searchInput" placeholder="Load data first, then type to filter..." />
+        </div>
+        <div class="field">
+          <label for="courseSelect">Select Course</label>
+          <select id="courseSelect">
+            <option value="ALL">All Courses</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="button" id="filterNativeBtn" class="btn">Filter (Native JS)</button>
+          <button type="button" id="filterJqueryBtn" class="btn">Filter (jQuery)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Course</th>
+              <th>Email</th>
+              <th>Semester</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable">
+            <tr>
+              <td colspan="5" class="empty-cell">No student data loaded yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Task 4 — Course Directory -->
+    <section class="panel" aria-labelledby="coursesHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="coursesHeading">Course Directory (Task 4: courses.json via AJAX)</h2>
+          <p class="sub">Asynchronously fetches 5 courses from <code>courses.json</code> (or <code>/api/courses</code>).</p>
+        </div>
+        <button type="button" id="loadCoursesBtn" class="btn btn-primary">Load Courses Directory</button>
+      </div>
+
+      <p id="courseStatus" class="sub" role="status" style="margin-bottom: 0.75rem;">Click "Load Courses Directory" to fetch course records.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Course Title</th>
+              <th>Department</th>
+              <th>Credits</th>
+              <th>Semester</th>
+              <th>Instructor</th>
+            </tr>
+          </thead>
+          <tbody id="courseTable">
+            <tr>
+              <td colspan="6" class="empty-cell">No courses loaded yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Load jQuery 3.7.1 before app.js (Part E) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

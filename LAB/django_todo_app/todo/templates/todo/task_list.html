@@ -1,0 +1,25 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}My To-Do List — Django Exp 15{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <h1>My To-Do List</h1>
+    <a class="btn btn-primary" href="{% url 'add_task' %}">+ Add New Task</a>
+  </div>
+
+  <p class="stats">
+    Total Tasks: <strong>{{ total_count }}</strong> &bull;
+    Completed: <strong>{{ completed_count }}</strong>
+  </p>
+
+  <ul class="task-list">
+    {% for task in tasks %}
+      {% include 'todo/partials/_task_item.html' with task=task %}
+    {% empty %}
+      <li class="empty-note">No tasks yet. Click "+ Add New Task" to create one.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

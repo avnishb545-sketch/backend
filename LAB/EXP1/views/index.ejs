@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CMS | Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">My<span>CMS</span></div>
+            <a href="/new" class="nav-button">+ Add Information</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">CONTENT MANAGEMENT SYSTEM</p>
+                <h1>Your Information</h1>
+                <p class="subtitle">
+                    Manage and store your information securely with MongoDB.
+                </p>
+            </div>
+
+            <a href="/new" class="primary-button">
+                + Add Information
+            </a>
+        </section>
+
+        <section class="posts-section">
+
+            <div class="section-heading">
+                <h2>All Information</h2>
+                <span><%= posts.length %> entries</span>
+            </div>
+
+            <% if (posts.length === 0) { %>
+
+                <div class="empty-state">
+                    <div class="empty-icon">+</div>
+                    <h3>No information yet</h3>
+                    <p>Start by adding your first piece of information.</p>
+                    <a href="/new" class="primary-button">Add Information</a>
+                </div>
+
+            <% } else { %>
+
+                <div class="posts-grid">
+
+                    <% posts.forEach(post => { %>
+
+                        <article class="post-card">
+
+                            <div class="post-top">
+                                <span class="post-label">INFORMATION</span>
+                                <span class="post-date">
+                                    <%= new Date(post.createdAt).toLocaleDateString() %>
+                                </span>
+                            </div>
+
+                            <h3>
+                                <%= post.title %>
+                            </h3>
+
+                            <p class="post-content">
+                                <%= post.content %>
+                            </p>
+
+                            <div class="post-footer">
+                                <div class="author">
+                                    <div class="avatar">
+                                        <%= post.author ? post.author.charAt(0).toUpperCase() : "U" %>
+                                    </div>
+
+                                    <div>
+                                        <small>Added by</small>
+                                        <strong><%= post.author %></strong>
+                                    </div>
+                                </div>
+
+                                <a href="/posts/<%= post._id %>" class="read-more">
+                                    View →
+                                </a>
+                            </div>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>MyCMS · Powered by Node.js, Express & MongoDB</p>
+    </footer>
+
+</body>
+
+</html>
