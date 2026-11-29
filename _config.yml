@@ -7,10 +7,30 @@ exclude:
   - venv/
   - .dist/
   - node_modules/
-  - "**/__pycache__/"
-  - "**/*.pyc"
-  - "LAB/EXP1/node_modules/"
-  - "LAB/Exp15-Realtime-Chat-SocketIO/node_modules/"
-  - "LAB/NodeJS-Express-EJS/node_modules/"
-  - "LAB/MongoDB-Auth/node_modules/"
-  - "LAB/PostgreSQL/node_modules/"
+  - LAB/django_todo_app/venv/
+  - LAB/django_todo_app/todo/migrations/
+  - LAB/EXP1/node_modules/
+  - LAB/Exp15-Realtime-Chat-SocketIO/node_modules/
+  - LAB/NodeJS-Express-EJS/node_modules/
+  - LAB/MongoDB-Auth/node_modules/
+  - LAB/PostgreSQL/node_modules/
+  - LAB/exp04-bootstrap-tailwind/node_modules/
+  - LAB/Exp04-Middleware/node_modules/
+  - LAB/Exp05-EJS-Templating/node_modules/
+  - LAB/Exp07-REST-API-and-Auth/node_modules/
+  - LAB/Exp09-11-Security-RateLimit-Deploy/node_modules/
+  - LAB/exp05-js-arrays-objects-functions/node_modules/
+  - LAB/exp07-08-es6-dom-events/node_modules/
+  - LAB/Experiment09_11/node_modules/
+  - PBL/DockerAPI/__pycache__/
+  - Theory/Unit1-Sessions-Cookies-API/node_modules/
+  - Theory/Unit2-REST-Versioning-RBAC/node_modules/
+  - Theory/Unit2-SQL-Schema-Optimization/node_modules/
+  - Theory/Unit3-Caching-ThirdParty-API/node_modules/
+  - Theory/Unit4-Docker-CICD-Monitoring/node_modules/
+  - Theory/Unit5-Microservices-Discovery/node_modules/
+  - Theory/Unit5-Serverless-Profiling/node_modules/
+
+# Treat Django template tags as raw HTML so Jekyll doesn't crash
+kramdown:
+  input: GFM
