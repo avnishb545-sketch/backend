@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" width="920" height="280">
+  <rect width="920" height="280" rx="14" fill="#050811"/>
+  <rect x="0" y="0" width="920" height="40" rx="14" fill="#0d1424"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/><circle cx="44" cy="20" r="6" fill="#f59e0b"/><circle cx="64" cy="20" r="6" fill="#10b981"/>
+  <text x="90" y="25" fill="#94a3b8" font-family="Consolas, monospace" font-size="13">Exp 15 (Socket.IO) — Bidirectional WebSocket Chat Output (Port 3015)</text>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="26" y="72" fill="#38bdf8">$ node LAB/Exp15-Realtime-Chat-SocketIO/server.js</text>
+    <text x="26" y="98" fill="#34d399">Socket.IO chat server running on http://localhost:3015</text>
+    <text x="26" y="134" fill="#a5b4fc">[socket:join]    Avnish connected (activeUsers: ["Avnish"])</text>
+    <text x="26" y="160" fill="#a5b4fc">[socket:join]    Rohan connected  (activeUsers: ["Avnish", "Rohan"])</text>
+    <text x="26" y="190" fill="#e2e8f0">[chat_message]   Avnish: Welcome to Exp 15 Socket.IO real-time chat!</text>
+    <text x="26" y="216" fill="#e2e8f0">[chat_message]   Rohan: WebSocket broadcast received instantaneously.</text>
+    <text x="26" y="246" fill="#fbbf24">[disconnect]     Rohan left the chat (activeUsers updated across all clients)</text>
+  </g>
+</svg>

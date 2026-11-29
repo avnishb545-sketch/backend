@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 270" width="920" height="270">
+  <rect width="920" height="270" rx="14" fill="#050811"/>
+  <rect x="0" y="0" width="920" height="40" rx="14" fill="#0d1424"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/><circle cx="44" cy="20" r="6" fill="#f59e0b"/><circle cx="64" cy="20" r="6" fill="#10b981"/>
+  <text x="90" y="25" fill="#94a3b8" font-family="Consolas, monospace" font-size="13">Exp 12 — Node.js, Express &amp; EJS Routing Output (Port 3000)</text>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="26" y="72" fill="#38bdf8">GET /?q=Route  --&gt;  views/index.ejs (Query String Filtered Results)</text>
+    <text x="26" y="98" fill="#e2e8f0">[{"id": 1, "title": "Express Route Params", "author": "Avnish Bhatt"}]</text>
+    <text x="26" y="138" fill="#38bdf8">GET /users/avnish  --&gt;  views/profile.ejs (Route Parameter :username)</text>
+    <text x="26" y="164" fill="#34d399">{"username": "avnish", "sapId": "590016871"}</text>
+    <text x="26" y="204" fill="#38bdf8">POST /notes  --&gt;  URL-encoded body parsed &amp; appended to notes array</text>
+    <text x="26" y="232" fill="#fbbf24">GET /unknown-page  --&gt;  HTTP 404 Not Found (views/404.ejs rendered)</text>
+  </g>
+</svg>

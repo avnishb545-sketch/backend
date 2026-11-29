@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" width="920" height="290">
+  <rect width="920" height="290" rx="14" fill="#050811"/>
+  <rect x="0" y="0" width="920" height="40" rx="14" fill="#0d1424"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/><circle cx="44" cy="20" r="6" fill="#f59e0b"/><circle cx="64" cy="20" r="6" fill="#10b981"/>
+  <text x="90" y="25" fill="#94a3b8" font-family="Consolas, monospace" font-size="13">Exp 07 &amp; 08 — RESTful Books API &amp; JWT Bearer Authentication (Port 3007)</text>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="26" y="72" fill="#38bdf8">$ curl -X POST http://localhost:3007/auth/login -d '{"username":"avnish","password":"upes2026"}'</text>
+    <text x="26" y="98" fill="#34d399">HTTP/1.1 200 OK  {"token":"eyJhbGciOiJIUzI1NiIs...","tokenType":"Bearer","expiresIn":"1h"}</text>
+    <text x="26" y="136" fill="#38bdf8">$ curl http://localhost:3007/auth/me -H "Authorization: Bearer eyJ..."</text>
+    <text x="26" y="162" fill="#e2e8f0">HTTP/1.1 200 OK  {"user":{"sub":1,"username":"avnish","role":"admin","sapId":"590016871"}}</text>
+    <text x="26" y="200" fill="#38bdf8">$ curl -X POST http://localhost:3007/api/books -H "Authorization: Bearer eyJ..."</text>
+    <text x="26" y="226" fill="#34d399">HTTP/1.1 201 Created  {"id":3,"title":"Clean Architecture","author":"Robert C. Martin","year":2017}</text>
+    <text x="26" y="262" fill="#f87171">Unauthenticated write -&gt; HTTP/1.1 401 Unauthorized  {"error":"Missing Bearer token"}</text>
+  </g>
+</svg>

@@ -3,38 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unit 1 — Sessions, Cookies &amp; REST API Demo</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 920px; margin: 0 auto; padding: 28px 18px 48px; color: #24292f; background: #fff; line-height: 1.6; }
-    .nav { font-size: 14px; margin-bottom: 14px; color: #57606a; }
-    .nav a { color: #0969da; text-decoration: none; }
-    h1 { border-bottom: 1px solid #d0d7de; padding-bottom: 8px; margin-top: 0; }
-    .meta { color: #57606a; font-size: 14px; margin-bottom: 20px; }
-    .panel { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
-    button { background: #0969da; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    button.secondary { background: #24292f; }
-    button.danger { background: #cf222e; }
-    pre { background: #0d1117; color: #e6edf3; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-  </style>
+  <title>Unit 1 — Sessions, Cookies &amp; REST API Demo | Avnish Bhatt</title>
+  <link rel="stylesheet" href="../../assets/css/portal.css" />
 </head>
 <body>
-  <div class="nav"><a href="../../">Course Home</a> / <a href="../">Theory Coursework</a> / <a href="./">Unit 1 Docs</a></div>
-  <h1>Unit 1: HTTP, Cookies, Sessions &amp; REST API</h1>
-  <div class="meta">Student: Avnish Bhatt &middot; SAP ID: 590016871 &middot; Interactive Browser Simulator</div>
-
-  <div class="panel">
-    <h2>Interactive Session &amp; Cookie Lifecycle Simulator</h2>
-    <p>Simulate stateless HTTP requests paired with server-side <code>Map</code> session lookup and <code>Set-Cookie: HttpOnly; SameSite=Lax</code> headers.</p>
-    <div class="btn-row">
-      <button id="loginBtn">POST /api/login (Create Session)</button>
-      <button id="sessionBtn" class="secondary">GET /api/session (Verify Cookie)</button>
-      <button id="tasksBtn" class="secondary">GET /api/tasks (REST Resource)</button>
-      <button id="logoutBtn" class="danger">POST /api/logout (Expire Cookie)</button>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
+      <nav class="nav-links">
+        <a href="../../">Overview</a>
+        <a href="../../LAB/">LAB</a>
+        <a class="active" href="../">Theory</a>
+        <a href="../../ASSIGNMENTS/">Assignments</a>
+        <a href="../../PBL/">PBL</a>
+      </nav>
     </div>
-    <p><strong>Browser Cookie Jar:</strong> <code id="cookieState">(empty)</code></p>
-    <pre id="httpLog">Click any endpoint button above to inspect simulated HTTP Request &amp; Response.</pre>
-  </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../">Theory (Units 1–5)</a> / <span>Unit 1: Sessions, Cookies &amp; REST API</span></div>
+
+    <section class="hero" style="padding:1.4rem 0 1.2rem;">
+      <span class="badge badge-cyan">Unit 1 &middot; HTTP &amp; State</span>
+      <h1><span class="gradient-text">Unit 1: HTTP, Cookies, Sessions &amp; REST API</span></h1>
+      <p class="lead">Simulate stateless HTTP requests paired with a server-side <code>Map</code> session store and <code>Set-Cookie: HttpOnly; SameSite=Lax</code> headers.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="server.js">View server.js</a>
+        <a class="btn" href="package.json">package.json</a>
+        <a class="btn" href="README.md">Unit 1 Notes</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Interactive Session &amp; Cookie Lifecycle Simulator</h2>
+      <div class="sim-controls">
+        <button id="loginBtn" class="btn btn-sm btn-primary">POST /api/login (Create Session)</button>
+        <button id="sessionBtn" class="btn btn-sm">GET /api/session (Verify Cookie)</button>
+        <button id="tasksBtn" class="btn btn-sm">GET /api/tasks (REST Resource)</button>
+        <button id="logoutBtn" class="btn btn-sm btn-danger">POST /api/logout (Expire Cookie)</button>
+      </div>
+      <p style="font-size:0.88rem;"><strong>Browser Cookie Jar:</strong> <code id="cookieState">(empty)</code></p>
+      <div class="terminal">
+        <div class="terminal-bar"><div class="terminal-dots"><span></span><span></span><span></span></div><span>HTTP Request &amp; Response Trace</span></div>
+        <pre id="httpLog">Click any endpoint button above to inspect simulated HTTP Request &amp; Response.</pre>
+      </div>
+    </section>
+  </main>
 
   <script>
     const sessionStore = new Map();

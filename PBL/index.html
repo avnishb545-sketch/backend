@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PBL Project — DockerAPI &amp; CI/CD | Avnish Bhatt</title>
+  <link rel="stylesheet" href="../assets/css/portal.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
+      <nav class="nav-links">
+        <a href="../">Overview</a>
+        <a href="../LAB/">LAB (Exp 01–15)</a>
+        <a href="../Theory/">Theory (Units 1–5)</a>
+        <a href="../ASSIGNMENTS/">Assignments</a>
+        <a class="active" href="./">PBL &amp; CI/CD</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="../">Home</a> / <span>PBL Project</span></div>
+
+    <section class="hero" style="padding:1.5rem 0 1.2rem;">
+      <span class="hero-badge">Project-Based Learning (PBL) &middot; CSFS3008P</span>
+      <h1><span class="gradient-text">DockerAPI — Containerized FastAPI &amp; CI/CD</span></h1>
+      <p class="lead">Project overview, interactive API documentation, automated <code>pytest</code> suite, Docker containerization, and GitHub Actions CI/CD pipeline for the Student Management API.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="DockerAPI/">Open Interactive API Docs &amp; Simulator</a>
+        <a class="btn" href="DockerAPI/README.md">DockerAPI README</a>
+        <a class="btn" href="README.md">PBL README</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Visual Architecture &amp; Endpoint Overview</h2>
+      <div class="screenshot-grid">
+        <figure class="screenshot-card">
+          <img src="screenshots/architecture.svg" alt="DockerAPI Architecture Diagram" />
+          <figcaption>Pipeline: FastAPI Service &rarr; Pytest TestClient &rarr; Docker Compose &rarr; GitHub Actions</figcaption>
+        </figure>
+        <figure class="screenshot-card">
+          <img src="screenshots/api-endpoints.svg" alt="DockerAPI Endpoint Matrix" />
+          <figcaption>API Endpoints Matrix &amp; Health Probe</figcaption>
+        </figure>
+        <figure class="screenshot-card">
+          <img src="screenshots/pytest-output.svg" alt="Pytest Automated Test &amp; Docker CI Output" />
+          <figcaption>Verified <code>pytest automationTesting.py -v</code> &amp; Docker Build Output</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card-grid">
+      <article class="card">
+        <span class="badge badge-cyan">Source</span>
+        <h3>FastAPI &amp; Middleware</h3>
+        <p><code>PBL/DockerAPI/main.py</code> defines Pydantic v2 models (<code>StudentCreate</code>, <code>StudentRecord</code>), request timing middleware, and full CRUD routes.</p>
+        <div class="card-actions"><a class="btn btn-sm" href="DockerAPI/main.py">Inspect main.py</a></div>
+      </article>
+      <article class="card">
+        <span class="badge badge-green">Testing</span>
+        <h3>Pytest Automated Suite</h3>
+        <p><code>automationTesting.py</code> uses FastAPI <code>TestClient</code> to verify <code>/</code>, <code>/health</code>, and the full Create-Read-Update-Delete-404 cycle.</p>
+        <div class="card-actions"><a class="btn btn-sm" href="DockerAPI/automationTesting.py">Inspect Tests</a></div>
+      </article>
+      <article class="card">
+        <span class="badge badge-indigo">Deployment</span>
+        <h3>Docker &amp; GitHub Actions</h3>
+        <p>Packaged on <code>python:3.12-slim</code> with container <code>HEALTHCHECK</code>, <code>docker-compose.yml</code>, and CI workflow <code>ActionsYaml.yaml</code>.</p>
+        <div class="card-actions"><a class="btn btn-sm" href="DockerAPI/Dockerfile">Dockerfile</a><a class="btn btn-sm" href="DockerAPI/docker-compose.yml">Compose</a></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Avnish Bhatt (SAP: 590016871) &middot; PBL DockerAPI</span>
+      <span><a href="../">Home</a> &middot; <a href="../LAB/">LAB</a> &middot; <a href="../Theory/">Theory</a> &middot; <a href="../ASSIGNMENTS/">Assignments</a></span>
+    </div>
+  </footer>
+</body>
+</html>

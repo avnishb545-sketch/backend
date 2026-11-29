@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" width="920" height="280">
+  <rect width="920" height="280" rx="14" fill="#050811"/>
+  <rect x="0" y="0" width="920" height="40" rx="14" fill="#0d1424"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/><circle cx="44" cy="20" r="6" fill="#f59e0b"/><circle cx="64" cy="20" r="6" fill="#10b981"/>
+  <text x="90" y="25" fill="#94a3b8" font-family="Consolas, monospace" font-size="13">CMS Project (MyCMS) — Express 5 + MongoDB Driver + EJS (Port 3000)</text>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="26" y="72" fill="#38bdf8">$ node LAB/EXP1/app.js</text>
+    <text x="26" y="98" fill="#34d399">Connected to MongoDB (cms_lab.posts) | Server running at http://localhost:3000</text>
+    <text x="26" y="134" fill="#e2e8f0">GET /              -&gt; views/index.ejs (posts.find().sort({ createdAt: -1 }))</text>
+    <text x="26" y="160" fill="#e2e8f0">GET /new           -&gt; views/new.ejs   (Create Post Form: title, author, content)</text>
+    <text x="26" y="186" fill="#34d399">POST /posts        -&gt; insertOne(...)  -&gt; 302 Redirect /</text>
+    <text x="26" y="212" fill="#e2e8f0">GET /posts/:id     -&gt; findOne({ _id: new ObjectId(id) }) -&gt; views/post.ejs</text>
+    <text x="26" y="246" fill="#fbbf24">Invalid ObjectId / Missing Post -&gt; HTTP 404 Post not found</text>
+  </g>
+</svg>

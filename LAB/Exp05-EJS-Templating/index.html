@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 05 (BE) — EJS Templating Engine | Avnish Bhatt</title>
+  <link rel="stylesheet" href="../../assets/css/portal.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
+      <nav class="nav-links">
+        <a href="../../">Overview</a>
+        <a class="active" href="../">LAB</a>
+        <a href="../../Theory/">Theory</a>
+        <a href="../../ASSIGNMENTS/">Assignments</a>
+        <a href="../../PBL/">PBL</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../">LAB</a> / <span>Exp 05 (BE) — EJS Templating Engine</span></div>
+
+    <section class="hero" style="padding:1.4rem 0 1.2rem;">
+      <span class="badge badge-green">Exp 05 (Backend) &middot; CO3 &middot; Port 3005</span>
+      <h1><span class="gradient-text">Dynamic SSR with EJS Templates</span></h1>
+      <p class="lead">Server-side rendering using Express and EJS templates: escaped expressions <code>&lt;%= %&gt;</code>, loops and conditionals <code>&lt;% %&gt;</code>, form submissions, and custom <code>404.ejs</code> fallback.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="app.js">View app.js</a>
+        <a class="btn" href="views/students.ejs">students.ejs</a>
+        <a class="btn" href="views/form.ejs">form.ejs</a>
+        <a class="btn" href="README.md">README.md</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Simulated Server-Side Rendered Student Roster (<code>GET /students</code> &amp; <code>POST /students</code>)</h2>
+      <div class="sim-controls">
+        <input class="sim-input" id="sName" placeholder="Student Name" />
+        <input class="sim-input" id="sSap" placeholder="SAP ID (e.g. 590017500)" />
+        <input class="sim-input" id="sBranch" value="CSE" placeholder="Branch" style="width:90px;" />
+        <input class="sim-input" id="sScore" type="number" value="90" placeholder="Score" style="width:90px;" />
+        <button class="btn btn-sm btn-primary" onclick="addStudent()">Simulate POST /students</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>SAP ID</th><th>Branch</th><th>Score</th></tr></thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Rendered Output Screenshot</h2>
+      <figure class="screenshot-card" style="margin:0;">
+        <img src="screenshots/output.svg" alt="Exp 05 EJS Server-Side Rendering Output" />
+        <figcaption>Server-side rendered student directory via <code>views/students.ejs</code> &amp; <code>POST /students</code></figcaption>
+      </figure>
+    </section>
+
+    <section class="panel">
+      <h2>Templates &amp; Routes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Route</th><th>Template</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /</code></td><td><code>views/index.ejs</code></td><td>Home dashboard showing total student count</td></tr>
+            <tr><td><code>GET /students</code></td><td><code>views/students.ejs</code></td><td>Loops through roster array via <code>&lt;% students.forEach(...) %&gt;</code></td></tr>
+            <tr><td><code>GET /students/new</code></td><td><code>views/form.ejs</code></td><td>HTML form submitting URL-encoded data to <code>POST /students</code></td></tr>
+            <tr><td><code>GET /students/:id</code></td><td><code>views/student-detail.ejs</code></td><td>Individual student profile or HTTP 404 <code>views/404.ejs</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const students = [
+      { id: 1, name: "Avnish Bhatt", sapId: "590016871", branch: "CSE", score: 94 },
+      { id: 2, name: "Rohan Verma", sapId: "590016902", branch: "CSE", score: 88 },
+      { id: 3, name: "Ananya Sharma", sapId: "590017114", branch: "IT", score: 91 }
+    ];
+    function renderRoster() {
+      document.getElementById("rosterBody").innerHTML = students.map(s =>
+        `<tr><td>${s.id}</td><td>${s.name}</td><td><code>${s.sapId}</code></td><td>${s.branch}</td><td><strong>${s.score}</strong></td></tr>`
+      ).join("");
+    }
+    function addStudent() {
+      const name = document.getElementById("sName").value.trim();
+      const sapId = document.getElementById("sSap").value.trim();
+      const branch = document.getElementById("sBranch").value.trim() || "CSE";
+      const score = Number(document.getElementById("sScore").value) || 0;
+      if (!name || !sapId) return alert("Name and SAP ID are required (400 validation in app.js).");
+      students.push({ id: students.length + 1, name, sapId, branch, score });
+      document.getElementById("sName").value = "";
+      document.getElementById("sSap").value = "";
+      renderRoster();
+    }
+    renderRoster();
+  </script>
+</body>
+</html>

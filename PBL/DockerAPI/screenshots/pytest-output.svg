@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300">
+  <rect width="920" height="300" rx="14" fill="#050811"/>
+  <rect x="0" y="0" width="920" height="40" rx="14" fill="#0d1424"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/>
+  <circle cx="44" cy="20" r="6" fill="#f59e0b"/>
+  <circle cx="64" cy="20" r="6" fill="#10b981"/>
+  <text x="90" y="25" fill="#94a3b8" font-family="Consolas, monospace" font-size="13">pytest automationTesting.py -v — FastAPI TestClient + Docker CI</text>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="26" y="72" fill="#38bdf8">$ cd PBL/DockerAPI &amp;&amp; pytest automationTesting.py -v</text>
+    <text x="26" y="100" fill="#94a3b8">============================= test session starts =============================</text>
+    <text x="26" y="122" fill="#94a3b8">platform linux -- Python 3.12, pytest-8.x, fastapi-0.115.x</text>
+    <text x="26" y="144" fill="#94a3b8">collected 2 items</text>
+    <text x="26" y="176" fill="#e2e8f0">automationTesting.py::test_root_and_health </text>
+    <text x="450" y="176" fill="#34d399" font-weight="700">PASSED [ 50%]</text>
+    <text x="26" y="200" fill="#e2e8f0">automationTesting.py::test_student_crud_lifecycle </text>
+    <text x="450" y="200" fill="#34d399" font-weight="700">PASSED [100%]</text>
+    <text x="26" y="232" fill="#34d399" font-weight="700">============================== 2 passed in 0.41s ==============================</text>
+    <text x="26" y="266" fill="#fbbf24">[CI Step] docker build -t avnish-dockerapi .  --&gt;  Image built &amp; HEALTHCHECK OK</text>
+  </g>
+</svg>

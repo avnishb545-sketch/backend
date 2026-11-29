@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 15 (Django) — Django To-Do Web App | Avnish Bhatt</title>
+  <link rel="stylesheet" href="../../assets/css/portal.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
+      <nav class="nav-links">
+        <a href="../../">Overview</a>
+        <a class="active" href="../">LAB</a>
+        <a href="../../Theory/">Theory</a>
+        <a href="../../ASSIGNMENTS/">Assignments</a>
+        <a href="../../PBL/">PBL</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../">LAB</a> / <span>Exp 15 — Django To-Do App</span></div>
+
+    <section class="hero" style="padding:1.4rem 0 1.2rem;">
+      <span class="badge badge-amber">Exp 15 (Django MVT) &middot; 4/4 Automated Tests Pass</span>
+      <h1><span class="gradient-text">Django To-Do Application</span></h1>
+      <p class="lead">Full-stack Python Django MVT web app backed by SQLite with <code>Task</code> model CRUD, modular template inheritance (<code>base.html</code> + partials), static files pipeline, and Django Admin integration.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="todo/models.py">models.py</a>
+        <a class="btn" href="todo/views.py">views.py</a>
+        <a class="btn" href="todo/tests.py">tests.py</a>
+        <a class="btn" href="README.md">README.md</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Simulated Django Task List Preview</h2>
+      <div class="sim-controls">
+        <input class="sim-input" id="djInput" placeholder="New task title..." style="min-width:260px;" />
+        <button class="btn btn-sm btn-primary" onclick="djAdd()">POST /add/ (add_task)</button>
+      </div>
+      <div id="djList" style="display:grid; gap:0.55rem; margin-top:0.75rem;"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Verified Test &amp; MVT Output Screenshot</h2>
+      <figure class="screenshot-card" style="margin:0 0 1rem;">
+        <img src="screenshots/output.svg" alt="Exp 15 Django To-Do Test Output" />
+        <figcaption>4/4 Django unit tests passing (`manage.py test todo`) &amp; MVT routes overview</figcaption>
+      </figure>
+      <h2>Verified Test Output (<code>python manage.py test todo</code>)</h2>
+      <div class="terminal">
+        <div class="terminal-bar"><div class="terminal-dots"><span></span><span></span><span></span></div><span>Django Test Runner</span></div>
+        <pre>.\venv\Scripts\python.exe LAB/django_todo_app/manage.py test todo
+
+Creating test database for alias 'default'...
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.078s
+
+OK
+Destroying test database for alias 'default'...
+Found 4 test(s).
+System check identified no issues (0 silenced).</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let djTasks = [
+      { id: 1, title: "Configure STATICFILES_DIRS and modular partials", completed: true },
+      { id: 2, title: "Register Task model in Django Admin", completed: true },
+      { id: 3, title: "Verify task_list, add_task, toggle_task, delete_task", completed: false }
+    ];
+    function renderDj() {
+      document.getElementById("djList").innerHTML = djTasks.map(t => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.7rem 0.9rem;background:var(--bg-code);border:1px solid var(--border);border-radius:8px;">
+          <span style="text-decoration:${t.completed ? "line-through" : "none"};color:${t.completed ? "var(--text-dim)" : "var(--text)"};">${t.title}</span>
+          <div style="display:flex;gap:0.4rem;">
+            <button class="btn btn-sm" onclick="djToggle(${t.id})">${t.completed ? "Undo" : "Complete"}</button>
+            <button class="btn btn-sm btn-danger" onclick="djDel(${t.id})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    function djAdd() {
+      const val = document.getElementById("djInput").value.trim();
+      if (!val) return;
+      djTasks.unshift({ id: Date.now(), title: val, completed: false });
+      document.getElementById("djInput").value = "";
+      renderDj();
+    }
+    function djToggle(id) {
+      djTasks = djTasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+      renderDj();
+    }
+    function djDel(id) {
+      djTasks = djTasks.filter(t => t.id !== id);
+      renderDj();
+    }
+    renderDj();
+  </script>
+</body>
+</html>

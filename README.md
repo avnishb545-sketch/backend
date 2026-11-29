@@ -69,15 +69,23 @@ Open the [CMS Project Page](LAB/EXP1/) for route tables, directory layout, and s
 
 ---
 
-### 4. [PBL TASK (`PBL/DockerAPI/`)](PBL/DockerAPI/)
+### 4. [Assignments (`ASSIGNMENTS/`)](ASSIGNMENTS/)
+
+- **Assignment 1 (`ASSIGNMENTS/Assignment1/`):** [Persistent Notes App Report](ASSIGNMENTS/Assignment1/README.md) and [Live Notes App](ASSIGNMENTS/Assignment1/) (`5/5` tests passing)
+- **Assignment 2 (`ASSIGNMENTS/Assignment2/`):** [PostgreSQL JSONB Report](ASSIGNMENTS/Assignment2/590016871assignment2.md) and [SQL & MongoDB Script Viewer](ASSIGNMENTS/Assignment2/viewer.html)
+
+---
+
+### 5. [PBL TASK (`PBL/DockerAPI/`)](PBL/)
 
 **PBL Assignment – DockerAPI (Containerized FastAPI Service)**
 
-A containerized Student Management API built with FastAPI, tested automatically with `pytest`, and wired with a GitHub Actions CI pipeline.
+A containerized Student Management API built with FastAPI, tested automatically with `pytest`, and wired with a GitHub Actions CI pipeline ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 ### What Was Implemented
 
 - **FastAPI Application ([`main.py`](PBL/DockerAPI/main.py)):** Stateless Student Management API with `/`, `/health`, and full CRUD routes under `/students`, plus structured request logging middleware.
 - **Automated Route Testing ([`automationTesting.py`](PBL/DockerAPI/automationTesting.py)):** Verifies all endpoints and `404` responses using FastAPI `TestClient` and `pytest`.
 - **Containerization ([`Dockerfile`](PBL/DockerAPI/Dockerfile) & [`docker-compose.yml`](PBL/DockerAPI/docker-compose.yml)):** Packages the service on `python:3.12-slim` with a `/health` check and single-command orchestration.
-- **CI/CD Pipeline ([`ActionsYaml.yaml`](PBL/DockerAPI/.github/workflows/ActionsYaml.yaml)):** Runs `pytest automationTesting.py` on push and pull requests to `main`, then builds the Docker image.
+- **CI/CD Pipeline ([`.github/workflows/ci.yml`](.github/workflows/ci.yml) & [`ActionsYaml.yaml`](PBL/DockerAPI/.github/workflows/ActionsYaml.yaml)):** Runs `pytest automationTesting.py`, Django tests, and Node.js test suites on push and pull requests to `main`, then builds the Docker image.
+- **Screenshots & Diagrams ([`PBL/screenshots/`](PBL/screenshots/)):** Architecture pipeline diagram, endpoint matrix, and verified `pytest` output preview.

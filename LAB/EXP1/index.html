@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyCMS — Express 5, MongoDB &amp; EJS Content Management System | Avnish Bhatt</title>
+  <link rel="stylesheet" href="../../assets/css/portal.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
+      <nav class="nav-links">
+        <a href="../../">Overview</a>
+        <a class="active" href="../">LAB</a>
+        <a href="../../Theory/">Theory</a>
+        <a href="../../ASSIGNMENTS/">Assignments</a>
+        <a href="../../PBL/">PBL</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../">LAB</a> / <span>EXP1 — MyCMS (MongoDB + EJS)</span></div>
+
+    <section class="hero" style="padding:1.4rem 0 1.2rem;">
+      <span class="badge badge-green">CMS Project &middot; Express 5 + MongoDB + EJS &middot; Port 3000</span>
+      <h1><span class="gradient-text">MyCMS — Content Management System</span></h1>
+      <p class="lead">Server-side rendered CMS backed by the official <code>mongodb</code> Node.js driver (<code>cms_lab.posts</code>), listing posts newest-first and resolving individual entries by BSON <code>ObjectId</code>.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="app.js">View app.js</a>
+        <a class="btn" href="views/index.ejs">views/index.ejs</a>
+        <a class="btn" href="views/new.ejs">views/new.ejs</a>
+        <a class="btn" href="README.md">README.md</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Interactive CMS Preview (<code>GET /</code> &amp; <code>POST /posts</code>)</h2>
+      <div class="sim-controls">
+        <input class="sim-input" id="cmsTitle" placeholder="Post title" />
+        <input class="sim-input" id="cmsAuthor" value="Avnish Bhatt" placeholder="Author" />
+        <input class="sim-input" id="cmsBody" placeholder="Post content..." style="min-width:240px;" />
+        <button class="btn btn-sm btn-primary" onclick="addPost()">Publish Entry (POST /posts)</button>
+      </div>
+      <div id="cmsFeed" class="card-grid" style="margin-top:0.85rem;"></div>
+    </section>
+
+    <section class="panel">
+      <h2>CMS Flow &amp; MongoDB Output Screenshot</h2>
+      <figure class="screenshot-card" style="margin:0;">
+        <img src="screenshots/output.svg" alt="MyCMS Express 5 MongoDB EJS Output" />
+        <figcaption>Express 5 + official MongoDB driver (<code>cms_lab.posts</code>) + EJS SSR route flow</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel">
+      <h2>Route Reference</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method</th><th>Route</th><th>MongoDB Operation</th><th>Template</th></tr></thead>
+          <tbody>
+            <tr><td><span class="method m-get">GET</span></td><td><code>/</code></td><td><code>postsCollection.find({}).sort({ createdAt: -1 })</code></td><td><code>views/index.ejs</code></td></tr>
+            <tr><td><span class="method m-get">GET</span></td><td><code>/new</code></td><td>Renders creation form</td><td><code>views/new.ejs</code></td></tr>
+            <tr><td><span class="method m-post">POST</span></td><td><code>/posts</code></td><td><code>postsCollection.insertOne({ title, content, author, createdAt })</code></td><td>Redirects to <code>/</code></td></tr>
+            <tr><td><span class="method m-get">GET</span></td><td><code>/posts/:id</code></td><td><code>postsCollection.findOne({ _id: new ObjectId(id) })</code></td><td><code>views/post.ejs</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const posts = [
+      { id: "6749c101a8b1234567890001", title: "Express 5 + MongoDB Driver Integration", author: "Avnish Bhatt", content: "Direct connection to mongodb://127.0.0.1:27017 using cms_lab database.", createdAt: "2026-11-28" },
+      { id: "6749c101a8b1234567890002", title: "EJS Server-Side Rendering Workflow", author: "Avnish Bhatt", content: "Dynamic post listing and BSON ObjectId detail routes.", createdAt: "2026-11-27" }
+    ];
+    function renderPosts() {
+      document.getElementById("cmsFeed").innerHTML = posts.map(p => `
+        <article class="card">
+          <div class="card-top"><span class="badge badge-cyan">ObjectId</span><span class="tag">${p.createdAt}</span></div>
+          <h3>${p.title}</h3>
+          <p>${p.content}</p>
+          <span style="font-size:0.8rem;color:var(--text-dim);">By ${p.author} &middot; <code>${p.id}</code></span>
+        </article>
+      `).join("");
+    }
+    function addPost() {
+      const title = document.getElementById("cmsTitle").value.trim();
+      const author = document.getElementById("cmsAuthor").value.trim() || "Avnish Bhatt";
+      const content = document.getElementById("cmsBody").value.trim();
+      if (!title || !content) return;
+      posts.unshift({
+        id: "6749c101a8b12345" + Math.floor(10000000 + Math.random() * 89999999),
+        title, author, content,
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+      document.getElementById("cmsTitle").value = "";
+      document.getElementById("cmsBody").value = "";
+      renderPosts();
+    }
+    renderPosts();
+  </script>
+</body>
+</html>

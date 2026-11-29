@@ -3,36 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unit 3 — TTL Caching &amp; Third-Party API Demo</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 920px; margin: 0 auto; padding: 28px 18px 48px; color: #24292f; line-height: 1.6; }
-    .nav { font-size: 14px; margin-bottom: 14px; color: #57606a; }
-    .nav a { color: #0969da; text-decoration: none; }
-    h1 { border-bottom: 1px solid #d0d7de; padding-bottom: 8px; margin-top: 0; }
-    .meta { color: #57606a; font-size: 14px; margin-bottom: 20px; }
-    .panel { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; }
-    select, button { padding: 8px 12px; border-radius: 6px; font: inherit; margin-right: 8px; }
-    button { background: #0969da; color: #fff; border: 0; cursor: pointer; font-weight: 600; }
-    button.danger { background: #cf222e; }
-    pre { background: #0d1117; color: #e6edf3; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; margin-top: 14px; }
-  </style>
+  <title>Unit 3 — TTL Caching &amp; Third-Party API Demo | Avnish Bhatt</title>
+  <link rel="stylesheet" href="../../assets/css/portal.css" />
 </head>
 <body>
-  <div class="nav"><a href="../../">Course Home</a> / <a href="../">Theory Coursework</a> / <a href="./">Unit 3 Docs</a></div>
-  <h1>Unit 3: Third-Party API &amp; TTL Cache-Aside Pattern</h1>
-  <div class="meta">Student: Avnish Bhatt &middot; SAP ID: 590016871 &middot; TTL: 8 seconds</div>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
+      <nav class="nav-links">
+        <a href="../../">Overview</a>
+        <a href="../../LAB/">LAB</a>
+        <a class="active" href="../">Theory</a>
+        <a href="../../ASSIGNMENTS/">Assignments</a>
+        <a href="../../PBL/">PBL</a>
+      </nav>
+    </div>
+  </header>
 
-  <div class="panel">
-    <select id="citySelect">
-      <option value="Dehradun">Dehradun</option>
-      <option value="Delhi">Delhi</option>
-      <option value="Mumbai">Mumbai</option>
-      <option value="Bengaluru">Bengaluru</option>
-    </select>
-    <button id="fetchBtn">GET /api/weather</button>
-    <button id="clearBtn" class="danger">DELETE /api/cache</button>
-    <pre id="out">Fetch a city twice within 8 seconds to observe X-Cache: MISS -> X-Cache: HIT.</pre>
-  </div>
+  <main class="container">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../">Theory (Units 1–5)</a> / <span>Unit 3: TTL Caching &amp; Third-Party APIs</span></div>
+
+    <section class="hero" style="padding:1.4rem 0 1.2rem;">
+      <span class="badge badge-amber">Unit 3 &middot; Caching &amp; External APIs</span>
+      <h1><span class="gradient-text">Unit 3: Third-Party API &amp; TTL Cache-Aside Pattern</span></h1>
+      <p class="lead">Demonstrates in-memory Cache-Aside lookup with an 8-second TTL expiration window, manual cache invalidation, and <code>X-Cache: HIT | MISS</code> diagnostics.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="server.js">View server.js</a>
+        <a class="btn" href="package.json">package.json</a>
+        <a class="btn" href="README.md">Unit 3 Notes</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Interactive TTL Cache Simulator</h2>
+      <div class="sim-controls">
+        <select id="citySelect" class="sim-input">
+          <option value="Dehradun">Dehradun</option>
+          <option value="Delhi">Delhi</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bengaluru">Bengaluru</option>
+        </select>
+        <button id="fetchBtn" class="btn btn-sm btn-primary">GET /api/weather</button>
+        <button id="clearBtn" class="btn btn-sm btn-danger">DELETE /api/cache</button>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar"><div class="terminal-dots"><span></span><span></span><span></span></div><span>Cache-Aside Diagnostic Console</span></div>
+        <pre id="out">Fetch a city twice within 8 seconds to observe X-Cache: MISS -&gt; X-Cache: HIT.</pre>
+      </div>
+    </section>
+  </main>
 
   <script>
     const TTL_MS = 8000;
@@ -45,12 +64,12 @@
       const now = Date.now();
       const entry = cache.get(city);
       if (entry && entry.expiresAt > now) {
-        out.textContent = `X-Cache: HIT (Latency: ~1 ms | TTL left: ${Math.ceil((entry.expiresAt - now)/1000)}s)\n` + JSON.stringify(entry.data, null, 2);
+        out.textContent = `X-Cache: HIT (Latency: ~1 ms | TTL left: ${Math.ceil((entry.expiresAt - now)/1000)}s)\n\n` + JSON.stringify(entry.data, null, 2);
         return;
       }
       const data = { city, tempC: temps[city], fetchedAt: new Date().toISOString() };
       cache.set(city, { data, expiresAt: now + TTL_MS });
-      out.textContent = `X-Cache: MISS (Upstream Latency: 120 ms | Cached for 8s)\n` + JSON.stringify(data, null, 2);
+      out.textContent = `X-Cache: MISS (Upstream Latency: 120 ms | Cached for 8s)\n\n` + JSON.stringify(data, null, 2);
     });
 
     document.getElementById("clearBtn").addEventListener("click", () => {

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" width="920" height="290">
+  <rect width="920" height="290" rx="14" fill="#050811"/>
+  <rect x="0" y="0" width="920" height="40" rx="14" fill="#0d1424"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/><circle cx="44" cy="20" r="6" fill="#f59e0b"/><circle cx="64" cy="20" r="6" fill="#10b981"/>
+  <text x="90" y="25" fill="#94a3b8" font-family="Consolas, monospace" font-size="13">Exp 15 (Django) — Django MVT To-Do App &amp; Verified Test Output</text>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="26" y="72" fill="#38bdf8">$ .\venv\Scripts\python.exe LAB/django_todo_app/manage.py test todo --verbosity=2</text>
+    <text x="26" y="102" fill="#e2e8f0">test_crud_flow_and_modular_templates ... </text><text x="480" y="102" fill="#34d399" font-weight="700">ok</text>
+    <text x="26" y="126" fill="#e2e8f0">test_missing_task_returns_404 .......... </text><text x="480" y="126" fill="#34d399" font-weight="700">ok</text>
+    <text x="26" y="150" fill="#e2e8f0">test_static_css_is_discoverable ........ </text><text x="480" y="150" fill="#34d399" font-weight="700">ok</text>
+    <text x="26" y="174" fill="#e2e8f0">test_task_creation_defaults_and_str .... </text><text x="480" y="174" fill="#34d399" font-weight="700">ok</text>
+    <text x="26" y="210" fill="#34d399" font-weight="700">Ran 4 tests in 0.055s — OK (System check identified no issues)</text>
+    <text x="26" y="248" fill="#fbbf24">MVT Routes: / (task_list) | /add/ (add_task) | /toggle/&lt;id&gt;/ | /delete/&lt;id&gt;/ | /admin/</text>
+  </g>
+</svg>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend Development (CSFS3008P) — Avnish Bhatt | UPES 2026</title>
+  <meta name="description" content="Backend Development coursework, Lab Experiments 01–15, Theory Units 1–5, Assignments, MyCMS, and Containerized FastAPI PBL (DockerAPI) by Avnish Bhatt." />
+  <link rel="stylesheet" href="assets/css/portal.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-dot"></span>
+        <span>Backend Dev &middot; UPES 2026</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="active" href="./">Overview</a>
+        <a href="LAB/">LAB (Exp 01–15)</a>
+        <a href="Theory/">Theory (Units 1–5)</a>
+        <a href="ASSIGNMENTS/">Assignments</a>
+        <a href="PBL/">PBL &amp; CI/CD</a>
+        <a href="#author">Author</a>
+        <a class="nav-cta" href="https://github.com/avnishb545-sketch/backend" target="_blank" rel="noopener">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">UPES Dehradun &middot; CSFS3008P &middot; SAP ID: 590016871</span>
+      <h1><span class="gradient-text">Backend Development Portfolio &amp; Coursework Hub</span></h1>
+      <p class="lead">
+        Complete practical repository by <strong>Avnish Bhatt</strong> covering 17 interactive laboratory modules (HTML5 through Socket.IO &amp; Django), 7 runnable Theory Unit implementations (Units 1–5), hybrid SQL/NoSQL assignments, a MongoDB-backed CMS, and a containerized FastAPI microservice with automated <code>pytest</code> &amp; GitHub Actions CI/CD.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="LAB/">Explore All Lab Experiments (01–15)</a>
+        <a class="btn" href="PBL/">Inspect PBL: DockerAPI &amp; CI/CD</a>
+        <a class="btn" href="Theory/">Theory Units 1–5</a>
+        <a class="btn" href="ASSIGNMENTS/">Assignments 1 &amp; 2</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">17</div>
+          <div class="stat-label">Lab Modules (Exp 01–15 + CMS)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">5 Units</div>
+          <div class="stat-label">7 Runnable Theory Demos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">2</div>
+          <div class="stat-label">Capstone Projects (DockerAPI &amp; MyCMS)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Docker + CI</div>
+          <div class="stat-label">pytest, Health Probes &amp; Actions YAML</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-header">
+        <div>
+          <h2>Featured Projects &amp; Production Backends</h2>
+          <p>End-to-end backend systems with REST APIs, database persistence, authentication, real-time sockets, and CI/CD.</p>
+        </div>
+        <a class="btn btn-sm" href="PBL/">Open PBL Portal &rarr;</a>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-green">PBL Capstone</span>
+            <span class="tag">FastAPI &middot; Docker &middot; pytest</span>
+          </div>
+          <h3>DockerAPI — Containerized Student Management API</h3>
+          <p>Stateless FastAPI service with Pydantic v2 validation, HTTP timing middleware, <code>/health</code> probe, <code>TestClient</code> automated test suite, Dockerfile, Compose stack, and GitHub Actions workflow.</p>
+          <div class="tag-row">
+            <span class="tag">GET/POST/PUT/DELETE /students</span>
+            <span class="tag">python:3.12-slim</span>
+            <span class="tag">ActionsYaml.yaml</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="PBL/DockerAPI/">Open API Docs &amp; Simulator</a>
+            <a class="btn btn-sm" href="PBL/">PBL Overview &amp; Screenshots</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-cyan">CMS Project</span>
+            <span class="tag">Node.js &middot; Express 5 &middot; MongoDB</span>
+          </div>
+          <h3>MyCMS — Server-Side Content Management System</h3>
+          <p>Express 5 + EJS + official MongoDB driver application persisting titled posts in <code>cms_lab.posts</code>, sorted newest-first with BSON <code>ObjectId</code> lookup and 404 handling.</p>
+          <div class="tag-row">
+            <span class="tag">GET /</span>
+            <span class="tag">GET /new</span>
+            <span class="tag">POST /posts</span>
+            <span class="tag">GET /posts/:id</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="LAB/EXP1/">Open CMS Interactive Docs</a>
+            <a class="btn btn-sm" href="LAB/EXP1/app.js">View app.js</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-indigo">Exp 15 &middot; Realtime</span>
+            <span class="tag">Socket.IO &middot; Express</span>
+          </div>
+          <h3>Real-Time Bidirectional Chat Server</h3>
+          <p>WebSocket server tracking active clients via <code>Map</code>, broadcasting join/leave presence notifications and live chat messages across connected browser sessions.</p>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="LAB/Exp15-Realtime-Chat-SocketIO/">Open Chat Docs &amp; Preview</a>
+            <a class="btn btn-sm" href="LAB/Exp15-Realtime-Chat-SocketIO/public/index.html">Client HTML</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-amber">Exp 15 &middot; Django MVT</span>
+            <span class="tag">Django &middot; SQLite &middot; 4 Tests Pass</span>
+          </div>
+          <h3>Django To-Do Web Application</h3>
+          <p>Modular Django MVT project with <code>Task</code> model CRUD, partial template includes, static assets pipeline, Django Admin registration, and 4 passing unit tests.</p>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="LAB/django_todo_app/">Open Django Showcase</a>
+            <a class="btn btn-sm" href="LAB/django_todo_app/todo/views.py">View views.py</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="domains">
+      <div class="section-header">
+        <div>
+          <h2>Coursework Architecture &amp; Navigation</h2>
+          <p>Every major folder includes a dedicated index webpage, live demos or API simulators, and runnable code.</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-cyan">LAB/</span>
+            <span class="tag">17 Modules</span>
+          </div>
+          <h3>Laboratory Experiments (Exp 01–15)</h3>
+          <p>Searchable &amp; filterable experiment catalog covering HTML5, CSS, Responsive UI, Bootstrap/Tailwind, Express Middleware, EJS, JWT Auth, Security/Docker, MongoDB, PostgreSQL, Django &amp; Socket.IO.</p>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="LAB/">Open Lab Index &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-indigo">Theory/</span>
+            <span class="tag">Units 1–5</span>
+          </div>
+          <h3>Theory Units 1–5 Implementations</h3>
+          <p>Seven hands-on theory implementations with interactive browser demos: Cookies &amp; Sessions, 3NF SQL &amp; RBAC Versioning, TTL Caching, Docker/CI Monitoring, Microservices &amp; Serverless.</p>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="Theory/">Open Theory Index &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="badge badge-green">ASSIGNMENTS/</span>
+            <span class="tag">Assignment 1 &amp; 2</span>
+          </div>
+          <h3>Graded Course Assignments</h3>
+          <p><strong>Assignment 1:</strong> Persistent Notes App using Web Storage &amp; JSON (5/5 tests passing). <strong>Assignment 2:</strong> PostgreSQL SQL + JSONB vs MongoDB hybrid benchmarking.</p>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="ASSIGNMENTS/">Open Assignments &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="highlights">
+      <div class="section-header">
+        <div>
+          <h2>Key Backend &amp; DevOps Highlights</h2>
+          <p>Core engineering topics implemented and verified across the repository.</p>
+        </div>
+        <a class="btn btn-sm" href="LAB/">View All 17 Labs &rarr;</a>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="badge badge-cyan">Exp 07 &amp; 08</span>
+          <h3>RESTful API &amp; JWT Authentication</h3>
+          <p>Books CRUD endpoints secured with <code>bcryptjs</code> password hashing and <code>Authorization: Bearer</code> JWT verification.</p>
+          <div class="card-actions">
+            <a class="btn btn-sm" href="LAB/Exp07-REST-API-and-Auth/">Interactive JWT Playground</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge badge-green">Exp 09–11</span>
+          <h3>Security, Rate Limiting &amp; Docker</h3>
+          <p>Production hardening using <code>helmet</code> headers, strict <code>cors</code> origin allowlists, <code>express-rate-limit</code>, and Docker Compose.</p>
+          <div class="card-actions">
+            <a class="btn btn-sm" href="LAB/Exp09-11-Security-RateLimit-Deploy/">Inspect Security Config</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge badge-indigo">Exp 13A &amp; 14</span>
+          <h3>MongoDB Auth &amp; PostgreSQL SQL</h3>
+          <p>Mongoose pre-save hooks &amp; session guards alongside normalized PostgreSQL DDL, B-tree indexing, and <code>GROUP BY</code> analytics.</p>
+          <div class="card-actions">
+            <a class="btn btn-sm" href="LAB/MongoDB-Auth/">MongoDB Auth</a>
+            <a class="btn btn-sm" href="LAB/PostgreSQL/">PostgreSQL SQL</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="structure">
+      <div class="panel">
+        <h2>Repository Structure</h2>
+        <p style="color:var(--text-muted); margin-top:0;">Cleanly organized into dedicated web portals and runnable modules for GitHub Pages and local development.</p>
+        <pre>BACKEND/
+├── index.html                  # Main Dark-UI Coursework &amp; Portfolio Portal
+├── README.md                   # GitHub Repository Overview
+├── assets/                     # Shared Dark-UI Stylesheet &amp; Interactive Filter Scripts
+├── LAB/
+│   ├── index.html              # Searchable Index for Exp 01–15 + MyCMS
+│   ├── ExpHTML5/               # Exp 01: Semantic HTML5, Canvas, SVG, Dialog
+│   ├── CSS/                    # Exp 02: CSS Specificity, Flexbox, Grid, Animations
+│   ├── ExpResponsive/          # Exp 03: Mobile-First Media Queries &amp; clamp()
+│   ├── exp04-bootstrap-tailwind/ &amp; Exp04-Middleware/
+│   ├── exp05-js-arrays-objects-functions/ &amp; Exp05-EJS-Templating/
+│   ├── exp07-08-es6-dom-events/ &amp; Exp07-REST-API-and-Auth/
+│   ├── Experiment09_11/ &amp; Exp09-11-Security-RateLimit-Deploy/
+│   ├── NodeJS-Express-EJS/     # Exp 12: Express Routing, Query Params &amp; EJS
+│   ├── MongoDB-Auth/           # Exp 13A: Mongoose, bcryptjs &amp; Sessions
+│   ├── PostgreSQL/             # Exp 14: Normalized DDL, Indexing &amp; Aggregations
+│   ├── django_todo_app/        # Exp 15: Django MVT To-Do App + 4 Tests
+│   ├── Exp15-Realtime-Chat-SocketIO/
+│   └── EXP1/                   # MyCMS: Express 5 + MongoDB + EJS
+├── Theory/
+│   ├── index.html              # Unit 1–5 Coursework &amp; Live Demos Portal
+│   ├── Unit1-Sessions-Cookies-API/
+│   ├── Unit2-SQL-Schema-Optimization/ &amp; Unit2-REST-Versioning-RBAC/
+│   ├── Unit3-Caching-ThirdParty-API/
+│   ├── Unit4-Docker-CICD-Monitoring/
+│   └── Unit5-Microservices-Discovery/ &amp; Unit5-Serverless-Profiling/
+├── ASSIGNMENTS/
+│   ├── index.html              # Assignments Portal (Web Storage &amp; PostgreSQL JSONB)
+│   ├── Assignment1/            # Persistent Notes App (5/5 Tests Pass)
+│   └── Assignment2/            # PostgreSQL JSONB + MongoDB Study &amp; Viewer
+└── PBL/
+    ├── index.html              # PBL Overview, Test Results &amp; Screenshots
+    ├── README.md
+    ├── screenshots/            # Architecture, Endpoint Matrix &amp; Pytest Outputs
+    └── DockerAPI/              # FastAPI + pytest + Dockerfile + GitHub Actions CI</pre>
+      </div>
+    </section>
+
+    <section class="section" id="author">
+      <div class="panel">
+        <div class="card-top">
+          <div>
+            <span class="badge badge-cyan">Author &amp; Contact</span>
+            <h2 style="margin:0.5rem 0 0.25rem;">Avnish Bhatt</h2>
+            <p style="margin:0; color:var(--text-muted);">
+              B.Tech Computer Science &amp; Engineering &middot; SAP ID: <strong>590016871</strong> &middot; UPES, Dehradun<br />
+              Course: <code>CSFS3008P</code> — Backend Development (2026)
+            </p>
+          </div>
+          <div class="hero-actions" style="margin:0;">
+            <a class="btn btn-primary" href="https://github.com/avnishb545-sketch" target="_blank" rel="noopener">GitHub Profile</a>
+            <a class="btn" href="https://github.com/avnishb545-sketch/backend" target="_blank" rel="noopener">Source Repository</a>
+            <a class="btn" href="https://github.com/avnishb545-sketch/backend/issues" target="_blank" rel="noopener">Open an Issue / Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Avnish Bhatt (SAP: 590016871) &middot; UPES Backend Development</span>
+      <span><a href="LAB/">LAB</a> &middot; <a href="Theory/">Theory</a> &middot; <a href="ASSIGNMENTS/">Assignments</a> &middot; <a href="PBL/">PBL</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/portal.js"></script>
+</body>
+</html>

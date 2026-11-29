@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratory Experiments (Exp 01–15 + CMS) — Avnish Bhatt</title>
+  <link rel="stylesheet" href="../assets/css/portal.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
+      <nav class="nav-links">
+        <a href="../">Overview</a>
+        <a class="active" href="./">LAB (Exp 01–15)</a>
+        <a href="../Theory/">Theory (Units 1–5)</a>
+        <a href="../ASSIGNMENTS/">Assignments</a>
+        <a href="../PBL/">PBL &amp; CI/CD</a>
+        <a class="nav-cta" href="https://github.com/avnishb545-sketch/backend/tree/main/LAB" target="_blank" rel="noopener">GitHub LAB/</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs">
+      <a href="../">Home</a> <span>/</span> <span>LAB (Experiments 01–15 &amp; CMS)</span>
+    </div>
+
+    <section class="hero" style="padding:1.6rem 0 1.4rem;">
+      <span class="hero-badge">CSFS3008P &middot; 17 Complete Lab Modules</span>
+      <h1><span class="gradient-text">Backend Development Laboratory Index</span></h1>
+      <p class="lead">
+        Browse all experiments from Exp 01 (HTML5) through Exp 15 (Django &amp; Socket.IO) plus the MyCMS project. Every module has an interactive webpage or live API/output documentation page with verified run steps.
+      </p>
+    </section>
+
+    <section class="section" style="padding-top:0.5rem;">
+      <div class="toolbar">
+        <div class="filter-pills">
+          <button class="pill-btn active" data-filter-btn="all">All (17)</button>
+          <button class="pill-btn" data-filter-btn="frontend">Frontend &amp; DOM</button>
+          <button class="pill-btn" data-filter-btn="express">Express &amp; EJS</button>
+          <button class="pill-btn" data-filter-btn="api">APIs, JWT &amp; Security</button>
+          <button class="pill-btn" data-filter-btn="database">MongoDB &amp; PostgreSQL</button>
+          <button class="pill-btn" data-filter-btn="fullstack">Django, CMS &amp; Realtime</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span class="badge badge-cyan" data-visible-count>17 / 17 shown</span>
+          <input class="search-input" type="search" placeholder="Search Exp 01–15, JWT, Django..." data-card-search />
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="card" data-filter-card data-category="frontend">
+          <div class="card-top"><span class="badge badge-cyan">Exp 01</span><span class="tag">CO2 &middot; Live HTML</span></div>
+          <h3>HTML5 Semantic Elements &amp; Media</h3>
+          <p>Semantic landmarks (<code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>), rich HTML5 form inputs, Canvas 2D, SVG graphics, and native <code>&lt;dialog&gt;</code> &amp; <code>&lt;details&gt;</code>.</p>
+          <div class="tag-row"><span class="tag">HTML5</span><span class="tag">Canvas</span><span class="tag">SVG</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="ExpHTML5/">Open Live Webpage</a>
+            <a class="btn btn-sm" href="ExpHTML5/README.md">README</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="frontend">
+          <div class="card-top"><span class="badge badge-cyan">Exp 02</span><span class="tag">CO2 &middot; Live HTML</span></div>
+          <h3>CSS Types, Specificity, Flexbox &amp; Grid</h3>
+          <p>Demonstrates cascading precedence (<code>Inline &gt; ID &gt; Class &gt; Element</code>), Box Model visualizer, 1D Flexbox vs 2D Grid, keyframe animations, and CSS variables.</p>
+          <div class="tag-row"><span class="tag">CSS3</span><span class="tag">Flexbox</span><span class="tag">Grid</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="CSS/">Open Live Webpage</a>
+            <a class="btn btn-sm" href="CSS/styles.css">styles.css</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="frontend">
+          <div class="card-top"><span class="badge badge-cyan">Exp 03</span><span class="tag">CO2 &middot; Live HTML</span></div>
+          <h3>Responsive Web Design</h3>
+          <p>Mobile-first responsive layout using <code>480px</code>, <code>768px</code>, and <code>1024px</code> breakpoints, fluid <code>clamp()</code> typography, and accessible drawer navigation.</p>
+          <div class="tag-row"><span class="tag">Media Queries</span><span class="tag">clamp()</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="ExpResponsive/">Open Live Webpage</a>
+            <a class="btn btn-sm" href="ExpResponsive/README.md">README</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="frontend">
+          <div class="card-top"><span class="badge badge-cyan">Exp 04 (UI)</span><span class="tag">Live HTML</span></div>
+          <h3>Bootstrap 5.3 &amp; Tailwind CSS</h3>
+          <p>NovaGrid Studio built twice to compare Bootstrap component utilities against Tailwind utility classes, responsive grids, and theming.</p>
+          <div class="tag-row"><span class="tag">Bootstrap 5.3</span><span class="tag">Tailwind CSS</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="exp04-bootstrap-tailwind/">Launcher</a>
+            <a class="btn btn-sm" href="exp04-bootstrap-tailwind/bootstrap.html">Bootstrap</a>
+            <a class="btn btn-sm" href="exp04-bootstrap-tailwind/tailwind.html">Tailwind</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="express,api">
+          <div class="card-top"><span class="badge badge-green">Exp 04 (BE)</span><span class="tag">CO3 &middot; Port 3004</span></div>
+          <h3>Express Middleware Pipeline</h3>
+          <p>UTC request-timing logger, JSON/URL-encoded body parsing, custom <code>x-auth-token</code> route guard, and 4-parameter centralized error handler.</p>
+          <div class="tag-row"><span class="tag">Express.js</span><span class="tag">Auth Guard</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="Exp04-Middleware/">Open Docs &amp; Simulator</a>
+            <a class="btn btn-sm" href="Exp04-Middleware/app.js">app.js</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="frontend">
+          <div class="card-top"><span class="badge badge-cyan">Exp 05 (JS)</span><span class="tag">8/8 Tests Pass</span></div>
+          <h3>JS Arrays, Objects &amp; Closures</h3>
+          <p>Higher-order array methods, destructuring, optional chaining, closures, and a validated Student Data Management Utility (<code>createDataManager</code>).</p>
+          <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">Node Tests</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="exp05-js-arrays-objects-functions/">Open Web App</a>
+            <a class="btn btn-sm" href="exp05-js-arrays-objects-functions/tests.js">tests.js</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="express">
+          <div class="card-top"><span class="badge badge-green">Exp 05 (BE)</span><span class="tag">CO3 &middot; Port 3005</span></div>
+          <h3>EJS Templating Engine (SSR)</h3>
+          <p>Server-side rendered student directory using EJS views (<code>index.ejs</code>, <code>students.ejs</code>, <code>form.ejs</code>, <code>student-detail.ejs</code>, <code>404.ejs</code>).</p>
+          <div class="tag-row"><span class="tag">Express</span><span class="tag">EJS</span><span class="tag">SSR</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="Exp05-EJS-Templating/">Open Docs &amp; Preview</a>
+            <a class="btn btn-sm" href="Exp05-EJS-Templating/app.js">app.js</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="frontend">
+          <div class="card-top"><span class="badge badge-cyan">Exp 07 &amp; 08 (JS)</span><span class="tag">4/4 Tests Pass</span></div>
+          <h3>ES6 Modules, DOM &amp; Event Delegation</h3>
+          <p>ES6 classes, inheritance, <code>async</code>/<code>await</code>, module exports, interactive DOM lab hub, and a standalone ES6 To-Do List application.</p>
+          <div class="tag-row"><span class="tag">ES6</span><span class="tag">DOM</span><span class="tag">To-Do App</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="exp07-08-es6-dom-events/">Open Lab Hub</a>
+            <a class="btn btn-sm" href="exp07-08-es6-dom-events/todo/">To-Do App</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="api">
+          <div class="card-top"><span class="badge badge-indigo">Exp 07 &amp; 08 (API)</span><span class="tag">CO3 &middot; Port 3007</span></div>
+          <h3>RESTful API &amp; JWT Authentication</h3>
+          <p>Books catalog CRUD API protected by <code>bcryptjs</code> password hashing and signed <code>Authorization: Bearer</code> JSON Web Tokens.</p>
+          <div class="tag-row"><span class="tag">JWT</span><span class="tag">bcryptjs</span><span class="tag">REST CRUD</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="Exp07-REST-API-and-Auth/">Open JWT Playground</a>
+            <a class="btn btn-sm" href="Exp07-REST-API-and-Auth/server.js">server.js</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="frontend,api">
+          <div class="card-top"><span class="badge badge-cyan">Exp 09–11 (AJAX)</span><span class="tag">Live HTML + API</span></div>
+          <h3>AJAX, XML, JSON, jQuery &amp; Node API</h3>
+          <p>Student &amp; Course Directory demonstrating <code>Fetch API</code>, <code>DOMParser</code> XML parsing, <code>jQuery $.ajax</code>, and a Node HTTP server.</p>
+          <div class="tag-row"><span class="tag">Fetch</span><span class="tag">XML/JSON</span><span class="tag">jQuery</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="Experiment09_11/">Open Live Directory</a>
+            <a class="btn btn-sm" href="Experiment09_11/server.js">server.js</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="api">
+          <div class="card-top"><span class="badge badge-indigo">Exp 09–11 (Sec)</span><span class="tag">CO3 &middot; Port 3009</span></div>
+          <h3>Security, Rate Limiting &amp; Docker</h3>
+          <p>Hardened Express backend with <code>helmet</code> headers, <code>cors</code> origin allowlist, tiered <code>express-rate-limit</code>, <code>/health</code> probe, and Docker Compose.</p>
+          <div class="tag-row"><span class="tag">Helmet</span><span class="tag">Rate Limit</span><span class="tag">Docker</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="Exp09-11-Security-RateLimit-Deploy/">Open Security Docs</a>
+            <a class="btn btn-sm" href="Exp09-11-Security-RateLimit-Deploy/server.js">server.js</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="express">
+          <div class="card-top"><span class="badge badge-green">Exp 12</span><span class="tag">CO3 &middot; Port 3000</span></div>
+          <h3>Node.js, Express &amp; EJS Routing</h3>
+          <p>Route parameters (<code>/users/:username</code>), query string filtering (<code>?q=</code>), POST body parsing, static files, and custom <code>404</code> template handling.</p>
+          <div class="tag-row"><span class="tag">Express</span><span class="tag">Params &amp; Query</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="NodeJS-Express-EJS/">Open Docs &amp; Simulator</a>
+            <a class="btn btn-sm" href="NodeJS-Express-EJS/app.js">app.js</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="database,api">
+          <div class="card-top"><span class="badge badge-amber">Exp 13A</span><span class="tag">CO3 &middot; Port 4000</span></div>
+          <h3>MongoDB &amp; Express Authentication</h3>
+          <p>Mongoose schema with 10-round <code>bcryptjs</code> pre-save hashing, <code>select: false</code> password projection, <code>express-session</code>, and <code>/dashboard</code> guard.</p>
+          <div class="tag-row"><span class="tag">MongoDB</span><span class="tag">Mongoose</span><span class="tag">Sessions</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="MongoDB-Auth/">Open Auth Flow Docs</a>
+            <a class="btn btn-sm" href="MongoDB-Auth/server.js">server.js</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="database">
+          <div class="card-top"><span class="badge badge-amber">Exp 14</span><span class="tag">CO3 &middot; SQL</span></div>
+          <h3>PostgreSQL Relational Database</h3>
+          <p>Normalized <code>branches</code> &amp; <code>students</code> tables with <code>FOREIGN KEY</code> &amp; <code>CHECK</code> constraints, B-tree index, <code>GROUP BY</code> stats, and <code>CASE</code> grades.</p>
+          <div class="tag-row"><span class="tag">PostgreSQL</span><span class="tag">DDL/SQL</span><span class="tag">Indexes</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="PostgreSQL/">Open SQL &amp; Output Preview</a>
+            <a class="btn btn-sm" href="PostgreSQL/exp14_postgresql.sql">SQL File</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="fullstack">
+          <div class="card-top"><span class="badge badge-amber">Exp 15 (Django)</span><span class="tag">4/4 Tests Pass</span></div>
+          <h3>Django To-Do Application (MVT)</h3>
+          <p>Full-stack Python Django app with <code>Task</code> model CRUD, template partials, static assets, Django Admin, and 4 passing automated tests.</p>
+          <div class="tag-row"><span class="tag">Django</span><span class="tag">SQLite</span><span class="tag">MVT</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="django_todo_app/">Open Django Showcase</a>
+            <a class="btn btn-sm" href="django_todo_app/todo/models.py">models.py</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="fullstack">
+          <div class="card-top"><span class="badge badge-indigo">Exp 15 (Socket.IO)</span><span class="tag">Port 3015</span></div>
+          <h3>Real-time Chat with Socket.IO</h3>
+          <p>Event-driven WebSocket server handling <code>join</code>, <code>chat_message</code>, <code>users</code> presence list, and <code>disconnect</code> broadcasts.</p>
+          <div class="tag-row"><span class="tag">Socket.IO</span><span class="tag">WebSockets</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="Exp15-Realtime-Chat-SocketIO/">Open Chat Docs &amp; Sim</a>
+            <a class="btn btn-sm" href="Exp15-Realtime-Chat-SocketIO/public/index.html">Client UI</a>
+          </div>
+        </article>
+
+        <article class="card" data-filter-card data-category="fullstack,database,express">
+          <div class="card-top"><span class="badge badge-green">CMS Project</span><span class="tag">Port 3000</span></div>
+          <h3>MyCMS (Express 5 + MongoDB + EJS)</h3>
+          <p>Content Management System backed by <code>cms_lab.posts</code> supporting newest-first listing, post creation forms, and BSON <code>ObjectId</code> detail pages.</p>
+          <div class="tag-row"><span class="tag">Express 5</span><span class="tag">MongoDB Driver</span><span class="tag">EJS</span></div>
+          <div class="card-actions">
+            <a class="btn btn-sm btn-primary" href="EXP1/">Open CMS Showcase</a>
+            <a class="btn btn-sm" href="EXP1/app.js">app.js</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Avnish Bhatt (SAP: 590016871) &middot; Laboratory Experiments Index</span>
+      <span><a href="../">Home</a> &middot; <a href="../Theory/">Theory</a> &middot; <a href="../ASSIGNMENTS/">Assignments</a> &middot; <a href="../PBL/">PBL</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/portal.js"></script>
+</body>
+</html>

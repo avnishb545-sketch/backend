@@ -1,0 +1,51 @@
+name: Backend Coursework CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  fastapi-pbl-and-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FastAPI PBL dependencies
+        run: pip install -r PBL/DockerAPI/requirements.txt
+      - name: Run PBL FastAPI pytest suite
+        working-directory: PBL/DockerAPI
+        run: pytest automationTesting.py -v
+      - name: Build DockerAPI container image
+        working-directory: PBL/DockerAPI
+        run: docker build -t avnish-dockerapi .
+
+  django-lab-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Django
+        run: pip install django
+      - name: Run Exp 15 Django tests
+        run: python LAB/django_todo_app/manage.py test todo --verbosity=2
+
+  nodejs-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Assignment 1 & Lab JS tests
+        run: |
+          node ASSIGNMENTS/Assignment1/tests.js
+          node LAB/exp05-js-arrays-objects-functions/tests.js
+          node LAB/exp07-08-es6-dom-events/tests.js
+          node LAB/Experiment09_11/tests.js
+          node --test Theory/Unit4-Docker-CICD-Monitoring/server.test.js

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" width="920" height="290">
+  <rect width="920" height="290" rx="14" fill="#050811"/>
+  <rect x="0" y="0" width="920" height="40" rx="14" fill="#0d1424"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/><circle cx="44" cy="20" r="6" fill="#f59e0b"/><circle cx="64" cy="20" r="6" fill="#10b981"/>
+  <text x="90" y="25" fill="#94a3b8" font-family="Consolas, monospace" font-size="13">Exp 09–11 (Security) — Helmet Headers, Rate Limiter &amp; Docker Compose (Port 3009)</text>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="26" y="72" fill="#38bdf8">$ curl -i http://localhost:3009/health</text>
+    <text x="26" y="98" fill="#34d399">HTTP/1.1 200 OK</text>
+    <text x="26" y="122" fill="#a5b4fc">X-Content-Type-Options: nosniff | X-Frame-Options: SAMEORIGIN | HSTS: max-age=15552000</text>
+    <text x="26" y="146" fill="#e2e8f0">{"status":"ok","uptimeSeconds":42,"student":"Avnish Bhatt","sapId":"590016871"}</text>
+    <text x="26" y="186" fill="#38bdf8">$ POST /api/auth/login (6th request within 15-min window)</text>
+    <text x="26" y="212" fill="#f87171">HTTP/1.1 429 Too Many Requests | RateLimit-Limit: 5 | RateLimit-Remaining: 0</text>
+    <text x="26" y="254" fill="#fbbf24">$ docker compose up --build  --&gt;  Container up &amp; healthy on :3009</text>
+  </g>
+</svg>

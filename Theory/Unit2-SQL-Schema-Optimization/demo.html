@@ -3,36 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unit 2 — SQL 3NF Schema &amp; Index Optimization Demo</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 940px; margin: 0 auto; padding: 28px 18px 48px; color: #24292f; line-height: 1.6; }
-    .nav { font-size: 14px; margin-bottom: 14px; color: #57606a; }
-    .nav a { color: #0969da; text-decoration: none; }
-    h1 { border-bottom: 1px solid #d0d7de; padding-bottom: 8px; margin-top: 0; }
-    .meta { color: #57606a; font-size: 14px; margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .card { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 14px; }
-    button { background: #0969da; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-right: 8px; }
-    pre { background: #0d1117; color: #e6edf3; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
-  </style>
+  <title>Unit 2 — SQL 3NF Schema &amp; Index Optimization Demo | Avnish Bhatt</title>
+  <link rel="stylesheet" href="../../assets/css/portal.css" />
 </head>
 <body>
-  <div class="nav"><a href="../../">Course Home</a> / <a href="../">Theory Coursework</a> / <a href="./">Unit 2 SQL Docs</a></div>
-  <h1>Unit 2: 3NF Normalization &amp; B-Tree Indexing</h1>
-  <div class="meta">Student: Avnish Bhatt &middot; SAP ID: 590016871</div>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
+      <nav class="nav-links">
+        <a href="../../">Overview</a>
+        <a href="../../LAB/">LAB</a>
+        <a class="active" href="../">Theory</a>
+        <a href="../../ASSIGNMENTS/">Assignments</a>
+        <a href="../../PBL/">PBL</a>
+      </nav>
+    </div>
+  </header>
 
-  <div class="grid">
-    <div class="card"><strong>1NF</strong><br />Atomic values, primary keys, no repeating course arrays per row.</div>
-    <div class="card"><strong>2NF</strong><br /><code>enrollments(student_id, course_id, grade)</code> eliminates partial key dependencies.</div>
-    <div class="card"><strong>3NF</strong><br /><code>departments</code> extracted from <code>students</code> to remove transitive dependencies.</div>
-  </div>
+  <main class="container">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../">Theory (Units 1–5)</a> / <span>Unit 2: SQL 3NF &amp; Indexing</span></div>
 
-  <div class="card">
-    <h2>Query Execution Plan Comparison</h2>
-    <button id="seqBtn">Without Index (Seq Scan)</button>
-    <button id="idxBtn">With B-Tree Index (Index Scan)</button>
-    <pre id="planOut">Select a scan mode to compare EXPLAIN ANALYZE costs.</pre>
-  </div>
+    <section class="hero" style="padding:1.4rem 0 1.2rem;">
+      <span class="badge badge-green">Unit 2 &middot; SQL &amp; Normalization</span>
+      <h1><span class="gradient-text">Unit 2: 3NF Normalization &amp; B-Tree Indexing</span></h1>
+      <p class="lead">Relational schema design eliminating update/delete anomalies across 1NF, 2NF, and 3NF, paired with B-Tree index query plan benchmarks.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="schema_and_queries.sql">View schema_and_queries.sql</a>
+        <a class="btn" href="README.md">Unit 2 Notes</a>
+      </div>
+    </section>
+
+    <section class="card-grid" style="margin-bottom:1.25rem;">
+      <article class="card">
+        <span class="badge badge-cyan">1NF</span>
+        <h3>First Normal Form</h3>
+        <p>Atomic column values, primary keys on every entity, and no repeating course arrays per row.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-green">2NF</span>
+        <h3>Second Normal Form</h3>
+        <p><code>enrollments(student_id, course_id, grade)</code> eliminates partial key dependencies.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-indigo">3NF</span>
+        <h3>Third Normal Form</h3>
+        <p><code>departments</code> extracted from <code>students</code> to remove transitive dependencies.</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Query Execution Plan Comparison (<code>EXPLAIN ANALYZE</code>)</h2>
+      <div class="sim-controls">
+        <button id="seqBtn" class="btn btn-sm">Without Index (Seq Scan)</button>
+        <button id="idxBtn" class="btn btn-sm btn-primary">With B-Tree Index (Index Scan)</button>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar"><div class="terminal-dots"><span></span><span></span><span></span></div><span>PostgreSQL Query Planner</span></div>
+        <pre id="planOut">Select a scan mode to compare EXPLAIN ANALYZE costs.</pre>
+      </div>
+    </section>
+  </main>
 
   <script>
     document.getElementById("seqBtn").addEventListener("click", () => {

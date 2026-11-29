@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" width="920" height="290">
+  <rect width="920" height="290" rx="14" fill="#050811"/>
+  <rect x="0" y="0" width="920" height="40" rx="14" fill="#0d1424"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/><circle cx="44" cy="20" r="6" fill="#f59e0b"/><circle cx="64" cy="20" r="6" fill="#10b981"/>
+  <text x="90" y="25" fill="#94a3b8" font-family="Consolas, monospace" font-size="13">Exp 13A — MongoDB Mongoose + bcryptjs + express-session Output (Port 4000)</text>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="26" y="72" fill="#38bdf8">1. POST /auth/register  --&gt;  Mongoose pre-save hook (10-round bcryptjs hash)</text>
+    <text x="26" y="98" fill="#34d399">HTTP/1.1 201 Created  {"id":"6749ab21c9f01234567890ab","username":"avnish","email":"avnish@upes.ac.in"}</text>
+    <text x="26" y="138" fill="#38bdf8">2. POST /auth/login  --&gt;  Set-Cookie: connect.sid=s%3A...; HttpOnly; SameSite=Lax</text>
+    <text x="26" y="164" fill="#e2e8f0">HTTP/1.1 200 OK  {"message":"Logged in","username":"avnish"}</text>
+    <text x="26" y="204" fill="#38bdf8">3. GET /dashboard  --&gt;  Session verified; password excluded via select: false</text>
+    <text x="26" y="230" fill="#34d399">HTTP/1.1 200 OK  {"message":"Welcome to protected dashboard","user":{"username":"avnish"}}</text>
+    <text x="26" y="264" fill="#fbbf24">4. Unauthenticated GET /dashboard  --&gt;  HTTP/1.1 401 Unauthorized</text>
+  </g>
+</svg>

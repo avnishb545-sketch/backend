@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 14 — PostgreSQL Relational Database | Avnish Bhatt</title>
+  <link rel="stylesheet" href="../../assets/css/portal.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
+      <nav class="nav-links">
+        <a href="../../">Overview</a>
+        <a class="active" href="../">LAB</a>
+        <a href="../../Theory/">Theory</a>
+        <a href="../../ASSIGNMENTS/">Assignments</a>
+        <a href="../../PBL/">PBL</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../">LAB</a> / <span>Exp 14 — PostgreSQL Relational Database</span></div>
+
+    <section class="hero" style="padding:1.4rem 0 1.2rem;">
+      <span class="badge badge-amber">Exp 14 &middot; CO3 &middot; PostgreSQL</span>
+      <h1><span class="gradient-text">PostgreSQL DDL, Constraints, Indexing &amp; Analytics</span></h1>
+      <p class="lead">Normalized <code>branches</code> and <code>students</code> schema enforcing <code>PRIMARY KEY</code>, <code>UNIQUE</code>, <code>FOREIGN KEY</code>, and <code>CHECK (marks &gt;= 0 AND marks &lt;= 100)</code> constraints, B-tree indexing, <code>GROUP BY</code> aggregation, and <code>CASE</code> grade evaluation.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="exp14_postgresql.sql">View exp14_postgresql.sql</a>
+        <a class="btn" href="README.md">README.md</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Query Execution Output Screenshot</h2>
+      <figure class="screenshot-card" style="margin:0;">
+        <img src="screenshots/output.svg" alt="Exp 14 PostgreSQL Query Output" />
+        <figcaption>Verified <code>psql</code> DDL creation, <code>GROUP BY branch_code</code> stats, and <code>CASE</code> grades</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel">
+      <h2>Query Output: Branch Aggregation (<code>GROUP BY branch_code</code>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>branch</th><th>total_students</th><th>avg_marks</th></tr></thead>
+          <tbody>
+            <tr><td><code>CSE</code></td><td>3</td><td>93.00</td></tr>
+            <tr><td><code>ECE</code></td><td>1</td><td>88.50</td></tr>
+            <tr><td><code>IT</code></td><td>1</td><td>85.75</td></tr>
+            <tr><td><code>MECH</code></td><td>1</td><td>79.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Query Output: Conditional Grade Evaluation (<code>CASE</code> after <code>UPDATE</code>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>sap_id</th><th>full_name</th><th>marks</th><th>grade</th></tr></thead>
+          <tbody>
+            <tr><td><code>590016871</code></td><td>Avnish Bhatt</td><td>95.00</td><td><span class="badge badge-green">O (Outstanding)</span></td></tr>
+            <tr><td><code>590017114</code></td><td>Ananya Sharma</td><td>93.00</td><td><span class="badge badge-green">O (Outstanding)</span></td></tr>
+            <tr><td><code>590016902</code></td><td>Rohan Verma</td><td>91.00</td><td><span class="badge badge-green">O (Outstanding)</span></td></tr>
+            <tr><td><code>590017205</code></td><td>Karan Mehta</td><td>88.50</td><td><span class="badge badge-cyan">A+ (Excellent)</span></td></tr>
+            <tr><td><code>590017309</code></td><td>Priya Nair</td><td>85.75</td><td><span class="badge badge-cyan">A+ (Excellent)</span></td></tr>
+            <tr><td><code>590017412</code></td><td>Vikram Rao</td><td>79.00</td><td><span class="badge badge-amber">A (Good)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Execute Script via <code>psql</code></h2>
+      <pre>psql -U postgres -d postgres -f LAB/PostgreSQL/exp14_postgresql.sql</pre>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" width="920" height="280">
+  <rect width="920" height="280" rx="14" fill="#050811"/>
+  <rect x="0" y="0" width="920" height="40" rx="14" fill="#0d1424"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/><circle cx="44" cy="20" r="6" fill="#f59e0b"/><circle cx="64" cy="20" r="6" fill="#10b981"/>
+  <text x="90" y="25" fill="#94a3b8" font-family="Consolas, monospace" font-size="13">Exp 04 (Backend) — Express Middleware Pipeline Output (Port 3004)</text>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="26" y="70" fill="#38bdf8">$ node LAB/Exp04-Middleware/app.js</text>
+    <text x="26" y="96" fill="#34d399">Exp 04 Middleware server running on http://localhost:3004</text>
+    <text x="26" y="130" fill="#cbd5e1">[2026-11-29T07:05:12.410Z] GET /api/public     -&gt; 200 (2ms)</text>
+    <text x="26" y="156" fill="#f87171">[2026-11-29T07:05:18.104Z] GET /api/protected  -&gt; 401 Unauthorized (missing x-auth-token)</text>
+    <text x="26" y="182" fill="#34d399">[2026-11-29T07:05:24.892Z] GET /api/protected  -&gt; 200 OK (token verified: upes-secret-2026)</text>
+    <text x="26" y="208" fill="#34d399">[2026-11-29T07:05:31.015Z] POST /api/echo      -&gt; 201 Created (express.json parsed)</text>
+    <text x="26" y="234" fill="#fbbf24">[2026-11-29T07:05:39.208Z] GET /api/boom       -&gt; 500 Internal Server Error (4-arg errorHandler)</text>
+  </g>
+</svg>

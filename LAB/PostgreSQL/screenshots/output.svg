@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300">
+  <rect width="920" height="300" rx="14" fill="#050811"/>
+  <rect x="0" y="0" width="920" height="40" rx="14" fill="#0d1424"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/><circle cx="44" cy="20" r="6" fill="#f59e0b"/><circle cx="64" cy="20" r="6" fill="#10b981"/>
+  <text x="90" y="25" fill="#94a3b8" font-family="Consolas, monospace" font-size="13">Exp 14 — PostgreSQL Relational Schema, GROUP BY &amp; CASE Grade Output</text>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="26" y="70" fill="#38bdf8">psql=# \i LAB/PostgreSQL/exp14_postgresql.sql</text>
+    <text x="26" y="96" fill="#94a3b8">CREATE TABLE branches | CREATE TABLE students | CREATE INDEX idx_students_branch</text>
+    <text x="26" y="130" fill="#fbbf24">-- GROUP BY branch_code Aggregation:</text>
+    <text x="26" y="154" fill="#e2e8f0"> branch | total_students | avg_marks</text>
+    <text x="26" y="176" fill="#34d399"> CSE    |              3 |     93.00</text>
+    <text x="26" y="198" fill="#e2e8f0"> ECE    |              1 |     88.50</text>
+    <text x="26" y="220" fill="#e2e8f0"> IT     |              1 |     85.75</text>
+    <text x="26" y="242" fill="#e2e8f0"> MECH   |              1 |     79.00</text>
+    <text x="26" y="274" fill="#38bdf8">590016871 | Avnish Bhatt | marks: 95.00 | grade: O (Outstanding)</text>
+  </g>
+</svg>

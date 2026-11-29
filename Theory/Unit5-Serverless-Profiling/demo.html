@@ -3,30 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unit 5 — Serverless FaaS &amp; Profiling Demo</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 920px; margin: 0 auto; padding: 28px 18px 48px; color: #24292f; line-height: 1.6; }
-    .nav { font-size: 14px; margin-bottom: 14px; color: #57606a; }
-    .nav a { color: #0969da; text-decoration: none; }
-    h1 { border-bottom: 1px solid #d0d7de; padding-bottom: 8px; margin-top: 0; }
-    .meta { color: #57606a; font-size: 14px; margin-bottom: 20px; }
-    .panel { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; }
-    button { background: #0969da; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-right: 8px; }
-    button.secondary { background: #24292f; }
-    pre { background: #0d1117; color: #e6edf3; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; margin-top: 14px; }
-  </style>
+  <title>Unit 5 — Serverless FaaS &amp; Profiling Demo | Avnish Bhatt</title>
+  <link rel="stylesheet" href="../../assets/css/portal.css" />
 </head>
 <body>
-  <div class="nav"><a href="../../">Course Home</a> / <a href="../">Theory Coursework</a> / <a href="./">Unit 5 Serverless Docs</a></div>
-  <h1>Unit 5: Serverless FaaS &amp; Lookup Profiling</h1>
-  <div class="meta">Student: Avnish Bhatt &middot; SAP ID: 590016871</div>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
+      <nav class="nav-links">
+        <a href="../../">Overview</a>
+        <a href="../../LAB/">LAB</a>
+        <a class="active" href="../">Theory</a>
+        <a href="../../ASSIGNMENTS/">Assignments</a>
+        <a href="../../PBL/">PBL</a>
+      </nav>
+    </div>
+  </header>
 
-  <div class="panel">
-    <button id="invokeBtn">Invoke Lambda Function</button>
-    <button id="resetBtn" class="secondary">Reset Container (Force Cold Start)</button>
-    <button id="benchBtn">Run Array.find vs Map.get Benchmark (20,000 rows)</button>
-    <pre id="out">Invoke the function twice to see Cold Start vs Warm Start container reuse.</pre>
-  </div>
+  <main class="container">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../">Theory (Units 1–5)</a> / <span>Unit 5: Serverless FaaS &amp; Profiling</span></div>
+
+    <section class="hero" style="padding:1.4rem 0 1.2rem;">
+      <span class="badge badge-cyan">Unit 5 &middot; FaaS &amp; Performance</span>
+      <h1><span class="gradient-text">Unit 5: Serverless FaaS &amp; Lookup Profiling</span></h1>
+      <p class="lead">Simulates AWS Lambda-style cold vs warm start latency and benchmarks <code>O(n) Array.find</code> against <code>O(1) Map.get</code> across 20,000 records.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="lambda_and_profiler.js">View lambda_and_profiler.js</a>
+        <a class="btn" href="package.json">package.json</a>
+        <a class="btn" href="README.md">Unit 5 Notes</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Interactive Cold/Warm Invocation &amp; CPU Benchmark</h2>
+      <div class="sim-controls">
+        <button id="invokeBtn" class="btn btn-sm btn-primary">Invoke Lambda Function</button>
+        <button id="resetBtn" class="btn btn-sm">Reset Container (Force Cold Start)</button>
+        <button id="benchBtn" class="btn btn-sm">Run Array.find vs Map.get Benchmark (20,000 rows)</button>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar"><div class="terminal-dots"><span></span><span></span><span></span></div><span>Serverless Telemetry &amp; Profiler</span></div>
+        <pre id="out">Invoke the function twice to see Cold Start vs Warm Start container reuse.</pre>
+      </div>
+    </section>
+  </main>
 
   <script>
     let warm = false;

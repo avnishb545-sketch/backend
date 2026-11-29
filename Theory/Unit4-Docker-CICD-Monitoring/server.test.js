@@ -4,7 +4,7 @@ const { createAppServer } = require("./server");
 
 test("GET /health returns healthy status and /metrics tracks counts", async () => {
   const server = createAppServer();
-  await new Promise((resolve) => server.listen(0, resolve));
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address();
 
   try {
