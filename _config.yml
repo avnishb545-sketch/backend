@@ -2,14 +2,19 @@ theme: primer
 title: "Backend Development – UPES 2026"
 description: "Lab experiments, theory units, assignments and PBL project by Avnish Bhatt"
 
-# Tell Jekyll to skip these large/non-website folders so the build doesn't crash
 exclude:
   - venv/
   - .dist/
   - node_modules/
+  # Django app - venv and templates with {% %} Liquid-conflicting syntax
   - LAB/django_todo_app/venv/
-  - LAB/django_todo_app/todo/migrations/
   - LAB/django_todo_app/todo/templates/
+  - LAB/django_todo_app/todo/migrations/
+  # EJS view files - <% %> tags break Jekyll
+  - LAB/EXP1/views/
+  - LAB/Exp05-EJS-Templating/views/
+  - LAB/NodeJS-Express-EJS/views/
+  # node_modules in every sub-project
   - LAB/EXP1/node_modules/
   - LAB/Exp15-Realtime-Chat-SocketIO/node_modules/
   - LAB/NodeJS-Express-EJS/node_modules/
@@ -23,7 +28,6 @@ exclude:
   - LAB/exp05-js-arrays-objects-functions/node_modules/
   - LAB/exp07-08-es6-dom-events/node_modules/
   - LAB/Experiment09_11/node_modules/
-  - PBL/DockerAPI/__pycache__/
   - Theory/Unit1-Sessions-Cookies-API/node_modules/
   - Theory/Unit2-REST-Versioning-RBAC/node_modules/
   - Theory/Unit2-SQL-Schema-Optimization/node_modules/
@@ -31,6 +35,8 @@ exclude:
   - Theory/Unit4-Docker-CICD-Monitoring/node_modules/
   - Theory/Unit5-Microservices-Discovery/node_modules/
   - Theory/Unit5-Serverless-Profiling/node_modules/
+  # Python cache
+  - PBL/DockerAPI/__pycache__/
 
 kramdown:
   input: GFM
