@@ -1,0 +1,9 @@
+{
+  "name": "unit5-serverless-profiling",
+  "version": "1.0.0",
+  "description": "Theory Unit 5: Serverless FaaS Cold/Warm Starts & Performance Profiling",
+  "main": "lambda_and_profiler.js",
+  "scripts": {
+    "start": "node lambda_and_profiler.js"
+  }
+}

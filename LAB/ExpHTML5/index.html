@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 01 – All HTML5 Elements | Avnish Bhatt</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header, footer {
+      background: #0d1117;
+      color: #f0f6fc;
+      padding: 20px 24px;
+    }
+    header .meta { color: #8b949e; font-size: 0.92rem; }
+    nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    nav a:hover { text-decoration: underline; }
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; }
+    }
+    section, article, aside {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { opacity: 0.92; }
+    canvas {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      max-width: 100%;
+    }
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 420px;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+    .tag {
+      display: inline-block;
+      background: #ddf4ff;
+      color: #0969da;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; font-size: 0.9rem; }
+    th { background: var(--bg); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Experiment 01: HTML5 Semantic &amp; Interactive Elements</h1>
+    <div class="meta">Student: Avnish Bhatt &middot; SAP ID: 590016871 &middot; Backend Development Lab (UPES 2026)</div>
+  </header>
+
+  <nav aria-label="Primary navigation">
+    <a href="../../">Course Home</a>
+    <a href="../">Lab Index</a>
+    <a href="#forms">HTML5 Forms</a>
+    <a href="#graphics">Canvas &amp; SVG</a>
+    <a href="#interactive">Dialog, Details &amp; Template</a>
+  </nav>
+
+  <main>
+    <div>
+      <article id="semantic">
+        <span class="tag">&lt;article&gt; &amp; &lt;figure&gt;</span>
+        <h2>1. Semantic Layout &amp; Text Semantics</h2>
+        <p>
+          HTML5 introduces meaningful landmarks such as <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
+          <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, and
+          <code>&lt;footer&gt;</code>. Inline tags like <mark>highlighted text</mark>,
+          <time datetime="2026-11-29">November 29, 2026</time>, and <kbd>Ctrl + S</kbd> add machine-readable context.
+        </p>
+        <figure>
+          <figcaption><strong>Sample Course Progress Metrics:</strong></figcaption>
+          <p>
+            Lab Completion (<code>&lt;progress&gt;</code>):
+            <progress value="85" max="100">85%</progress> 85%
+          </p>
+          <p>
+            Storage Quota Usage (<code>&lt;meter&gt;</code>):
+            <meter min="0" max="100" low="30" high="80" optimum="50" value="62">62%</meter> 62%
+          </p>
+        </figure>
+      </article>
+
+      <section id="forms">
+        <h2>2. Native HTML5 Form Controls</h2>
+        <form id="demoForm">
+          <div class="form-grid">
+            <div>
+              <label for="studentName">Full Name (required)</label>
+              <input id="studentName" type="text" value="Avnish Bhatt" required />
+            </div>
+            <div>
+              <label for="email">UPES Email</label>
+              <input id="email" type="email" placeholder="avnish@stu.upes.ac.in" required />
+            </div>
+            <div>
+              <label for="dob">Submission Date</label>
+              <input id="dob" type="date" value="2026-11-29" />
+            </div>
+            <div>
+              <label for="meeting">Demo Slot (datetime-local)</label>
+              <input id="meeting" type="datetime-local" value="2026-11-30T10:30" />
+            </div>
+            <div>
+              <label for="accentColor">Theme Color</label>
+              <input id="accentColor" type="color" value="#0969da" />
+            </div>
+            <div>
+              <label for="confidence">Confidence (1–10): <span id="rangeVal">8</span></label>
+              <input id="confidence" type="range" min="1" max="10" value="8" />
+            </div>
+            <div>
+              <label for="stack">Preferred Stack (datalist)</label>
+              <input id="stack" list="stacks" placeholder="Choose or type..." value="Node.js + Express" />
+              <datalist id="stacks">
+                <option value="Node.js + Express"></option>
+                <option value="Python + FastAPI"></option>
+                <option value="Python + Django"></option>
+                <option value="PostgreSQL + JSONB"></option>
+              </datalist>
+            </div>
+          </div>
+          <p style="margin-top: 14px;">
+            <button type="submit">Validate &amp; Preview Submission</button>
+          </p>
+        </form>
+        <p id="formOutput" style="color: var(--muted);"></p>
+      </section>
+
+      <section id="graphics">
+        <h2>3. Embedded Graphics: Canvas 2D &amp; Inline SVG</h2>
+        <p>2D raster rendering with <code>&lt;canvas&gt;</code> alongside resolution-independent vector <code>&lt;svg&gt;</code>:</p>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+          <canvas id="labCanvas" width="320" height="150"></canvas>
+          <svg width="180" height="150" viewBox="0 0 180 150" role="img" aria-label="SVG Architecture Diagram">
+            <rect x="6" y="6" width="168" height="138" rx="12" fill="#f6f8fa" stroke="#0969da" stroke-width="2" />
+            <circle cx="90" cy="56" r="26" fill="#0969da" opacity="0.18" stroke="#0969da" stroke-width="2" />
+            <text x="90" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#0969da">HTML5 SVG</text>
+            <text x="90" y="114" text-anchor="middle" font-size="12" fill="#24292f">Vector Crisp Scaling</text>
+          </svg>
+        </div>
+        <p style="margin-top:10px;"><button type="button" id="redrawBtn">Redraw Canvas Bars</button></p>
+      </section>
+
+      <section id="interactive">
+        <h2>4. Interactive Native Tags: &lt;dialog&gt;, &lt;details&gt; &amp; &lt;template&gt;</h2>
+        <details open>
+          <summary><strong>What makes HTML5 semantic elements important for backend engineers?</strong></summary>
+          <p>Clean semantic forms provide built-in client validation before hitting Express/Django APIs, and structured landmarks improve accessibility and SEO.</p>
+        </details>
+        <p style="margin-top:12px;">
+          <button type="button" id="openDialogBtn">Open Native &lt;dialog&gt;</button>
+          <button type="button" id="cloneTemplateBtn">Clone &lt;template&gt; Row</button>
+        </p>
+        <table>
+          <thead><tr><th>#</th><th>HTML5 Feature</th><th>Category</th></tr></thead>
+          <tbody id="templateTarget"></tbody>
+        </table>
+        <template id="rowTemplate">
+          <tr><td class="idx"></td><td class="feat"></td><td class="cat"></td></tr>
+        </template>
+      </section>
+    </div>
+
+    <aside>
+      <h3>&lt;aside&gt; Quick Reference</h3>
+      <ul>
+        <li><strong>Semantic:</strong> <code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>section</code>, <code>aside</code>, <code>footer</code></li>
+        <li><strong>Inputs:</strong> <code>email</code>, <code>date</code>, <code>datetime-local</code>, <code>color</code>, <code>range</code>, <code>datalist</code></li>
+        <li><strong>Graphics:</strong> <code>&lt;canvas&gt;</code> &amp; <code>&lt;svg&gt;</code></li>
+        <li><strong>Native UI:</strong> <code>&lt;dialog&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;template&gt;</code></li>
+      </ul>
+      <p><strong>Native Media Tag Check:</strong></p>
+      <p style="font-size:0.88rem; color:var(--muted);">
+        Browser supports <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code> natively:
+      </p>
+      <audio controls style="width:100%;">
+        Your browser supports the HTML5 audio element.
+      </audio>
+    </aside>
+  </main>
+
+  <dialog id="infoDialog">
+    <h3>Native HTML5 &lt;dialog&gt;</h3>
+    <p>This modal runs natively via <code>dialog.showModal()</code> with zero JavaScript UI libraries.</p>
+    <button type="button" id="closeDialogBtn">Close Dialog</button>
+  </dialog>
+
+  <footer>
+    <small>Experiment 01 · Avnish Bhatt (590016871) · UPES Dehradun</small>
+  </footer>
+
+  <script>
+    const rangeInput = document.getElementById("confidence");
+    const rangeVal = document.getElementById("rangeVal");
+    rangeInput.addEventListener("input", () => { rangeVal.textContent = rangeInput.value; });
+
+    document.getElementById("demoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value;
+      const stack = document.getElementById("stack").value;
+      const color = document.getElementById("accentColor").value;
+      document.documentElement.style.setProperty("--accent", color);
+      document.getElementById("formOutput").textContent =
+        `Validated submission for ${name} | Stack: ${stack} | Theme: ${color}`;
+    });
+
+    const canvas = document.getElementById("labCanvas");
+    const ctx = canvas.getContext("2d");
+    function drawBars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const colors = ["#0969da", "#1a7f37", "#9a6700", "#8250df"];
+      const labels = ["HTML5", "CSS3", "JS", "API"];
+      labels.forEach((lbl, i) => {
+        const h = 45 + Math.floor(Math.random() * 75);
+        const x = 24 + i * 72;
+        ctx.fillStyle = colors[i];
+        ctx.fillRect(x, 120 - h, 44, h);
+        ctx.fillStyle = "#1f2328";
+        ctx.font = "12px sans-serif";
+        ctx.fillText(lbl, x + 6, 138);
+      });
+    }
+    drawBars();
+    document.getElementById("redrawBtn").addEventListener("click", drawBars);
+
+    const dialog = document.getElementById("infoDialog");
+    document.getElementById("openDialogBtn").addEventListener("click", () => dialog.showModal());
+    document.getElementById("closeDialogBtn").addEventListener("click", () => dialog.close());
+
+    const samples = [
+      ["<dialog>", "Native Modal"],
+      ["<canvas>", "2D Raster Graphics"],
+      ["<datalist>", "Autocomplete Input"],
+      ["<meter>", "Scalar Gauge"]
+    ];
+    let rowCount = 0;
+    function addRow() {
+      const tpl = document.getElementById("rowTemplate").content.cloneNode(true);
+      const item = samples[rowCount % samples.length];
+      rowCount += 1;
+      tpl.querySelector(".idx").textContent = rowCount;
+      tpl.querySelector(".feat").textContent = item[0];
+      tpl.querySelector(".cat").textContent = item[1];
+      document.getElementById("templateTarget").appendChild(tpl);
+    }
+    addRow();
+    document.getElementById("cloneTemplateBtn").addEventListener("click", addRow);
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "unit1-sessions-cookies-api",
+  "version": "1.0.0",
+  "description": "Theory Unit 1: HTTP Inspection, Cookies, Server-Side Sessions & REST API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

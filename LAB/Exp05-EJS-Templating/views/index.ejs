@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/students">Students (<%= count %>)</a>
+    <a href="/students/new">Add Student</a>
+  </nav>
+  <div class="card">
+    <h1>Exp 05: EJS Server-Side Rendering</h1>
+    <p>Student: <strong>Avnish Bhatt</strong> (SAP ID: 590016871)</p>
+    <p>Total registered student records: <strong><%= count %></strong></p>
+  </div>
+</body>
+</html>

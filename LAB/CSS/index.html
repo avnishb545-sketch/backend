@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 02 – CSS Types & Selectors | Avnish Bhatt</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Internal CSS demonstrating selector specificity */
+    .spec-box {
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #fff8c5;
+      color: #4d2d00;
+      font-weight: 600;
+    }
+    #priorityTarget {
+      background: #ddf4ff;
+      color: #0550ae;
+      border-color: #54aeff;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Experiment 02: CSS Types, Specificity &amp; Modern Layouts</h1>
+      <p>Avnish Bhatt · SAP ID: 590016871 · UPES Backend Development Lab</p>
+    </div>
+    <div class="nav-links">
+      <a href="../../">Course Home</a>
+      <a href="../">Lab Index</a>
+      <button type="button" id="themeBtn">Toggle Dark Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. CSS Inclusion &amp; Specificity Order</h2>
+      <p>Precedence hierarchy: <strong>Inline (1000) &gt; ID (100) &gt; Class (10) &gt; Element (1)</strong>.</p>
+      <div class="spec-grid">
+        <div class="spec-box">Class Selector (0,0,1,0) — Amber Style</div>
+        <div id="priorityTarget" class="spec-box">ID + Class Selector (0,1,1,0) — Blue Overrides Class</div>
+        <div id="priorityTarget" class="spec-box" style="background:#dafbe1; color:#116329; border-color:#4ac26b;">
+          Inline + ID + Class (1,1,1,0) — Green Overrides Both
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. CSS Box Model Visualizer</h2>
+      <div class="box-margin">
+        <span class="box-label">Margin (20px)</span>
+        <div class="box-border">
+          <span class="box-label">Border (4px solid)</span>
+          <div class="box-padding">
+            <span class="box-label">Padding (18px)</span>
+            <div class="box-content">Content Area (`box-sizing: border-box`)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. 1D Flexbox vs 2D CSS Grid</h2>
+      <h3>Flexbox Navigation / Pill Row</h3>
+      <div class="flex-demo">
+        <div class="flex-item">Flex Item 1</div>
+        <div class="flex-item grow">Flex Item 2 (`flex: 2`)</div>
+        <div class="flex-item">Flex Item 3</div>
+      </div>
+
+      <h3 style="margin-top:20px;">CSS Grid Spanning Layout</h3>
+      <div class="grid-demo">
+        <div class="grid-cell span-2">Header Banner (`grid-column: span 2`)</div>
+        <div class="grid-cell">Sidebar Panel</div>
+        <div class="grid-cell">Main Card</div>
+        <div class="grid-cell span-2">Footer Strip (`grid-column: span 2`)</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Transitions &amp; Keyframe Animations</h2>
+      <div class="anim-row">
+        <div class="hover-pill">Hover Me (CSS Transition)</div>
+        <div class="pulse-badge">Live Keyframe Pulse</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+  </script>
+</body>
+</html>

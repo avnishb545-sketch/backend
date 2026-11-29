@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exp 15 – Real-Time Chat (Socket.IO)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 28px auto; padding: 0 16px; background: #f6f8fa; }
+    .card { background: #fff; border: 1px solid #d0d7de; border-radius: 10px; padding: 18px; }
+    #messages { list-style: none; padding: 0; height: 260px; overflow-y: auto; border: 1px solid #d0d7de; border-radius: 8px; padding: 10px; }
+    #messages li { margin-bottom: 6px; }
+    .sys { color: #59636e; font-style: italic; }
+    form { display: flex; gap: 8px; margin-top: 10px; }
+    input { flex: 1; padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px; }
+    button { background: #0969da; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Real-Time Chat (Socket.IO)</h1>
+    <p>Avnish Bhatt · SAP ID: 590016871 · Online Users: <span id="userCount">0</span></p>
+    <ul id="messages"></ul>
+    <form id="chatForm">
+      <input id="msgInput" placeholder="Type a message..." autocomplete="off" required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const username = prompt("Enter display name:", "Avnish") || "Avnish";
+    socket.emit("join", username);
+
+    const list = document.getElementById("messages");
+    const addLine = (text, cls = "") => {
+      const li = document.createElement("li");
+      li.className = cls;
+      li.textContent = text;
+      list.appendChild(li);
+      list.scrollTop = list.scrollHeight;
+    };
+
+    socket.on("system", (msg) => addLine(msg, "sys"));
+    socket.on("users", (users) => { document.getElementById("userCount").textContent = users.length; });
+    socket.on("chat_message", (m) => addLine(`[${m.time}] ${m.sender}: ${m.text}`));
+
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("msgInput");
+      if (input.value.trim()) socket.emit("chat_message", input.value.trim());
+      input.value = "";
+    });
+  </script>
+</body>
+</html>

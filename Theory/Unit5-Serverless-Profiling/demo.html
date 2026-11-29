@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 5 — Serverless FaaS &amp; Profiling Demo</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 920px; margin: 0 auto; padding: 28px 18px 48px; color: #24292f; line-height: 1.6; }
+    .nav { font-size: 14px; margin-bottom: 14px; color: #57606a; }
+    .nav a { color: #0969da; text-decoration: none; }
+    h1 { border-bottom: 1px solid #d0d7de; padding-bottom: 8px; margin-top: 0; }
+    .meta { color: #57606a; font-size: 14px; margin-bottom: 20px; }
+    .panel { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; }
+    button { background: #0969da; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-right: 8px; }
+    button.secondary { background: #24292f; }
+    pre { background: #0d1117; color: #e6edf3; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="../../">Course Home</a> / <a href="../">Theory Coursework</a> / <a href="./">Unit 5 Serverless Docs</a></div>
+  <h1>Unit 5: Serverless FaaS &amp; Lookup Profiling</h1>
+  <div class="meta">Student: Avnish Bhatt &middot; SAP ID: 590016871</div>
+
+  <div class="panel">
+    <button id="invokeBtn">Invoke Lambda Function</button>
+    <button id="resetBtn" class="secondary">Reset Container (Force Cold Start)</button>
+    <button id="benchBtn">Run Array.find vs Map.get Benchmark (20,000 rows)</button>
+    <pre id="out">Invoke the function twice to see Cold Start vs Warm Start container reuse.</pre>
+  </div>
+
+  <script>
+    let warm = false;
+    const out = document.getElementById("out");
+
+    document.getElementById("invokeBtn").addEventListener("click", async () => {
+      const t0 = performance.now();
+      const coldStart = !warm;
+      if (coldStart) {
+        await new Promise((r) => setTimeout(r, 45));
+        warm = true;
+      }
+      const ms = (performance.now() - t0).toFixed(2);
+      out.textContent = JSON.stringify({ coldStart, durationMs: Number(ms), containerState: warm ? "WARM" : "COLD" }, null, 2);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      warm = false;
+      out.textContent = "Container recycled. Next invocation will incur a Cold Start.";
+    });
+
+    document.getElementById("benchBtn").addEventListener("click", () => {
+      const arr = Array.from({ length: 20000 }, (_, i) => ({ id: i, name: `Student ${i}` }));
+      const map = new Map(arr.map((x) => [x.id, x]));
+      const queries = Array.from({ length: 1000 }, (_, i) => (i * 19) % 20000);
+
+      const t1 = performance.now();
+      for (const id of queries) arr.find((x) => x.id === id);
+      const arrMs = performance.now() - t1;
+
+      const t2 = performance.now();
+      for (const id of queries) map.get(id);
+      const mapMs = performance.now() - t2;
+
+      out.textContent = JSON.stringify({
+        records: 20000,
+        queries: 1000,
+        arrayFindO_n_ms: Number(arrMs.toFixed(3)),
+        mapGetO_1_ms: Number(mapMs.toFixed(3))
+      }, null, 2);
+    });
+  </script>
+</body>
+</html>

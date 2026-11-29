@@ -1,0 +1,10 @@
+{
+  "name": "unit4-docker-cicd-monitoring",
+  "version": "1.0.0",
+  "description": "Theory Unit 4: Docker, CI/CD Pipeline & Health/Metrics Monitoring",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test server.test.js"
+  }
+}

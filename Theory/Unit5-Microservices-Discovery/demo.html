@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 5 — Microservices Discovery &amp; Messaging Demo</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 920px; margin: 0 auto; padding: 28px 18px 48px; color: #24292f; line-height: 1.6; }
+    .nav { font-size: 14px; margin-bottom: 14px; color: #57606a; }
+    .nav a { color: #0969da; text-decoration: none; }
+    h1 { border-bottom: 1px solid #d0d7de; padding-bottom: 8px; margin-top: 0; }
+    .meta { color: #57606a; font-size: 14px; margin-bottom: 20px; }
+    .panel { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; }
+    button { background: #0969da; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-right: 8px; }
+    pre { background: #0d1117; color: #e6edf3; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="../../">Course Home</a> / <a href="../">Theory Coursework</a> / <a href="./">Unit 5 Discovery Docs</a></div>
+  <h1>Unit 5: Microservices Service Discovery &amp; Event Bus</h1>
+  <div class="meta">Student: Avnish Bhatt &middot; SAP ID: 590016871</div>
+
+  <div class="panel">
+    <button id="regBtn">GET /registry</button>
+    <button id="orderBtn">POST /orders (Sync Discovery + Async Event)</button>
+    <button id="eventsBtn">GET /events (Notification Log)</button>
+    <pre id="out">Inspect registered microservices or dispatch an order event.</pre>
+  </div>
+
+  <script>
+    const registry = [
+      { name: "user-service", url: "http://127.0.0.1:4101", status: "UP" },
+      { name: "order-service", url: "http://127.0.0.1:4102", status: "UP" },
+      { name: "notification-service", url: "http://127.0.0.1:4103", status: "UP" }
+    ];
+    const events = [];
+    const out = document.getElementById("out");
+
+    document.getElementById("regBtn").addEventListener("click", () => {
+      out.textContent = JSON.stringify(registry, null, 2);
+    });
+    document.getElementById("orderBtn").addEventListener("click", () => {
+      const order = { orderId: `ORD-${Math.floor(1000 + Math.random()*9000)}`, student: "Avnish Bhatt", resolvedUserService: registry[0].url };
+      events.push({ topic: "OrderPlaced", consumer: "notification-service", order, timestamp: new Date().toISOString() });
+      out.textContent = `1) Synchronous Discovery -> ${registry[0].url}\n2) Async Event Published -> OrderPlaced\n\n` + JSON.stringify(order, null, 2);
+    });
+    document.getElementById("eventsBtn").addEventListener("click", () => {
+      out.textContent = JSON.stringify(events, null, 2);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "unit5-microservices-discovery",
+  "version": "1.0.0",
+  "description": "Theory Unit 5: Microservices Service Discovery & Async Event Messaging",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "unit3-caching-thirdparty-api",
+  "version": "1.0.0",
+  "description": "Theory Unit 3: Third-Party API Integration & Cache-Aside TTL Caching",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

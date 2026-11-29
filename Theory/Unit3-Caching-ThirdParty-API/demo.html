@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 3 — TTL Caching &amp; Third-Party API Demo</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 920px; margin: 0 auto; padding: 28px 18px 48px; color: #24292f; line-height: 1.6; }
+    .nav { font-size: 14px; margin-bottom: 14px; color: #57606a; }
+    .nav a { color: #0969da; text-decoration: none; }
+    h1 { border-bottom: 1px solid #d0d7de; padding-bottom: 8px; margin-top: 0; }
+    .meta { color: #57606a; font-size: 14px; margin-bottom: 20px; }
+    .panel { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; }
+    select, button { padding: 8px 12px; border-radius: 6px; font: inherit; margin-right: 8px; }
+    button { background: #0969da; color: #fff; border: 0; cursor: pointer; font-weight: 600; }
+    button.danger { background: #cf222e; }
+    pre { background: #0d1117; color: #e6edf3; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="../../">Course Home</a> / <a href="../">Theory Coursework</a> / <a href="./">Unit 3 Docs</a></div>
+  <h1>Unit 3: Third-Party API &amp; TTL Cache-Aside Pattern</h1>
+  <div class="meta">Student: Avnish Bhatt &middot; SAP ID: 590016871 &middot; TTL: 8 seconds</div>
+
+  <div class="panel">
+    <select id="citySelect">
+      <option value="Dehradun">Dehradun</option>
+      <option value="Delhi">Delhi</option>
+      <option value="Mumbai">Mumbai</option>
+      <option value="Bengaluru">Bengaluru</option>
+    </select>
+    <button id="fetchBtn">GET /api/weather</button>
+    <button id="clearBtn" class="danger">DELETE /api/cache</button>
+    <pre id="out">Fetch a city twice within 8 seconds to observe X-Cache: MISS -> X-Cache: HIT.</pre>
+  </div>
+
+  <script>
+    const TTL_MS = 8000;
+    const cache = new Map();
+    const temps = { Dehradun: 22, Delhi: 28, Mumbai: 31, Bengaluru: 24 };
+    const out = document.getElementById("out");
+
+    document.getElementById("fetchBtn").addEventListener("click", () => {
+      const city = document.getElementById("citySelect").value;
+      const now = Date.now();
+      const entry = cache.get(city);
+      if (entry && entry.expiresAt > now) {
+        out.textContent = `X-Cache: HIT (Latency: ~1 ms | TTL left: ${Math.ceil((entry.expiresAt - now)/1000)}s)\n` + JSON.stringify(entry.data, null, 2);
+        return;
+      }
+      const data = { city, tempC: temps[city], fetchedAt: new Date().toISOString() };
+      cache.set(city, { data, expiresAt: now + TTL_MS });
+      out.textContent = `X-Cache: MISS (Upstream Latency: 120 ms | Cached for 8s)\n` + JSON.stringify(data, null, 2);
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      cache.clear();
+      out.textContent = "Cache cleared (0 entries). Next request will be X-Cache: MISS.";
+    });
+  </script>
+</body>
+</html>

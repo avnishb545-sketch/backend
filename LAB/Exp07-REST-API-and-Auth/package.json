@@ -1,0 +1,16 @@
+{
+  "name": "exp07-08-rest-api-jwt-auth",
+  "version": "1.0.0",
+  "description": "Experiment 07 & 08: RESTful Books API and JWT Authentication",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

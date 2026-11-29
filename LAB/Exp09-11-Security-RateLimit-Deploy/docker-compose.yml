@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3009:3009"
+    environment:
+      - PORT=3009
+      - ALLOWED_ORIGIN=http://localhost:3000
+    restart: unless-stopped

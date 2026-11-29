@@ -1,0 +1,14 @@
+{
+  "name": "exp12-nodejs-express-ejs",
+  "version": "1.0.0",
+  "description": "Experiment 12: Node.js, Express Routing, Query Params & EJS",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.0"
+  }
+}

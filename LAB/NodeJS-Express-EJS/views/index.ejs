@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><title>Exp 12 – Node.js, Express &amp; EJS</title><link rel="stylesheet" href="/style.css" /></head>
+<body>
+  <div class="box">
+    <h1>Exp 12: Node.js, Express &amp; EJS</h1>
+    <p>Student: Avnish Bhatt (590016871) · <a href="/users/avnish">View Profile Route</a></p>
+    <form method="GET" action="/">
+      <input name="q" placeholder="Filter by query string..." value="<%= query %>" />
+      <button type="submit">Filter</button>
+    </form>
+    <ul>
+      <% notes.forEach((n) => { %>
+        <li><strong>#<%= n.id %></strong> <%= n.title %> — <em><%= n.author %></em></li>
+      <% }) %>
+    </ul>
+    <form method="POST" action="/notes">
+      <input name="title" placeholder="New note title" required />
+      <button type="submit">Add Note (POST)</button>
+    </form>
+  </div>
+</body>
+</html>

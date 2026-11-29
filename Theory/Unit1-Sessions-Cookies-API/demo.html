@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 — Sessions, Cookies &amp; REST API Demo</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 920px; margin: 0 auto; padding: 28px 18px 48px; color: #24292f; background: #fff; line-height: 1.6; }
+    .nav { font-size: 14px; margin-bottom: 14px; color: #57606a; }
+    .nav a { color: #0969da; text-decoration: none; }
+    h1 { border-bottom: 1px solid #d0d7de; padding-bottom: 8px; margin-top: 0; }
+    .meta { color: #57606a; font-size: 14px; margin-bottom: 20px; }
+    .panel { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+    button { background: #0969da; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #24292f; }
+    button.danger { background: #cf222e; }
+    pre { background: #0d1117; color: #e6edf3; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="../../">Course Home</a> / <a href="../">Theory Coursework</a> / <a href="./">Unit 1 Docs</a></div>
+  <h1>Unit 1: HTTP, Cookies, Sessions &amp; REST API</h1>
+  <div class="meta">Student: Avnish Bhatt &middot; SAP ID: 590016871 &middot; Interactive Browser Simulator</div>
+
+  <div class="panel">
+    <h2>Interactive Session &amp; Cookie Lifecycle Simulator</h2>
+    <p>Simulate stateless HTTP requests paired with server-side <code>Map</code> session lookup and <code>Set-Cookie: HttpOnly; SameSite=Lax</code> headers.</p>
+    <div class="btn-row">
+      <button id="loginBtn">POST /api/login (Create Session)</button>
+      <button id="sessionBtn" class="secondary">GET /api/session (Verify Cookie)</button>
+      <button id="tasksBtn" class="secondary">GET /api/tasks (REST Resource)</button>
+      <button id="logoutBtn" class="danger">POST /api/logout (Expire Cookie)</button>
+    </div>
+    <p><strong>Browser Cookie Jar:</strong> <code id="cookieState">(empty)</code></p>
+    <pre id="httpLog">Click any endpoint button above to inspect simulated HTTP Request &amp; Response.</pre>
+  </div>
+
+  <script>
+    const sessionStore = new Map();
+    let currentCookie = null;
+    const tasks = [
+      { id: 1, title: "Inspect HTTP Request Headers", status: "done" },
+      { id: 2, title: "Issue HttpOnly Session Cookie", status: "active" }
+    ];
+
+    function render(reqLine, statusLine, headers, body) {
+      document.getElementById("cookieState").textContent = currentCookie ? `sid=${currentCookie}` : "(empty)";
+      document.getElementById("httpLog").textContent =
+        `> ${reqLine}\n> Cookie: ${currentCookie ? "sid=" + currentCookie : "(none)"}\n\n< ${statusLine}\n${headers}\n\n${JSON.stringify(body, null, 2)}`;
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const sid = Math.random().toString(16).slice(2, 14);
+      currentCookie = sid;
+      sessionStore.set(sid, { user: "Avnish Bhatt", sapId: "590016871", createdAt: new Date().toISOString() });
+      render("POST /api/login HTTP/1.1", "HTTP/1.1 200 OK", `Set-Cookie: sid=${sid}; HttpOnly; SameSite=Lax; Path=/; Max-Age=3600`, { message: "Session created", sid });
+    });
+
+    document.getElementById("sessionBtn").addEventListener("click", () => {
+      const session = sessionStore.get(currentCookie);
+      if (!session) {
+        return render("GET /api/session HTTP/1.1", "HTTP/1.1 401 Unauthorized", "Content-Type: application/json", { error: "No active session" });
+      }
+      render("GET /api/session HTTP/1.1", "HTTP/1.1 200 OK", "Content-Type: application/json", { active: true, session });
+    });
+
+    document.getElementById("tasksBtn").addEventListener("click", () => {
+      render("GET /api/tasks HTTP/1.1", "HTTP/1.1 200 OK", "Content-Type: application/json", tasks);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStore.delete(currentCookie);
+      currentCookie = null;
+      render("POST /api/logout HTTP/1.1", "HTTP/1.1 200 OK", "Set-Cookie: sid=; HttpOnly; Path=/; Max-Age=0", { message: "Logged out" });
+    });
+  </script>
+</body>
+</html>

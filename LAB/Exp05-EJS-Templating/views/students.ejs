@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Students – EJS Portal</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav><a href="/">Home</a><a href="/students/new">Add Student</a></nav>
+  <div class="card">
+    <h1>Student Directory</h1>
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>SAP ID</th><th>Branch</th><th>Score</th></tr></thead>
+      <tbody>
+        <% students.forEach((s) => { %>
+          <tr>
+            <td><a href="/students/<%= s.id %>">#<%= s.id %></a></td>
+            <td><%= s.name %></td>
+            <td><%= s.sapId %></td>
+            <td><%= s.branch %></td>
+            <td><%= s.score %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

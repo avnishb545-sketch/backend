@@ -1,0 +1,12 @@
+{
+  "name": "exp04-express-middleware",
+  "version": "1.0.0",
+  "description": "Experiment 04: Express.js Middleware Pipeline",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
