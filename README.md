@@ -31,6 +31,7 @@ Practical implementations covering HTML5, CSS3, responsive design, Bootstrap, Ja
 | **Exp 13A** | MongoDB Authentication | [View Docs](LAB/MongoDB-Auth/) | Mongoose models, session-based auth, password hashing |
 | **Exp 14** | PostgreSQL Relational Database *(Optional)* | [View Docs](LAB/PostgreSQL/) | Schema constraints, SQL CRUD, `GROUP BY` aggregations, indexing |
 | **Exp 15** | Django To-Do Application | [View Docs](LAB/django_todo_app/) | Django MVT, `Task` model CRUD, static files, modular template partials |
+| **CMS** | Content Management System | [View Docs](LAB/cms-lab/) | Node.js, Express, EJS, MongoDB, Docker, full CRUD blog |
 | **Exp 15+** | Real-time Chat – Socket.IO | [View Docs](LAB/Exp15-Realtime-Chat-SocketIO/) | WebSockets, event broadcasting, live client presence tracking |
 
 Open the full [Laboratory Experiments Index](LAB/) for setup steps, directory trees, and test commands.
