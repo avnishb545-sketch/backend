@@ -96,7 +96,7 @@ A containerized Student Management API built with **FastAPI**, tested automatica
 
 - **Repository:** [avnishb545-sketch/backend](https://github.com/avnishb545-sketch/backend)
 - **Docker Hub Image:** [avnishb545/student-api](https://hub.docker.com/r/avnishb545/student-api)
-- **Live Hosted URL:** [Student Management API](https://avnishb545-sketch.github.io/backend/PBL/)
+- **Live Hosted URL:** [Student Management API](https://avnishb545-sketch.github.io/backend/PBL/DockerAPI/)
 
 #### What Was Implemented
 
