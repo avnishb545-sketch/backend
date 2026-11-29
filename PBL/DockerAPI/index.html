@@ -3,150 +3,450 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PBL: DockerAPI (Containerized FastAPI Service) — Avnish Bhatt</title>
-  <link rel="stylesheet" href="../../assets/css/portal.css" />
+  <title>DockerAPI – Interactive Simulator | Avnish Bhatt</title>
+  <style>
+    :root {
+      --bg: #0d1117; --bg2: #161b22; --bg3: #1c2128; --border: #30363d;
+      --text: #e6edf3; --muted: #8b949e; --cyan: #58d9f9; --green: #3fb950;
+      --red: #f85149; --yellow: #d29922; --purple: #bc8cff; --orange: #ffa657;
+      --get: #1f6feb; --post: #238636; --put: #9e6a03; --del: #b62324;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; min-height: 100vh; }
+
+    /* NAV */
+    nav { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 52px; position: sticky; top: 0; z-index: 100; }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 600; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); display: inline-block; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, #0d1117 0%, #161b22 100%); border-bottom: 1px solid var(--border); padding: 2.5rem 2rem 2rem; }
+    .hero-inner { max-width: 1100px; margin: 0 auto; }
+    .breadcrumb { font-size: .8rem; color: var(--muted); margin-bottom: 1rem; }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--cyan); }
+    .badge { display: inline-block; background: rgba(88,217,249,.12); color: var(--cyan); border: 1px solid rgba(88,217,249,.3); border-radius: 999px; padding: .25rem .9rem; font-size: .78rem; margin-bottom: 1rem; }
+    .hero h1 { font-size: 2rem; font-weight: 800; margin-bottom: .6rem; }
+    .grad { background: linear-gradient(90deg, var(--cyan), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); max-width: 640px; line-height: 1.6; margin-bottom: 1.4rem; }
+    .hero-btns { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1.1rem; border-radius: 6px; font-size: .88rem; font-weight: 500; text-decoration: none; cursor: pointer; border: 1px solid var(--border); background: var(--bg3); color: var(--text); transition: .15s; }
+    .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-primary { background: var(--cyan); color: #0d1117; border-color: var(--cyan); }
+    .btn-primary:hover { background: #38c5e6; color: #0d1117; }
+
+    /* STATUS BAR */
+    .status-bar { max-width: 1100px; margin: 1.5rem auto 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .status-pill { display: flex; align-items: center; gap: .5rem; background: var(--bg3); border: 1px solid var(--border); border-radius: 999px; padding: .3rem .9rem; font-size: .82rem; }
+    .status-pill .s { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    /* MAIN LAYOUT */
+    .page { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem 4rem; display: grid; grid-template-columns: 220px 1fr; gap: 2rem; }
+    @media(max-width:720px){ .page{grid-template-columns:1fr} .sidebar{display:none} }
+
+    /* SIDEBAR */
+    .sidebar { position: sticky; top: 68px; align-self: start; }
+    .sidebar h3 { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .6rem; }
+    .sidebar-link { display: flex; align-items: center; gap: .5rem; padding: .4rem .6rem; border-radius: 5px; font-size: .85rem; color: var(--muted); text-decoration: none; cursor: pointer; border: none; background: none; width: 100%; text-align: left; }
+    .sidebar-link:hover { background: var(--bg3); color: var(--text); }
+    .sidebar-link.active { background: rgba(88,217,249,.1); color: var(--cyan); }
+    .method-tag { font-size: .68rem; font-weight: 700; padding: .1rem .35rem; border-radius: 3px; min-width: 36px; text-align: center; }
+    .tag-get { background: rgba(31,111,235,.25); color: #58a6ff; }
+    .tag-post { background: rgba(35,134,54,.25); color: var(--green); }
+    .tag-put { background: rgba(158,106,3,.25); color: var(--yellow); }
+    .tag-del { background: rgba(182,35,36,.25); color: var(--red); }
+    .sidebar-sep { border: none; border-top: 1px solid var(--border); margin: .8rem 0; }
+
+    /* ENDPOINT CARDS */
+    .endpoint { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 1.2rem; overflow: hidden; }
+    .endpoint-header { display: flex; align-items: center; gap: .8rem; padding: 1rem 1.2rem; cursor: pointer; user-select: none; }
+    .endpoint-header:hover { background: var(--bg3); }
+    .endpoint-title { font-weight: 600; flex: 1; }
+    .endpoint-desc { font-size: .82rem; color: var(--muted); }
+    .endpoint-body { border-top: 1px solid var(--border); padding: 1.2rem; display: none; }
+    .endpoint.open .endpoint-body { display: block; }
+    .chevron { transition: transform .2s; color: var(--muted); font-size: .8rem; }
+    .endpoint.open .chevron { transform: rotate(180deg); }
+
+    /* TRY IT */
+    .try-section { margin-top: 1rem; }
+    .try-section h4 { font-size: .82rem; color: var(--muted); margin-bottom: .6rem; text-transform: uppercase; letter-spacing: .06em; }
+    .fields { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .8rem; align-items: center; }
+    .field-group { display: flex; flex-direction: column; gap: .3rem; }
+    .field-group label { font-size: .75rem; color: var(--muted); }
+    .sim-input { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; color: var(--text); padding: .4rem .7rem; font-size: .85rem; outline: none; }
+    .sim-input:focus { border-color: var(--cyan); }
+    .execute-btn { padding: .45rem 1.1rem; border-radius: 5px; font-size: .85rem; font-weight: 600; cursor: pointer; border: none; color: #0d1117; }
+    .exec-get { background: #1f6feb; color: white; }
+    .exec-post { background: var(--green); }
+    .exec-put { background: var(--yellow); color: #0d1117; }
+    .exec-del { background: var(--red); }
+
+    /* RESPONSE */
+    .response-box { margin-top: 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+    .response-bar { display: flex; align-items: center; gap: .6rem; padding: .5rem .9rem; background: var(--bg3); border-bottom: 1px solid var(--border); font-size: .8rem; }
+    .status-badge { font-weight: 700; padding: .15rem .5rem; border-radius: 4px; font-size: .78rem; }
+    .s200 { background: rgba(63,185,80,.2); color: var(--green); }
+    .s201 { background: rgba(63,185,80,.2); color: var(--green); }
+    .s404 { background: rgba(248,81,73,.2); color: var(--red); }
+    .s422 { background: rgba(248,81,73,.2); color: var(--red); }
+    pre.resp { margin: 0; padding: .9rem; font-size: .82rem; color: #a5d6ff; overflow-x: auto; min-height: 60px; white-space: pre-wrap; word-break: break-word; }
+
+    /* SCHEMA */
+    .schema-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: .5rem; }
+    .schema-table th { text-align: left; color: var(--muted); font-weight: 500; padding: .4rem .6rem; border-bottom: 1px solid var(--border); }
+    .schema-table td { padding: .5rem .6rem; border-bottom: 1px solid rgba(48,54,61,.5); }
+    .schema-table code { background: var(--bg); border: 1px solid var(--border); border-radius: 3px; padding: .1rem .35rem; font-size: .8rem; color: var(--orange); }
+    .required { color: var(--red); font-size: .75rem; font-weight: 600; }
+    .optional { color: var(--muted); font-size: .75rem; }
+
+    /* FOOTER */
+    footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 2rem; border-top: 1px solid var(--border); }
+  </style>
 </head>
 <body>
-  <header class="site-nav">
-    <div class="container nav-inner">
-      <a class="brand" href="../../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
-      <nav class="nav-links">
-        <a href="../../">Overview</a>
-        <a href="../../LAB/">LAB</a>
-        <a href="../../Theory/">Theory</a>
-        <a href="../../ASSIGNMENTS/">Assignments</a>
-        <a class="active" href="../">PBL</a>
-      </nav>
+
+<nav>
+  <a class="brand" href="../../">
+    <span class="dot"></span>
+    <span>Backend Dev · UPES 2026</span>
+  </a>
+  <div class="nav-links">
+    <a href="../../">Overview</a>
+    <a href="../../LAB/">LAB</a>
+    <a href="../../Theory/">Theory</a>
+    <a href="../../ASSIGNMENTS/">Assignments</a>
+    <a class="active" href="../">PBL</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="breadcrumb"><a href="../../">Home</a> / <a href="../">PBL</a> / <span>Interactive API Simulator</span></div>
+    <span class="badge">DockerAPI · FastAPI · Student Management</span>
+    <h1><span class="grad">Interactive API Docs & Simulator</span></h1>
+    <p>Test all <code style="background:rgba(255,255,255,.08);padding:.1rem .4rem;border-radius:4px;font-size:.85em">main.py</code> endpoints live in the browser — no server needed. Simulates Uvicorn middleware logs, Pydantic v2 validation, and full CRUD responses.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="main.py">📄 main.py</a>
+      <a class="btn" href="automationTesting.py">🧪 automationTesting.py</a>
+      <a class="btn" href="Dockerfile">🐳 Dockerfile</a>
+      <a class="btn" href="README.md">📖 README</a>
+      <a class="btn" href="../">← PBL Home</a>
     </div>
-  </header>
+    <div class="status-bar">
+      <div class="status-pill"><span class="s"></span> API Simulator Active</div>
+      <div class="status-pill">🐳 Docker · python:3.12-slim</div>
+      <div class="status-pill">⚡ FastAPI 0.115 · Pydantic v2</div>
+      <div class="status-pill">👤 Avnish Bhatt · SAP: 590016871</div>
+    </div>
+  </div>
+</div>
 
-  <main class="container">
-    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../">PBL</a> / <span>DockerAPI (FastAPI + Docker + CI/CD)</span></div>
+<div class="page">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h3>Endpoints</h3>
+    <button class="sidebar-link" onclick="open_ep('ep-root')"><span class="method-tag tag-get">GET</span> /</button>
+    <button class="sidebar-link" onclick="open_ep('ep-health')"><span class="method-tag tag-get">GET</span> /health</button>
+    <hr class="sidebar-sep">
+    <button class="sidebar-link" onclick="open_ep('ep-list')"><span class="method-tag tag-get">GET</span> /students</button>
+    <button class="sidebar-link" onclick="open_ep('ep-create')"><span class="method-tag tag-post">POST</span> /students</button>
+    <button class="sidebar-link" onclick="open_ep('ep-get')"><span class="method-tag tag-get">GET</span> /students/{id}</button>
+    <button class="sidebar-link" onclick="open_ep('ep-update')"><span class="method-tag tag-put">PUT</span> /students/{id}</button>
+    <button class="sidebar-link" onclick="open_ep('ep-delete')"><span class="method-tag tag-del">DEL</span> /students/{id}</button>
+    <hr class="sidebar-sep">
+    <h3 style="margin-top:.5rem">Info</h3>
+    <div style="font-size:.8rem;color:var(--muted);padding:.3rem .6rem;line-height:1.6">
+      Version: <strong style="color:var(--text)">1.0.0</strong><br>
+      Student: <strong style="color:var(--cyan)">Avnish Bhatt</strong><br>
+      SAP: <strong style="color:var(--text)">590016871</strong>
+    </div>
+  </aside>
 
-    <section class="hero" style="padding:1.4rem 0 1.2rem;">
-      <span class="badge badge-green">PBL Capstone &middot; FastAPI &middot; Docker &middot; GitHub Actions</span>
-      <h1><span class="gradient-text">DockerAPI — Student Management API</span></h1>
-      <p class="lead">Stateless FastAPI microservice built by <strong>Avnish Bhatt (SAP: 590016871)</strong> with Pydantic v2 validation, HTTP timing middleware, automated <code>pytest</code> route tests, Docker Compose packaging, and GitHub Actions CI.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="main.py">View main.py</a>
-        <a class="btn" href="automationTesting.py">automationTesting.py</a>
-        <a class="btn" href="Dockerfile">Dockerfile</a>
-        <a class="btn" href="docker-compose.yml">docker-compose.yml</a>
-        <a class="btn" href="README.md">README.md</a>
-      </div>
-    </section>
+  <!-- ENDPOINTS -->
+  <main>
 
-    <section class="panel">
-      <h2>Architecture &amp; Endpoint Visuals</h2>
-      <div class="screenshot-grid">
-        <figure class="screenshot-card">
-          <img src="screenshots/architecture.svg" alt="DockerAPI Architecture and CI/CD Pipeline Diagram" />
-          <figcaption>End-to-end pipeline: FastAPI &rarr; TestClient/pytest &rarr; Docker container &rarr; GitHub Actions CI</figcaption>
-        </figure>
-        <figure class="screenshot-card">
-          <img src="screenshots/api-endpoints.svg" alt="DockerAPI Endpoint Matrix Preview" />
-          <figcaption>REST API Endpoint Matrix (<code>/</code>, <code>/health</code>, and <code>/students</code> CRUD)</figcaption>
-        </figure>
-        <figure class="screenshot-card">
-          <img src="screenshots/pytest-output.svg" alt="Pytest Automated Test Run &amp; Docker Build Output" />
-          <figcaption>Automated <code>pytest automationTesting.py -v</code> &amp; Docker Build Check</figcaption>
-        </figure>
+    <!-- GET / -->
+    <div class="endpoint" id="ep-root">
+      <div class="endpoint-header" onclick="toggle('ep-root')">
+        <span class="method-tag tag-get">GET</span>
+        <span class="endpoint-title">/</span>
+        <span class="endpoint-desc">Service info &amp; student identification</span>
+        <span class="chevron">▼</span>
       </div>
-    </section>
+      <div class="endpoint-body">
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">Returns service name, student name, and SAP ID. Used by CI/CD to verify identity.</p>
+        <div class="try-section">
+          <h4>Try it</h4>
+          <div class="fields">
+            <button class="execute-btn exec-get" onclick="call('root')">▶ Execute</button>
+          </div>
+          <div class="response-box" id="res-root" style="display:none">
+            <div class="response-bar">
+              <span>Response</span>
+              <span class="status-badge" id="st-root"></span>
+              <span style="color:var(--muted);margin-left:auto;font-size:.75rem" id="ms-root"></span>
+            </div>
+            <pre class="resp" id="out-root"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <section class="panel">
-      <h2>Interactive FastAPI Swagger Simulator</h2>
-      <p style="color:var(--text-muted); margin-top:0;">Test all <code>main.py</code> routes and Pydantic validation rules (<code>name</code>, <code>sap_id</code>, <code>branch</code>) directly in the browser.</p>
-      <div class="sim-controls">
-        <input class="sim-input" id="stName" value="Rohan Verma" placeholder="name" />
-        <input class="sim-input" id="stSap" value="590016999" placeholder="sap_id" style="width:130px;" />
-        <input class="sim-input" id="stBranch" value="IT" placeholder="branch" style="width:90px;" />
-        <input class="sim-input" id="stId" type="number" value="1" placeholder="id" style="width:75px;" />
+    <!-- GET /health -->
+    <div class="endpoint" id="ep-health">
+      <div class="endpoint-header" onclick="toggle('ep-health')">
+        <span class="method-tag tag-get">GET</span>
+        <span class="endpoint-title">/health</span>
+        <span class="endpoint-desc">Health check &amp; student count</span>
+        <span class="chevron">▼</span>
       </div>
-      <div class="sim-controls">
-        <button class="btn btn-sm" onclick="callApi('root')">GET /</button>
-        <button class="btn btn-sm" onclick="callApi('health')">GET /health</button>
-        <button class="btn btn-sm btn-primary" onclick="callApi('list')">GET /students</button>
-        <button class="btn btn-sm btn-primary" onclick="callApi('create')">POST /students</button>
-        <button class="btn btn-sm" onclick="callApi('get')">GET /students/{id}</button>
-        <button class="btn btn-sm" onclick="callApi('update')">PUT /students/{id}</button>
-        <button class="btn btn-sm btn-danger" onclick="callApi('delete')">DELETE /students/{id}</button>
+      <div class="endpoint-body">
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">Returns <code>status: "healthy"</code> and current student count. Used by Docker <code>HEALTHCHECK</code>.</p>
+        <div class="try-section">
+          <h4>Try it</h4>
+          <button class="execute-btn exec-get" onclick="call('health')">▶ Execute</button>
+          <div class="response-box" id="res-health" style="display:none">
+            <div class="response-bar">
+              <span>Response</span>
+              <span class="status-badge" id="st-health"></span>
+              <span style="color:var(--muted);margin-left:auto;font-size:.75rem" id="ms-health"></span>
+            </div>
+            <pre class="resp" id="out-health"></pre>
+          </div>
+        </div>
       </div>
-      <div class="terminal">
-        <div class="terminal-bar"><div class="terminal-dots"><span></span><span></span><span></span></div><span>Uvicorn Middleware Log &amp; JSON Response</span></div>
-        <pre id="apiOut">Click any endpoint button above to inspect simulated FastAPI responses and middleware logs.</pre>
-      </div>
-    </section>
+    </div>
 
-    <section class="panel">
-      <h2>Automated Testing (<code>automationTesting.py</code>) &amp; CI/CD</h2>
-      <p style="color:var(--text-muted); margin-top:0;">Verified assertions in <code>PBL/DockerAPI/automationTesting.py</code> executed on every push/PR to <code>main</code> by <code>.github/workflows/ActionsYaml.yaml</code>:</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Test Function</th><th>Routes Exercised</th><th>Assertions Verified</th></tr></thead>
+    <!-- GET /students -->
+    <div class="endpoint" id="ep-list">
+      <div class="endpoint-header" onclick="toggle('ep-list')">
+        <span class="method-tag tag-get">GET</span>
+        <span class="endpoint-title">/students</span>
+        <span class="endpoint-desc">List all students</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="endpoint-body">
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">Returns array of all student records from in-memory store.</p>
+        <div class="try-section">
+          <h4>Try it</h4>
+          <button class="execute-btn exec-get" onclick="call('list')">▶ Execute</button>
+          <div class="response-box" id="res-list" style="display:none">
+            <div class="response-bar">
+              <span>Response</span>
+              <span class="status-badge" id="st-list"></span>
+              <span style="color:var(--muted);margin-left:auto;font-size:.75rem" id="ms-list"></span>
+            </div>
+            <pre class="resp" id="out-list"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POST /students -->
+    <div class="endpoint" id="ep-create">
+      <div class="endpoint-header" onclick="toggle('ep-create')">
+        <span class="method-tag tag-post">POST</span>
+        <span class="endpoint-title">/students</span>
+        <span class="endpoint-desc">Create a new student</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="endpoint-body">
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">Creates a new student record. Pydantic v2 validates all fields before insertion.</p>
+        <table class="schema-table">
+          <thead><tr><th>Field</th><th>Type</th><th>Constraints</th><th>Required</th></tr></thead>
           <tbody>
-            <tr><td><code>test_root_and_health()</code></td><td><code>GET /</code>, <code>GET /health</code></td><td>HTTP 200, <code>sap_id == "590016871"</code>, <code>status == "healthy"</code></td></tr>
-            <tr><td><code>test_student_crud_lifecycle()</code></td><td><code>POST</code>, <code>GET</code>, <code>PUT</code>, <code>DELETE /students/{id}</code></td><td><code>201</code> creation, <code>200</code> fetch &amp; branch update to <code>"CSE"</code>, deletion, and <code>404</code> after removal</td></tr>
+            <tr><td><code>name</code></td><td>string</td><td>1–100 chars</td><td><span class="required">required</span></td></tr>
+            <tr><td><code>sap_id</code></td><td>string</td><td>3–20 chars</td><td><span class="required">required</span></td></tr>
+            <tr><td><code>branch</code></td><td>string</td><td>2–20 chars, default CSE</td><td><span class="optional">optional</span></td></tr>
           </tbody>
         </table>
+        <div class="try-section">
+          <h4>Try it</h4>
+          <div class="fields">
+            <div class="field-group"><label>name</label><input class="sim-input" id="c-name" value="Rohan Verma" style="width:160px"></div>
+            <div class="field-group"><label>sap_id</label><input class="sim-input" id="c-sap" value="590016999" style="width:120px"></div>
+            <div class="field-group"><label>branch</label><input class="sim-input" id="c-branch" value="IT" style="width:80px"></div>
+            <div class="field-group"><label>&nbsp;</label><button class="execute-btn exec-post" onclick="call('create')">▶ Execute</button></div>
+          </div>
+          <div class="response-box" id="res-create" style="display:none">
+            <div class="response-bar">
+              <span>Response</span>
+              <span class="status-badge" id="st-create"></span>
+              <span style="color:var(--muted);margin-left:auto;font-size:.75rem" id="ms-create"></span>
+            </div>
+            <pre class="resp" id="out-create"></pre>
+          </div>
+        </div>
       </div>
-      <pre>name: DockerAPI CI-CD
-on:
-  push: { branches: [main] }
-  pull_request: { branches: [main] }
-jobs:
-  test-and-docker:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -r requirements.txt
-      - run: pytest automationTesting.py -v
-      - run: docker build -t avnish-dockerapi .</pre>
-    </section>
-  </main>
+    </div>
 
-  <script>
-    const db = new Map([[1, { id: 1, name: "Avnish Bhatt", sap_id: "590016871", branch: "CSE" }]]);
-    let nextId = 2;
-    function log(method, path, status, payload) {
-      document.getElementById("apiOut").textContent =
-        `INFO:     ${method} ${path} -> ${status} (0.42ms)\n\nHTTP/1.1 ${status}\nContent-Type: application/json\n\n` +
-        JSON.stringify(payload, null, 2);
-    }
-    function callApi(action) {
-      const id = Number(document.getElementById("stId").value);
-      const name = document.getElementById("stName").value.trim();
-      const sap_id = document.getElementById("stSap").value.trim();
-      const branch = document.getElementById("stBranch").value.trim() || "CSE";
-      if (action === "root") return log("GET", "/", "200 OK", { service: "DockerAPI", student: "Avnish Bhatt", sap_id: "590016871" });
-      if (action === "health") return log("GET", "/health", "200 OK", { status: "healthy", students_count: db.size });
-      if (action === "list") return log("GET", "/students", "200 OK", Array.from(db.values()));
-      if (action === "create") {
-        if (!name || sap_id.length < 3) return log("POST", "/students", "422 Unprocessable Entity", { detail: "Validation error: name and sap_id (>=3 chars) required" });
-        const rec = { id: nextId++, name, sap_id, branch };
-        db.set(rec.id, rec);
-        document.getElementById("stId").value = rec.id;
-        return log("POST", "/students", "201 Created", rec);
-      }
-      if (action === "get") {
+    <!-- GET /students/{id} -->
+    <div class="endpoint" id="ep-get">
+      <div class="endpoint-header" onclick="toggle('ep-get')">
+        <span class="method-tag tag-get">GET</span>
+        <span class="endpoint-title">/students/{student_id}</span>
+        <span class="endpoint-desc">Get student by ID</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="endpoint-body">
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">Returns a single student record. Raises <code>404</code> if not found.</p>
+        <div class="try-section">
+          <h4>Try it</h4>
+          <div class="fields">
+            <div class="field-group"><label>student_id</label><input class="sim-input" id="g-id" type="number" value="1" style="width:80px"></div>
+            <div class="field-group"><label>&nbsp;</label><button class="execute-btn exec-get" onclick="call('get')">▶ Execute</button></div>
+          </div>
+          <div class="response-box" id="res-get" style="display:none">
+            <div class="response-bar">
+              <span>Response</span>
+              <span class="status-badge" id="st-get"></span>
+              <span style="color:var(--muted);margin-left:auto;font-size:.75rem" id="ms-get"></span>
+            </div>
+            <pre class="resp" id="out-get"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUT /students/{id} -->
+    <div class="endpoint" id="ep-update">
+      <div class="endpoint-header" onclick="toggle('ep-update')">
+        <span class="method-tag tag-put">PUT</span>
+        <span class="endpoint-title">/students/{student_id}</span>
+        <span class="endpoint-desc">Update student record</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="endpoint-body">
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">Replaces all fields for the given student. Returns <code>404</code> if ID not found.</p>
+        <div class="try-section">
+          <h4>Try it</h4>
+          <div class="fields">
+            <div class="field-group"><label>student_id</label><input class="sim-input" id="u-id" type="number" value="1" style="width:80px"></div>
+            <div class="field-group"><label>name</label><input class="sim-input" id="u-name" value="Avnish Bhatt" style="width:150px"></div>
+            <div class="field-group"><label>sap_id</label><input class="sim-input" id="u-sap" value="590016871" style="width:120px"></div>
+            <div class="field-group"><label>branch</label><input class="sim-input" id="u-branch" value="CSE" style="width:80px"></div>
+            <div class="field-group"><label>&nbsp;</label><button class="execute-btn exec-put" onclick="call('update')">▶ Execute</button></div>
+          </div>
+          <div class="response-box" id="res-update" style="display:none">
+            <div class="response-bar">
+              <span>Response</span>
+              <span class="status-badge" id="st-update"></span>
+              <span style="color:var(--muted);margin-left:auto;font-size:.75rem" id="ms-update"></span>
+            </div>
+            <pre class="resp" id="out-update"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELETE /students/{id} -->
+    <div class="endpoint" id="ep-delete">
+      <div class="endpoint-header" onclick="toggle('ep-delete')">
+        <span class="method-tag tag-del">DELETE</span>
+        <span class="endpoint-title">/students/{student_id}</span>
+        <span class="endpoint-desc">Delete a student</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="endpoint-body">
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">Removes the student from the in-memory store. Returns the deleted record or <code>404</code>.</p>
+        <div class="try-section">
+          <h4>Try it</h4>
+          <div class="fields">
+            <div class="field-group"><label>student_id</label><input class="sim-input" id="d-id" type="number" value="1" style="width:80px"></div>
+            <div class="field-group"><label>&nbsp;</label><button class="execute-btn exec-del" onclick="call('delete')">▶ Execute</button></div>
+          </div>
+          <div class="response-box" id="res-delete" style="display:none">
+            <div class="response-bar">
+              <span>Response</span>
+              <span class="status-badge" id="st-delete"></span>
+              <span style="color:var(--muted);margin-left:auto;font-size:.75rem" id="ms-delete"></span>
+            </div>
+            <pre class="resp" id="out-delete"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>Backend Development (CSFS3008P) · Avnish Bhatt (590016871) · UPES 2026 · <a href="../../" style="color:var(--cyan)">Portal</a></footer>
+
+<script>
+  // In-memory DB
+  const db = new Map([[1, {id:1, name:"Avnish Bhatt", sap_id:"590016871", branch:"CSE"}]]);
+  let nextId = 2;
+
+  function toggle(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+  function open_ep(id) {
+    const el = document.getElementById(id);
+    el.classList.add('open');
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function respond(key, status, data, ms) {
+    const box = document.getElementById('res-'+key);
+    box.style.display = 'block';
+    const st = document.getElementById('st-'+key);
+    const out = document.getElementById('out-'+key);
+    const msEl = document.getElementById('ms-'+key);
+    const code = String(status);
+    st.textContent = status;
+    st.className = 'status-badge s'+code.slice(0,3);
+    msEl.textContent = ms + 'ms · application/json';
+    out.textContent = 'INFO:     ' + data._method + ' ' + data._path + ' -> ' + status + ' (' + ms + 'ms)\n\n' + JSON.stringify(data._body, null, 2);
+  }
+
+  function call(action) {
+    const delay = Math.floor(Math.random()*180)+120;
+    setTimeout(() => {
+      if (action === 'root') {
+        respond('root', '200 OK', {_method:'GET',_path:'/',_body:{service:'DockerAPI',student:'Avnish Bhatt',sap_id:'590016871'}}, delay);
+      } else if (action === 'health') {
+        respond('health', '200 OK', {_method:'GET',_path:'/health',_body:{status:'healthy',students_count:db.size}}, delay);
+      } else if (action === 'list') {
+        respond('list', '200 OK', {_method:'GET',_path:'/students',_body:Array.from(db.values())}, delay);
+      } else if (action === 'create') {
+        const name = document.getElementById('c-name').value.trim();
+        const sap_id = document.getElementById('c-sap').value.trim();
+        const branch = document.getElementById('c-branch').value.trim() || 'CSE';
+        if (!name || sap_id.length < 3) {
+          respond('create', '422 Unprocessable Entity', {_method:'POST',_path:'/students',_body:{detail:[{loc:['body','name'],msg:'field required',type:'missing'}]}}, delay);
+        } else {
+          const rec = {id:nextId++, name, sap_id, branch};
+          db.set(rec.id, rec);
+          document.getElementById('g-id').value = rec.id;
+          document.getElementById('u-id').value = rec.id;
+          document.getElementById('d-id').value = rec.id;
+          respond('create', '201 Created', {_method:'POST',_path:'/students',_body:rec}, delay);
+        }
+      } else if (action === 'get') {
+        const id = Number(document.getElementById('g-id').value);
         const rec = db.get(id);
-        return rec ? log("GET", `/students/${id}`, "200 OK", rec) : log("GET", `/students/${id}`, "404 Not Found", { detail: "Student not found" });
+        if (rec) respond('get', '200 OK', {_method:'GET',_path:'/students/'+id,_body:rec}, delay);
+        else respond('get', '404 Not Found', {_method:'GET',_path:'/students/'+id,_body:{detail:'Student not found'}}, delay);
+      } else if (action === 'update') {
+        const id = Number(document.getElementById('u-id').value);
+        const name = document.getElementById('u-name').value.trim();
+        const sap_id = document.getElementById('u-sap').value.trim();
+        const branch = document.getElementById('u-branch').value.trim() || 'CSE';
+        if (!db.has(id)) respond('update', '404 Not Found', {_method:'PUT',_path:'/students/'+id,_body:{detail:'Student not found'}}, delay);
+        else { const upd={id,name,sap_id,branch}; db.set(id,upd); respond('update','200 OK',{_method:'PUT',_path:'/students/'+id,_body:upd},delay); }
+      } else if (action === 'delete') {
+        const id = Number(document.getElementById('d-id').value);
+        if (!db.has(id)) respond('delete', '404 Not Found', {_method:'DELETE',_path:'/students/'+id,_body:{detail:'Student not found'}}, delay);
+        else { const r=db.get(id); db.delete(id); respond('delete','200 OK',{_method:'DELETE',_path:'/students/'+id,_body:{deleted:r}},delay); }
       }
-      if (action === "update") {
-        if (!db.has(id)) return log("PUT", `/students/${id}`, "404 Not Found", { detail: "Student not found" });
-        const upd = { id, name, sap_id, branch };
-        db.set(id, upd);
-        return log("PUT", `/students/${id}`, "200 OK", upd);
-      }
-      if (action === "delete") {
-        if (!db.has(id)) return log("DELETE", `/students/${id}`, "404 Not Found", { detail: "Student not found" });
-        const removed = db.get(id);
-        db.delete(id);
-        return log("DELETE", `/students/${id}`, "200 OK", { deleted: removed });
-      }
-    }
-  </script>
+    }, delay);
+  }
+</script>
 </body>
 </html>
