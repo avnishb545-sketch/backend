@@ -88,9 +88,14 @@ Open the [CMS Project Docs](LAB/cms-lab/) for route tables, Docker instructions,
 
 ### 5. PBL Task — DockerAPI (`PBL/DockerAPI/`)
 
+```
+PBL Assignment - DockerAPI (Containerized FastAPI Service)
+```
+
 A containerized Student Management API built with **FastAPI**, tested automatically with **pytest**, and deployed through a **GitHub Actions CI/CD pipeline** to Docker Hub.
 
-- **Docker Hub Image:** `avnishb545/student-api`
+- **Repository:** [avnishb545-sketch/backend](https://github.com/avnishb545-sketch/backend)
+- **Docker Hub Image:** [avnishb545/student-api](https://hub.docker.com/r/avnishb545/student-api)
 - **Live Hosted URL:** [Student Management API](https://avnishb545-sketch.github.io/backend/PBL/)
 
 #### What Was Implemented
