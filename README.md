@@ -1,8 +1,8 @@
 # Backend Development – UPES 2026
 
-**Author:** Avnish Bhatt  
+**Author:** Avnish Bhatt ([@avnishb545-sketch](https://github.com/avnishb545-sketch))  
 **SAP / Roll No:** 590016871  
-**Course:** Backend Development (`CSFS3008P`) | UPES, Dehradun  
+**Course:** B.Tech CSE | Backend Development (`CSFS3008P`) | UPES, Dehradun  
 **Live Portal:** [https://avnishb545-sketch.github.io/backend/](https://avnishb545-sketch.github.io/backend/)  
 **Repository:** [https://github.com/avnishb545-sketch/backend](https://github.com/avnishb545-sketch/backend)
 
@@ -80,12 +80,22 @@ Open the [CMS Project Page](LAB/EXP1/) for route tables, directory layout, and s
 
 **PBL Assignment – DockerAPI (Containerized FastAPI Service)**
 
-A containerized Student Management API built with FastAPI, tested automatically with `pytest`, and wired with a GitHub Actions CI pipeline ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+A containerized Student Management API built with FastAPI, tested automatically with `pytest`, and wired with a GitHub Actions CI pipeline ([`.github/workflows/ci.yml`](https://github.com/avnishb545-sketch/backend/blob/main/.github/workflows/ci.yml)).
 
 ### What Was Implemented
 
 - **FastAPI Application ([`main.py`](PBL/DockerAPI/main.py)):** Stateless Student Management API with `/`, `/health`, and full CRUD routes under `/students`, plus structured request logging middleware.
 - **Automated Route Testing ([`automationTesting.py`](PBL/DockerAPI/automationTesting.py)):** Verifies all endpoints and `404` responses using FastAPI `TestClient` and `pytest`.
 - **Containerization ([`Dockerfile`](PBL/DockerAPI/Dockerfile) & [`docker-compose.yml`](PBL/DockerAPI/docker-compose.yml)):** Packages the service on `python:3.12-slim` with a `/health` check and single-command orchestration.
-- **CI/CD Pipeline ([`.github/workflows/ci.yml`](.github/workflows/ci.yml) & [`ActionsYaml.yaml`](PBL/DockerAPI/.github/workflows/ActionsYaml.yaml)):** Runs `pytest automationTesting.py`, Django tests, and Node.js test suites on push and pull requests to `main`, then builds the Docker image.
-- **Screenshots & Diagrams ([`PBL/screenshots/`](PBL/screenshots/)):** Architecture pipeline diagram, endpoint matrix, and verified `pytest` output preview.
+- **CI/CD Pipeline ([`.github/workflows/ci.yml`](https://github.com/avnishb545-sketch/backend/blob/main/.github/workflows/ci.yml) & [`ActionsYaml.yaml`](https://github.com/avnishb545-sketch/backend/blob/main/PBL/DockerAPI/.github/workflows/ActionsYaml.yaml)):** Runs `pytest automationTesting.py`, Django tests, and Node.js test suites on push and pull requests to `main`, then builds the Docker image.
+- **Screenshots & Diagrams ([`PBL/`](PBL/)):** Architecture pipeline diagram, endpoint matrix, and verified `pytest` output preview.
+
+---
+
+## Technologies Used
+
+- **Frontend:** HTML5, CSS3, Bootstrap, Tailwind CSS, JavaScript (ES6+), jQuery
+- **Backend:** Node.js, Express.js, Python, FastAPI, Django, Socket.IO
+- **Templating:** EJS, Django Templates
+- **Databases:** MongoDB, PostgreSQL, SQLite
+- **DevOps & Security:** Docker, Docker Compose, GitHub Actions, Helmet, CORS, Rate Limiting, JWT, bcrypt
