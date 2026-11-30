@@ -174,7 +174,13 @@ Build a server-rendered Express application using EJS templating with route para
 
 ### Output Screenshot
 
-![Exp12 Output](screenshots/exp12_output.svg)
+> **Exp 12: Node.js, Express & EJS** — Student: Avnish Bhatt (590016871). Express Route Params, Query String Filtering, Add Note (POST).
+
+![Exp12 Output](screenshots/exp12_output.png)
+
+**Terminal — Server Running:**
+
+![Exp12 Terminal](screenshots/exp12_terminal.png)
 
 ---
 

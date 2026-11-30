@@ -20,7 +20,7 @@ title: LAB Experiments — Avnish Bhatt
 | 05 | JS Arrays, Objects & Functions | `exp05-js-arrays-objects-functions/` | ✅ |
 | 07–08 | ES6 Modules, DOM & Events | `exp07-08-es6-dom-events/` | ✅ |
 | 09–11 | AJAX, XML, JSON & jQuery | `Experiment09_11/` | ✅ |
-| 12 | Node.js, Express & EJS | `NodeJS-Express-EJS/` | ⚠️ |
+| 12 | Node.js, Express & EJS | `NodeJS-Express-EJS/` | ✅ |
 | 13A | MongoDB Authentication | `MongoDB-Auth/` | ✅ |
 | 14 | PostgreSQL Relational DB | `PostgreSQL/` | ✅ |
 | 15 | Django To-Do Application | `django_todo_app/` | ✅ |
@@ -83,7 +83,11 @@ title: LAB Experiments — Avnish Bhatt
 ## Experiment 12 — Node.js, Express and EJS
 **Folder:** [`NodeJS-Express-EJS/`](NodeJS-Express-EJS/) &nbsp;|&nbsp; Express Router, EJS templates, 404 handler
 
-![Exp12 Output](screenshots/exp12_output.svg)
+> **Exp 12: Node.js, Express & EJS** — Student: Avnish Bhatt (590016871). Route params, query string filtering, POST body, EJS views.
+
+![Exp12 Output](screenshots/exp12_output.png)
+
+![Exp12 Terminal](screenshots/exp12_terminal.png)
 
 ---
 
