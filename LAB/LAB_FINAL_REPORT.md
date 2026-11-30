@@ -1,145 +1,316 @@
-# Backend Development — Final Laboratory Report
+---
+layout: default
+title: LAB Final Report — Avnish Bhatt
+---
 
-**Student Name:** Avnish Bhatt  
-**SAP / Roll No:** 590016871  
-**Course:** Backend Development (B.Tech CSE — 5th Semester)  
-**Institution:** University of Petroleum and Energy Studies (UPES), Dehradun  
-**Repository:** [avnishb545-sketch/backend](https://github.com/avnishb545-sketch/backend)  
-**Live Portal:** [https://avnishb545-sketch.github.io/backend/](https://avnishb545-sketch.github.io/backend/)  
-**Course Manual Reference:** [UPES SoCS Backend Development Lab](https://upessocs.github.io/#d=/Lectures/Backend%20Development/Lab&f=list.txt)
+# 📋 LAB Final Report — Backend Development (CSFS3008P)
+
+<table>
+<tr><td><strong>Student Name</strong></td><td>Avnish Bhatt</td></tr>
+<tr><td><strong>SAP ID</strong></td><td>590016871</td></tr>
+<tr><td><strong>Course</strong></td><td>CSFS3008P — Backend Development</td></tr>
+<tr><td><strong>University</strong></td><td>UPES, Dehradun — 2026</td></tr>
+<tr><td><strong>GitHub</strong></td><td><a href="https://github.com/avnishb545-sketch/backend">avnishb545-sketch/backend</a></td></tr>
+<tr><td><strong>Live Site</strong></td><td><a href="https://avnishb545-sketch.github.io/backend/">avnishb545-sketch.github.io/backend</a></td></tr>
+<tr><td><strong>Live API</strong></td><td><a href="https://avnish-student-api.onrender.com">avnish-student-api.onrender.com</a></td></tr>
+</table>
 
 ---
 
-## Executive Summary
+## 🧪 Experiment 01 — HTML5 Elements
 
-This report consolidates all laboratory coursework completed for the **Backend Development** course—progressing from foundational HTML5, CSS3, responsive design, CSS frameworks, and modern JavaScript (ES6+, DOM, AJAX/XML/JSON) to server-side Node.js/Express/EJS, MongoDB authentication, PostgreSQL relational querying, Django MTV web applications, a containerized full-CRUD Content Management System (CMS), and a real-time Socket.IO chat application.
+**Folder:** `LAB/ExpHTML5/` &nbsp;|&nbsp; **CO:** CO2 &nbsp;|&nbsp; **Bloom's Level:** Apply
 
----
+### Objective
+Demonstrate all major HTML5 semantic elements, rich form controls, `<canvas>` graphics, `<svg>` inline vector drawing, and native media embeds.
 
-## Master Experiment Index
+### Key Concepts
+- Semantic tags: `<header>`, `<nav>`, `<main>`, `<article>`, `<aside>`, `<section>`, `<footer>`
+- Rich forms: `type=email`, `type=range`, `<datalist>`, `<progress>`, `required`, `pattern`
+- Canvas 2D API: shapes, gradients, text
+- Inline SVG: `<circle>`, `<rect>`, `<polygon>`, `<text>`
+- Native media: `<video controls>`, `<audio>`, `poster` attribute
 
-| # | Experiment / Exam | Directory | Tech Stack | Status |
-|---|---|---|---|---|
-| **Exp 01** | HTML5 Elements Showcase | [`ExpHTML5/`](ExpHTML5/) | HTML5, CSS3, Canvas, SVG | Completed |
-| **Exp 02** | CSS Types and Selectors | [`CSS/`](CSS/) | Inline, Internal, External, `@import`, Print CSS | Completed |
-| **Exp 03** | Responsive Web Design | [`ExpResponsive/`](ExpResponsive/) | HTML5, Flexbox, CSS Grid, Media Queries | Completed |
-| **Exp 04** | Bootstrap vs Tailwind CSS | [`exp04-bootstrap-tailwind/`](exp04-bootstrap-tailwind/) | Bootstrap 5.3, Tailwind CSS | Completed |
-| **Exp 05** | JavaScript Fundamentals & Library | [`exp05-js-arrays-objects-functions/`](exp05-js-arrays-objects-functions/) | Vanilla JS (Arrays, Objects, Functions) | Completed |
-| **Exp 07 & 08** | ES6 Modules & DOM Events | [`exp07-08-es6-dom-events/`](exp07-08-es6-dom-events/) | ES6 (`import`/`export`, Classes), DOM Events | Completed |
-| **Exp 09–11** | AJAX, XML, JSON & Node HTTP Server | [`Experiment09_11/`](Experiment09_11/) | Fetch API, jQuery `$.ajax`, XML `DOMParser`, Node `http` | Completed |
-| **Exp 12** | Node.js, Express and EJS | [`NodeJS-Express-EJS/`](NodeJS-Express-EJS/) | Node.js, Express, EJS, Nodemon | Completed |
-| **Exp 13A** | MongoDB & Express Authentication | [`MongoDB-Auth/`](MongoDB-Auth/) | Express, Mongoose, `bcryptjs`, `express-session` | Completed |
-| **Exp 14** | PostgreSQL Relational Database | [`PostgreSQL/`](PostgreSQL/) | PostgreSQL, SQL DDL/DML, B-Tree Indexes | Completed |
-| **Exp 15** | Django To-Do Application | [`django_todo_app/`](django_todo_app/) | Python, Django, SQLite ORM, `TestCase` | Completed |
-| **Mid & End Exam** | Blog CMS + Docker Volume Persistence | [`cms-lab/`](cms-lab/) | Node.js, Express, EJS, MongoDB / JSON, Docker | Completed |
-| **Bonus** | Real-time Chat with Socket.IO | [`Exp15-Realtime-Chat-SocketIO/`](Exp15-Realtime-Chat-SocketIO/) | Node.js, Socket.IO, WebSockets, Event Broadcasting | Completed |
+### Output Screenshot
+
+![Exp01 Output](screenshots/exp01_output.jpg)
 
 ---
 
-## Detailed Experiment Reports
+## 🎨 Experiment 02 — CSS Types and Selectors
 
-### Experiment 01 — HTML5 Elements
-- **Objective:** Build an interactive webpage demonstrating semantic HTML5 structure, form validation controls, native media, vector graphics, and Canvas 2D rendering without external frameworks.
-- **Key Features:** Semantic containers (`header`, `nav`, `main`, `article`, `aside`, `footer`), HTML5 input types & validation, native `<audio>`/`<video>`, `<canvas>` drawing, `<svg>`, and `<dialog>`/`<details>`.
-- **How to Run:** Open [`ExpHTML5/index.html`](ExpHTML5/index.html) in any modern browser.
+**Folder:** `LAB/CSS/` &nbsp;|&nbsp; **CO:** CO2 &nbsp;|&nbsp; **Bloom's Level:** Apply
 
----
+### Objective
+Master CSS selector specificity, the box model, Flexbox, CSS Grid, keyframe animations, and CSS custom properties.
 
-### Experiment 02 — Cascading Style Sheets (CSS)
-- **Objective:** Demonstrate all CSS inclusion mechanisms, selector specificity resolution, cascade precedence, and print media styling.
-- **Key Features:** Side-by-side demonstration of inline styles, internal `<style>`, external CSS, `@import`, and `media="print"`, alongside specificity and Box Model examples.
-- **How to Run:** Open [`CSS/index.html`](CSS/index.html) in a browser.
+### Key Concepts
+- Specificity hierarchy: Inline `(1,0,0)` > `#id (0,1,0)` > `.class (0,0,1)` > element
+- Box Model Visualizer: `margin`, `border`, `padding`, `content`
+- Flexbox: `flex-direction`, `justify-content`, `align-items`, `flex-wrap`
+- CSS Grid: `grid-template-columns`, `fr` units, `grid-column span`
+- `@keyframes` animations: `fadeInUp`, `pulse`, `slideIn`
+- CSS variables: `--primary`, `--bg`, `--text`, `--accent`
 
----
+### Output Screenshot
 
-### Experiment 03 — Responsive Web Design
-- **Objective:** Build a responsive webpage using pure HTML5 and CSS3 that adapts cleanly across mobile, tablet, and desktop screen widths.
-- **Key Features:** Mobile-first media queries, responsive navigation, Flexbox feature cards, CSS Grid layouts, fluid typography, `:root` CSS custom properties.
-- **How to Run:** Open [`ExpResponsive/index.html`](ExpResponsive/index.html) in a browser and resize the viewport.
+![Exp02 Output](screenshots/exp02_output.jpg)
 
 ---
 
-### Experiment 04 — Bootstrap vs Tailwind CSS
-- **Objective:** Build the same responsive layout using both Bootstrap (component-based) and Tailwind CSS (utility-first) and compare class verbosity, structure, and readability.
-- **Key Features:** Bootstrap 5.3 component classes vs Tailwind utility classes, breakpoints, card layouts, navbar components.
-- **How to Run:** Open [`exp04-bootstrap-tailwind/index.html`](exp04-bootstrap-tailwind/index.html) in a browser.
+## 📱 Experiment 03 — Responsive Web Design
+
+**Folder:** `LAB/ExpResponsive/` &nbsp;|&nbsp; **CO:** CO2 &nbsp;|&nbsp; **Bloom's Level:** Apply
+
+### Objective
+Build a fully responsive, mobile-first layout using CSS media queries, `clamp()` fluid typography, and CSS Grid auto-fit tracks.
+
+### Key Concepts
+- Mobile-first: base styles for smallest viewport, then `@media (min-width: Npx)` enhance
+- `clamp(1.6rem, 3.5vw, 2.6rem)` — fluid typography without media query jumps
+- `grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))` — auto-reflow cards
+- Breakpoints: 480px (Mobile) → 768px (Tablet) → 1024px (Desktop) → 1536px (Wide)
+- Responsive Drawer nav with accessible ARIA toggle at ≤768px
+
+### Output Screenshot
+
+> **Avnish Bhatt · SAP ID: 590016871** — Viewport: 1536px (Wide Desktop)
+
+![Exp03 Output](screenshots/exp03_output.jpg)
 
 ---
 
-### Experiment 05 — JavaScript Arrays, Objects, Functions & Library Utility
-- **Objective:** Practice core JavaScript data structures, functions, DOM updates, and build a reusable in-memory Student Data Management Utility.
-- **Key Features:** Array/object methods, closures, higher-order functions, interactive DOM-based Student Data Manager.
-- **How to Run:** Open [`exp05-js-arrays-objects-functions/index.html`](exp05-js-arrays-objects-functions/index.html) in a browser.
+## ⚡ Experiment 04 — Bootstrap vs Tailwind CSS
+
+**Folder:** `LAB/exp04-bootstrap-tailwind/` &nbsp;|&nbsp; **CO:** CO2 &nbsp;|&nbsp; **Bloom's Level:** Analyze
+
+### Objective
+Compare Bootstrap 5.3 (component-first) with Tailwind CSS (utility-first JIT) by building identical UIs with each framework.
+
+### Key Concepts
+- **Bootstrap 5.3:** `.container`, `.row`, `.col-md-6`, `.btn`, `.modal`, `.navbar`, `.carousel`
+- **Tailwind CSS JIT:** `flex gap-4 p-6 rounded-xl shadow-lg hover:scale-105 transition`
+- Responsive breakpoints: 1 col (`< 768px`) → 2 col (`≥ 768px`) → 3 col (`≥ 992px`)
+- NovaGrid — Live breakpoint metrics dashboard
+
+### Output Screenshot
+
+![Exp04 Output](screenshots/exp04_output.jpg)
 
 ---
 
-### Experiments 07 & 08 — ES6 Modules, DOM Manipulation & Event Handling
-- **Objective:** Demonstrate modern ES6+ JavaScript features alongside DOM manipulation, event listeners, event delegation, and propagation control.
-- **Key Features:** `let`/`const`, arrow functions, template literals, destructuring, ES6 `class`/`extends`, `import`/`export`, async/await, event delegation, bubbling, `stopPropagation()`.
-- **How to Run:** Open [`exp07-08-es6-dom-events/index.html`](exp07-08-es6-dom-events/index.html) in a browser.
+## 🔢 Experiment 05 — JS Arrays, Objects & Functions
+
+**Folder:** `LAB/exp05-js-arrays-objects-functions/` &nbsp;|&nbsp; **CO:** CO2 &nbsp;|&nbsp; **Bloom's Level:** Apply
+
+### Objective
+Demonstrate JavaScript's core data structures and functional programming patterns through an interactive lab runner.
+
+### Key Concepts
+- Arrays: `filter`, `map`, `reduce`, `find`, `some`, `every`, `sort`, `slice`, `splice`
+- Objects: destructuring, spread `{...obj}`, computed property names, enhanced literals
+- Functions: closures, arrow functions, default params, rest `...args`, IIFE
+- Student Data Management Utility (PBL integration)
+
+### Output Screenshot
+
+![Exp05 Output](screenshots/exp05_output.jpg)
 
 ---
 
-### Experiments 09, 10 & 11 — AJAX, XML, JSON, jQuery & Node.js HTTP Server
-- **Objective:** Implement asynchronous client-server data loading using Fetch API, jQuery `$.ajax`, XML `DOMParser`, JSON datasets, and a custom Node.js `http` server.
-- **Key Features:** Custom Node HTTP server serving `/api/students` and `/api/courses` endpoints; Fetch JSON, XML DOMParser, jQuery `$.ajax`, live search and filtering.
-- **How to Run:** Run `node server.js` inside `Experiment09_11/` and open `http://localhost:3000`.
+## 🧩 Experiment 07–08 — ES6 Modules, DOM Manipulation & Events
+
+**Folder:** `LAB/exp07-08-es6-dom-events/` &nbsp;|&nbsp; **CO:** CO2 &nbsp;|&nbsp; **Bloom's Level:** Apply
+
+### Objective
+Use ES6 module syntax (`import`/`export`) with class-based design, `async/await`, and advanced DOM event handling including delegation and custom events.
+
+### Key Concepts
+- **Part A — ES6:** `let/const`, arrow functions, template literals, destructuring, spread/rest, classes, `async/await`, enhanced object literals, ES modules
+- **Part B — DOM:** `querySelector`, `createElement`, `classList`, `dataset`, `MutationObserver`
+- **Part C — Events:** `addEventListener`, event delegation, `CustomEvent`, `stopPropagation`
+- Practical To-Do App integrating all three parts
+
+### Output Screenshot
+
+![Exp07-08 Output](screenshots/exp07_08_output.jpg)
 
 ---
 
-### Experiment 12 — Node.js, NPM, Express, Nodemon & EJS
-- **Objective:** Build a server-side Express.js application supporting multiple response types, route/query parameters, form parsing, EJS templating, and error handling.
-- **Key Features:** Middleware stack, route parameters, query strings, POST body parsing, EJS templates, custom 404/500 handlers.
-- **How to Run:** Run `npm install && npm run dev` inside `NodeJS-Express-EJS/` and open `http://localhost:3000`.
+## 🌐 Experiment 09–11 — AJAX, XML, JSON, jQuery & Node API
+
+**Folder:** `LAB/Experiment09_11/` &nbsp;|&nbsp; **CO:** CO3 &nbsp;|&nbsp; **Bloom's Level:** Apply
+
+### Objective
+Retrieve and display data asynchronously using the Fetch API, jQuery `$.ajax`, XML with `DOMParser`, and a live Express Node.js backend without full-page reloads.
+
+### Key Concepts
+- **Fetch API:** `fetch().then().catch()`, `async/await`, JSON parsing
+- **jQuery AJAX:** `$.ajax({ url, method, success, error })`
+- **XML + DOMParser:** `parser.parseFromString()`, `getElementsByTagName()`
+- **Node.js REST API:** Express routes `/api/students`, `/api/courses`, 404 handler
+- Student Directory: search, filter by course, live data table
+
+### Output Screenshot
+
+![Exp09-11 Output](screenshots/exp09_10_11_output.png)
 
 ---
 
-### Experiment 13A — MongoDB, Mongoose & Express Authentication
-- **Objective:** Implement persistent user registration, secure password hashing, session-based login, protected dashboard routing, and user management with MongoDB.
-- **Key Features:** Mongoose `User` schema, `bcryptjs` password hashing (10 salt rounds), `express-session` (30-minute cookie), `requireAuth` guard protecting `/dashboard`.
-- **How to Run:** Start `mongod`, run `npm install && npm run dev` inside `MongoDB-Auth/`, and open `http://localhost:4000`.
+## 🛤️ Experiment 12 — Node.js, Express and EJS
+
+**Folder:** `LAB/NodeJS-Express-EJS/` &nbsp;|&nbsp; **CO:** CO3 &nbsp;|&nbsp; **Bloom's Level:** Apply
+
+### Objective
+Build a server-rendered Express application using EJS templating with route parameters, query strings, POST body parsing, and a custom 404 error page.
+
+### Key Concepts
+- Express Router: `app.get()`, `app.post()`, `router.param()`
+- Route params: `/students/:id` → `req.params.id`
+- Query strings: `/students?sort=name&limit=10` → `req.query`
+- POST body: `express.json()` / `express.urlencoded()` middleware
+- EJS: `<%= %>`, `<%- %>`, partials `<%- include('header') %>`
+- Custom 404 middleware: `app.use((req, res) => res.status(404).render('404'))`
+
+### Output Screenshot
+
+![Exp12 Output](screenshots/exp12_output.svg)
 
 ---
 
-### Experiment 14 — PostgreSQL Relational Database
-- **Objective:** Design and query a relational student database in PostgreSQL using constraints, CRUD operations, aggregations, conditional logic, and indexing.
-- **Key Features:** Table with `GENERATED ALWAYS AS IDENTITY` PK, `UNIQUE NOT NULL` email, `CHECK` constraints, `GROUP BY` aggregations, `CASE` grade classification, B-Tree indexes verified with `EXPLAIN ANALYZE`.
-- **How to Run:** Execute `psql -U postgres -d postgres -f PostgreSQL/exp14_postgresql.sql`.
+## 🔐 Experiment 13A — MongoDB Authentication
+
+**Folder:** `LAB/MongoDB-Auth/` &nbsp;|&nbsp; **CO:** CO3 &nbsp;|&nbsp; **Bloom's Level:** Apply
+
+### Objective
+Implement full user authentication with MongoDB (via Mongoose), bcrypt password hashing, and Express session management.
+
+### Key Concepts
+- Mongoose schema: `User { name, email, password }` with `unique` email
+- bcrypt: `bcrypt.hash(password, 10)` on register, `bcrypt.compare()` on login
+- Express session: `req.session.userId` set on login, cleared on logout
+- Auth guard middleware: redirect to `/login` if no session
+- MongoDB user store with ObjectId — displayed in dashboard table
+
+### Output Screenshot
+
+![Exp13A Output](screenshots/exp13a_output.jpg)
 
 ---
 
-### Experiment 15 — Django To-Do Application (MTV + Unit Tests)
-- **Objective:** Build a full-stack To-Do web application in Python/Django using the Model-Template-View (MTV) pattern, SQLite ORM, modular partial templates, static assets, and automated unit tests.
-- **Key Features:** `Task` model (title, completed, created_at) in SQLite; views for list/add/toggle/delete; reusable partial templates extending `base.html`; automated unit tests.
-- **How to Run:** Run `python manage.py migrate`, `python manage.py runserver` (`http://127.0.0.1:8000`), and `python manage.py test`.
+## 🐘 Experiment 14 — PostgreSQL Relational Database
+
+**Folder:** `LAB/PostgreSQL/` &nbsp;|&nbsp; **CO:** CO3 &nbsp;|&nbsp; **Bloom's Level:** Analyze
+
+### Objective
+Design a normalized relational schema in PostgreSQL with full DDL, constraints, B-tree indexing, complex `GROUP BY` aggregation, and `CASE` grade evaluation.
+
+### Key Concepts
+- DDL: `CREATE TABLE branches`, `CREATE TABLE students` with `SERIAL PRIMARY KEY`
+- Constraints: `PRIMARY KEY`, `UNIQUE`, `FOREIGN KEY`, `CHECK (marks >= 0 AND marks <= 100)`
+- Indexing: `CREATE INDEX idx_students_branch ON students(branch)` — B-tree
+- Aggregation: `GROUP BY branch_code` with `COUNT(*)`, `AVG(marks)`
+- `CASE` grade: `A` (≥90), `B` (≥75), `C` (≥60), `F` (<60)
+
+### Output Screenshot
+
+![Exp14 Output](screenshots/exp14_output.jpg)
 
 ---
 
-## Lab Examinations — Blog CMS & Containerization (`LAB/cms-lab/`)
+## 🐍 Experiment 15 — Django To-Do Application
 
-### Mid-Term Exam & Final Exam
-- **Objective:**
-  - **Mid-Term Exam:** Design and implement a server-side rendered Blog CMS using Node.js, Express, EJS, and MongoDB.
-  - **Final Exam:** Extend to full CRUD, containerize with Docker, expose on mapped port (`8080:3000`), and persist data via local volume mount (`docker-data/`).
-- **Architecture & Persistence:** Connects to MongoDB when available; automatically falls back to persistent JSON storage at `DATA_DIR/posts.json` when MongoDB is absent.
-- **How to Run with Docker:**
-  ```bash
-  cd LAB/cms-lab
-  docker build -t cms-lab:v1 .
-  docker run -d --name cms-lab -p 8080:3000 -v "${PWD}/docker-data:/app/data" cms-lab:v1
-  ```
-  Open **http://localhost:8080**.
+**Folder:** `LAB/django_todo_app/` &nbsp;|&nbsp; **CO:** CO4 &nbsp;|&nbsp; **Bloom's Level:** Create
 
----
+### Objective
+Build a full-stack Django MVT web application with a `Task` model, CRUD operations, template inheritance, static files pipeline, Django Admin, and 4/4 automated tests.
 
-## Bonus — Real-time Chat with Socket.IO
+### Key Concepts
+- Django MVT: `models.py` (Task), `views.py` (class-based + function views), `urls.py`
+- `Task` model: `title (CharField)`, `completed (BooleanField)`, `created_at (DateTimeField)`
+- Views: `task_list`, `add_task (POST /add/)`, `toggle_task`, `delete_task`
+- Templates: `base.html` → `task_list.html` inheritance with `{% block content %}`
+- Static files: `{% load static %}`, `STATICFILES_DIRS`
+- Django Admin: `admin.site.register(Task)`
+- Tests: 4/4 automated tests pass ✅
 
-- **Objective:** Build a real-time multi-user chat application using Node.js and Socket.IO demonstrating WebSocket event broadcasting and live client presence tracking.
-- **Key Features:** WebSocket connections, event broadcasting to all connected clients, live user presence tracking, message history.
-- **How to Run:** Run `npm install && node server.js` inside `Exp15-Realtime-Chat-SocketIO/` and open `http://localhost:3000`.
+### Output Screenshot
+
+![Exp15 Django Output](screenshots/exp15_django_output.jpg)
 
 ---
 
-## Conclusion
+## ⚡ Experiment 15+ — Real-time Chat with Socket.IO
 
-All laboratory modules (`Exp 01` through `Exp 15`, the Mid-Term/Final Examination `cms-lab`, and the bonus Socket.IO experiment) have been implemented, executed, and verified—covering frontend structure and styling, client-side JavaScript & asynchronous communication, server-side rendering and RESTful backends, relational and document databases, automated testing, Docker containerization with persistent volume storage, and real-time WebSocket communication.
+**Folder:** `LAB/Exp15-Realtime-Chat-SocketIO/` &nbsp;|&nbsp; **CO:** CO4 &nbsp;|&nbsp; **Bloom's Level:** Create
+
+### Objective
+Implement bidirectional real-time communication using Socket.IO with named rooms, broadcast events, and disconnect handling.
+
+### Key Concepts
+- Socket.IO server: `io.on('connection', socket => { ... })`
+- Events: `connect`, `message`, `join-room`, `disconnect`
+- Broadcast: `io.emit()` (all), `socket.to(room).emit()` (room only)
+- Named rooms: `socket.join(roomName)`, private room messaging
+- Client: `const socket = io()`, `socket.on()`, `socket.emit()`
+
+### Output Screenshot
+
+![Exp15 Socket.IO Output](screenshots/exp15_socketio_output.svg)
+
+---
+
+## 🗂️ CMS Lab — Content Management System
+
+**Folder:** `LAB/cms-lab/` &nbsp;|&nbsp; **CO:** CO4 &nbsp;|&nbsp; **Bloom's Level:** Create
+
+### Objective
+Build and containerize a full Content Management System with Node.js, Express, EJS, MongoDB, and Docker Compose supporting complete blog post CRUD with authentication.
+
+### Key Concepts
+- Express REST routes: `GET /posts`, `POST /posts`, `PUT /posts/:id`, `DELETE /posts/:id`
+- MongoDB via Mongoose: `Post { title, content, author, createdAt }`
+- EJS templates: `base.html`, `post_list`, `post_form`, `post_detail`
+- JWT authentication: `jsonwebtoken` for protected routes
+- Docker: `python:3.12-slim` base, multi-stage build
+- `docker-compose.yml`: MongoDB service + CMS service, health check
+- Deployed: Author: Avnish, posts created 29/9/2026
+
+### Output Screenshot
+
+![CMS Lab Output](screenshots/cms_lab_output.png)
+
+---
+
+## 📊 Final Summary
+
+| Metric | Value |
+|--------|-------|
+| **Total Experiments** | 13 |
+| **Languages Used** | HTML5, CSS3, JavaScript (ES6+), Python, SQL |
+| **Frameworks** | Express.js, Django 4.2, FastAPI, Socket.IO |
+| **Databases** | MongoDB (Mongoose), PostgreSQL, SQLite |
+| **DevOps Tools** | Docker, Docker Compose, GitHub Actions CI/CD |
+| **Testing Tools** | pytest, FastAPI TestClient, Django TestCase |
+| **Live Deployed API** | [avnish-student-api.onrender.com](https://avnish-student-api.onrender.com) |
+| **GitHub Pages** | [avnishb545-sketch.github.io/backend](https://avnishb545-sketch.github.io/backend/) |
+
+---
+
+## 🛠️ Technologies Stack
+
+```
+Frontend:   HTML5 · CSS3 · Bootstrap 5.3 · Tailwind CSS · JavaScript ES6+
+Backend:    Node.js · Express.js · Python · Django · FastAPI
+Databases:  MongoDB (Mongoose) · PostgreSQL · SQLite
+Realtime:   Socket.IO · WebSockets
+Auth:       Sessions · JWT · bcrypt · RBAC
+DevOps:     Docker · Docker Compose · GitHub Actions CI/CD
+Testing:    pytest · FastAPI TestClient · Django TestCase
+Hosting:    GitHub Pages · Render.com
+```
+
+---
+
+*LAB Final Report — Backend Development CSFS3008P*
+*Avnish Bhatt (SAP: 590016871) — UPES 2026*
