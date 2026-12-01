@@ -1,0 +1,31 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Edit Task — Django Exp 15{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <h1>Edit Task</h1>
+    <a class="btn" href="{% url 'task_list' %}">&larr; Back to List</a>
+  </div>
+
+  <form method="post" class="form-stack">
+    {% csrf_token %}
+    {% if error %}
+      <div class="error-box">{{ error }}</div>
+    {% endif %}
+    <label for="titleInput"><strong>Task Title</strong></label>
+    <input
+      id="titleInput"
+      type="text"
+      name="title"
+      value="{{ task.title }}"
+      maxlength="200"
+      required
+    />
+    <div>
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

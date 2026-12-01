@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Exp 15 (Django) — Django To-Do Web App | Avnish Bhatt</title>
   <link rel="stylesheet" href="../../assets/css/portal.css" />
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <header class="site-nav">
@@ -47,7 +48,7 @@
     <section class="panel">
       <h2>Verified Test &amp; MVT Output Screenshot</h2>
       <figure class="screenshot-card" style="margin:0 0 1rem;">
-        <img src="screenshots/output.svg" alt="Exp 15 Django To-Do Test Output" />
+        <img src="screenshots/screenshot.jpg" alt="Exp 15 Django To-Do Test Output" />
         <figcaption>4/4 Django unit tests passing (`manage.py test todo`) &amp; MVT routes overview</figcaption>
       </figure>
       <h2>Verified Test Output (<code>python manage.py test todo</code>)</h2>
@@ -67,6 +68,79 @@ System check identified no issues (0 silenced).</pre>
       </div>
     </section>
   </main>
+
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-terminal">RUN ON: VS CODE TERMINAL</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Experiment 15 — Full-Stack Django To-Do Application (MVT + Docker)</strong></p>
+      <p>Build and run a full-stack Python Django To-Do application following the MVT pattern with SQLite persistence, Create/Read/Edit/Toggle/Delete CRUD operations, modular template partials, automated tests, and optional Docker containerization.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> Python 3.10+, Django, SQLite, HTML/CSS Templates, Docker (optional)</p>
+      <p><strong>Required Software:</strong> VS Code, Python 3.10+ with <code>pip</code> and <code>venv</code>; optional Docker Desktop for containerized execution.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>LAB/django_todo_app/manage.py</code>, <code>requirements.txt</code>, <code>todo/models.py</code>, <code>todo/views.py</code>, <code>todo/urls.py</code>, <code>todo/tests.py</code>, <code>Dockerfile</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p><code>todo_project/urls.py</code> routes requests to <code>todo/urls.py</code>, which dispatches to views in <code>todo/views.py</code>. Views query the SQLite <code>Task</code> model via Django ORM and render modular templates inheriting from <code>base.html</code>.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Open VS Code Terminal and navigate to <code>LAB/django_todo_app</code>.</li>
+        <li>Create and activate a Python virtual environment, then install Django from <code>requirements.txt</code>.</li>
+        <li>Apply database migrations: <code>python manage.py migrate</code>.</li>
+        <li>Start the Django development server: <code>python manage.py runserver</code>.</li>
+        <li>Open <code>http://127.0.0.1:8000/</code> in your browser to add, edit, toggle, and delete tasks. Run <code>python manage.py test</code> to verify all 4 automated tests.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre"># 1. Local Python / Django execution:
+cd LAB/django_todo_app
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+# Open http://127.0.0.1:8000/
+
+# 2. Run automated tests:
+python manage.py test
+
+# 3. Optional Docker execution with SQLite bind mount:
+docker build -t django-todo:v1 .
+docker run -d --name django-todo -p 8080:8000 -v "${PWD}/docker-data:/app/data" django-todo:v1
+# Open http://localhost:8080/</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Terminal starts Django at <code>http://127.0.0.1:8000/</code>. Browser shows the styled To-Do list supporting Add, Edit, Toggle Done, and Delete. <code>python manage.py test</code> prints <code>Ran 4 tests ... OK</code>.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong>ModuleNotFoundError: No module named 'django':</strong> Activate your virtual environment (<code>.venv\Scripts\activate</code>) and run <code>pip install -r requirements.txt</code>.</li>
+        <li><strong>OperationalError: no such table: todo_task:</strong> Run <code>python manage.py migrate</code> before starting the server.</li>
+        <li><strong>Live Server does not run Django:</strong> Always start Django with <code>python manage.py runserver</code> in VS Code Terminal.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> Python/Django server — MUST run in VS Code Terminal (or Docker). GitHub Pages hosts only the interactive preview above.
+  </div>
+</section>
+
 
   <script>
     let djTasks = [

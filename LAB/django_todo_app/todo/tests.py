@@ -30,6 +30,14 @@ class TaskModelAndCrudTests(TestCase):
         self.assertEqual(blank_res.status_code, 200)
         self.assertContains(blank_res, 'Please enter a valid task title.')
 
+        # Edit (Update title)
+        edit_page = self.client.get(reverse('edit_task', args=[task.id]))
+        self.assertEqual(edit_page.status_code, 200)
+        edit_res = self.client.post(reverse('edit_task', args=[task.id]), {'title': 'Build Updated To-Do App'})
+        self.assertRedirects(edit_res, reverse('task_list'))
+        task.refresh_from_db()
+        self.assertEqual(task.title, 'Build Updated To-Do App')
+
         # Toggle completion (Update)
         toggle_res = self.client.get(reverse('toggle_task', args=[task.id]))
         self.assertRedirects(toggle_res, reverse('task_list'))

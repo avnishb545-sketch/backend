@@ -1,44 +1,37 @@
 # Run the Experiments in Order (VS Code)
 
-Follow this list from Experiment 01 onward. Do not start every experiment with Live Server: Live Server only serves static browser files. Backend exercises need their own process, database, or container.
+Follow this list from Experiment 01 onward. Do **not** run backend server experiments with Live Server: Live Server only serves static HTML/CSS/JS files. Node.js, Express, MongoDB, PostgreSQL, Socket.IO, and Django projects require the **VS Code Terminal**.
 
 ## Before starting
 
-1. Open the repository root folder in VS Code.
-2. Install the **Live Server** extension.
-3. Install Node.js/npm for Node exercises and Python for Django.
-4. Open **Terminal → New Terminal** for command-based experiments.
+1. Open the repository root folder (`backend`) in VS Code.
+2. Install the **Live Server** extension (`ritwickdey.LiveServer`).
+3. Install **Node.js 18+** for JavaScript/Express/MongoDB/Socket.IO exercises and **Python 3.10+** for Django.
+4. Open **Terminal → New Terminal** (`Ctrl+` `) for terminal-based experiments.
 
-## Sequential run order
+## Sequential run order (13 Lab Modules)
 
-| Order | Experiment | Open/run this | How it runs | What to expect |
+| Order | Experiment | Open / Run This | Run Label | What to Expect |
 |---|---|---|---|---|
-| 01 | HTML5 | `LAB/ExpHTML5/index.html` | Right-click → **Open with Live Server** | HTML elements, forms, media, Canvas/SVG examples display in the browser. |
-| 02 | CSS fundamentals | `LAB/CSS/index.html` | Live Server | CSS selectors, styling, layout, animations and visual examples display. |
-| 03 | Responsive design | `LAB/ExpResponsive/index.html` | Live Server; resize the browser or use device emulation | Layout adapts to viewport sizes and responsive navigation/layout examples work. |
-| 04 | Bootstrap and Tailwind | `LAB/exp04-bootstrap-tailwind/index.html` | Live Server; use the page links to open Bootstrap and Tailwind examples | Compare the two framework implementations. Internet may be needed for CDN assets. |
-| 05 | JavaScript arrays, objects and functions | `LAB/exp05-js-arrays-objects-functions/index.html` | Live Server for the interactive UI; terminal for scripts/tests | Interactive data utility works; the CLI scripts print examples and tests pass. |
-| 06 | Avnish extra: Express middleware / EJS demos | Open the relevant docs under `LAB/` | Use each module's README and its `npm` server command; not Live Server | Backend routes and middleware require Node.js. These are additions, not replacements for Prashu's sequence. |
-| 07–08 | ES6, DOM and events | `LAB/exp07-08-es6-dom-events/index.html` | Live Server; open the To-Do link for the app | Interactive DOM/event demonstrations and To-Do app run in the browser. |
-| 07–08 extra | JWT REST API | `LAB/Exp07-REST-API-and-Auth/` | Start the Node server using that folder's README | API/auth routes run locally; Live Server alone cannot run the API. |
-| 09–11 | AJAX, XML, JSON and jQuery | `LAB/Experiment09_11/index.html` | Live Server for local data-file exercises | Load JSON/XML, filter/search records and view request status. Do not open as `file://`. |
-| 09–11 API extra | Node HTTP API | In terminal: `cd LAB/Experiment09_11` then `node server.js` | Node.js server at `http://localhost:3000` | Static page plus `/api/students` and `/api/courses` endpoints. Open the page from that server to test API mode. |
-| 12 | Node.js, Express and EJS | In terminal: `cd LAB/NodeJS-Express-EJS`, `npm install`, `npm start` | Express server at `http://localhost:3000` | Try `/`, `/?q=route`, `/users/avnish`, and submit a note. Live Server is not the backend. |
-| 13A | MongoDB authentication | Start MongoDB, then `cd LAB/MongoDB-Auth`, `npm install`, `npm start` | Express/Mongoose server (documented port 4000) | Registration/login and protected session routes work when MongoDB is available/configured. |
-| 14 | PostgreSQL relational database (Avnish extra) | Run the SQL script in `LAB/PostgreSQL/` using PostgreSQL/`psql`, following its README | PostgreSQL database | Tables, constraints, seed data and queries execute in PostgreSQL; this is not a browser page. |
-| 15 | Django To-Do | In terminal from `LAB/django_todo_app`: create/activate a virtualenv, install `requirements.txt`, run `python manage.py migrate`, then `python manage.py runserver` | Django server at `http://127.0.0.1:8000/` | Task CRUD works in the browser; `python manage.py test` runs tests. Do not use Live Server for Django. |
-| 15 bonus | Socket.IO chat | In terminal: `cd LAB/Exp15-Realtime-Chat-SocketIO`, `npm install`, `npm start` | Socket.IO server at `http://localhost:3015` | Open two browser tabs, join both, send a message and observe presence updates. |
-| Additional | CMS | In terminal: `cd LAB/cms-lab`, `npm install`, `npm start` (or use its Docker Compose instructions) | Node/Express plus configured MongoDB | Create/list/view/update/delete posts. Not runnable by Live Server or GitHub Pages alone. |
+| 01 | HTML5 Elements | `LAB/ExpHTML5/index.html` | **RUN ON: VS CODE LIVE SERVER** | Semantic layout, validated forms, Canvas bar chart, inline SVG, and `<dialog>` display in browser. |
+| 02 | CSS Types & Selectors | `LAB/CSS/index.html` | **RUN ON: VS CODE LIVE SERVER** | Specificity cascade, Box Model visualizer, Flexbox, Grid, animations, and theme toggle work. |
+| 03 | Responsive Web Design | `LAB/ExpResponsive/index.html` | **RUN ON: VS CODE LIVE SERVER** | Layout adapts across 480px/768px/1024px breakpoints; resize browser or use DevTools mobile mode. |
+| 04 | Bootstrap vs Tailwind CSS | `LAB/exp04-bootstrap-tailwind/index.html` | **RUN ON: VS CODE LIVE SERVER** | Launcher opens Bootstrap 5.3 and Tailwind CSS versions of NovaGrid Studio (needs internet for CDNs). |
+| 05 | JS Arrays, Objects & Functions | `LAB/exp05-js-arrays-objects-functions/index.html` + `node tests.js` | **RUN ON: VS CODE LIVE SERVER + TERMINAL** | Browser shows interactive Data Utility; terminal prints `All 8 tests passed!`. |
+| 07–08 | ES6 Modules, DOM & Events | `LAB/exp07-08-es6-dom-events/index.html` (+ `todo/index.html`) | **RUN ON: VS CODE LIVE SERVER** | ES6 `import/export` modules, DOM stage, event delegation, and To-Do app run over HTTP (`http://127.0.0.1:5500/`). Do not open as `file://`. |
+| 09–11 | AJAX, XML, JSON, jQuery & Node API | `LAB/Experiment09_11/index.html` (or `node server.js` on port 3000) | **RUN ON: VS CODE LIVE SERVER + TERMINAL** | Live Server loads `students.json`, `students.xml`, `courses.json`. Start `node server.js` in terminal for `/api/students` & `/api/courses`. |
+| 12 | Node.js, Express & EJS | `cd LAB/NodeJS-Express-EJS && npm install && npm start` | **RUN ON: VS CODE TERMINAL** | Server runs at `http://localhost:3000` (`/`, `/?q=`, `/users/avnish`, `/text`, `/html`, `/json`, `/status`, `/user/42`, `/search?name=Avnish&age=20`). |
+| 13A | MongoDB Authentication | Start MongoDB (`27017`), then `cd LAB/MongoDB-Auth && npm install && npm start` | **RUN ON: VS CODE TERMINAL** | Auth API runs at `http://localhost:4000` (`/auth/register`, `/auth/login`, `/dashboard`, `/auth/logout`). |
+| 14 | PostgreSQL Relational DB *(Extra)* | `psql -U postgres -d postgres -f LAB/PostgreSQL/exp14_postgresql.sql` | **RUN ON: VS CODE TERMINAL** | Creates `branches` & `students` tables, index, and runs `GROUP BY` & `CASE` queries in PostgreSQL. |
+| 15 | Django To-Do App (MVT + Docker) | `cd LAB/django_todo_app`, activate venv, `pip install -r requirements.txt`, `python manage.py migrate`, `python manage.py runserver` | **RUN ON: VS CODE TERMINAL** | Runs at `http://127.0.0.1:8000/` with Add, Edit, Toggle, Delete CRUD (`python manage.py test` runs 4 tests). |
+| 15+ | Real-time Chat (Socket.IO) | `cd LAB/Exp15-Realtime-Chat-SocketIO && npm install && npm start` | **RUN ON: VS CODE TERMINAL** | Runs at `http://localhost:3015`. Open two browser tabs to test live chat & online presence. |
+| CMS | MyCMS Mini Project | `cd LAB/cms-lab && npm install && npm start` (or `docker compose up --build`) | **RUN ON: VS CODE TERMINAL** | Runs at `http://localhost:3000` (uses MongoDB or automatic `data/posts.json` fallback) for full blog CRUD. |
 
-## Run browser-only assignments
+## Assignments (Run via Live Server + Optional Terminal Tests)
 
-- Assignment 1: open `ASSIGNMENTS/Assignment1/index.html` with Live Server. Test with `node ASSIGNMENTS/Assignment1/tests.js` from the repository root.
-- Assignment 2: open `ASSIGNMENTS/Assignment2/viewer.html` with Live Server; SQL and MongoDB scripts require their respective database tools.
+- **Assignment 1:** Right-click `ASSIGNMENTS/Assignment1/index.html` → **Open with Live Server**. Run tests via `node ASSIGNMENTS/Assignment1/tests.js` (5/5 tests pass).
+- **Assignment 2:** Right-click `ASSIGNMENTS/Assignment2/viewer.html` → **Open with Live Server**. Run `product_catalog.sql` in `psql` or `mongo_comparison.js` in `mongosh`.
 
-## Start a Live Server page
+## GitHub Pages Limitation
 
-For each static item above, open the listed HTML file in VS Code and right-click **Open with Live Server**. The browser serves that selected file and its local assets; it does not automatically start Node, Django, MongoDB, PostgreSQL, Socket.IO, or Docker.
-
-## GitHub Pages limitation
-
-GitHub Pages and Live Server serve static pages. Backend projects must run locally or on a separate backend host. Use the README in each project folder for its specific environment variables, database setup, Docker instructions, and ports.
+GitHub Pages (`https://avnishb545-sketch.github.io/backend/`) and Live Server only host static HTML, CSS, and client-side JavaScript. Backend servers (Experiments 12, 13A, 14, 15 Django, 15+ Socket.IO, CMS Lab) must be executed locally in VS Code Terminal (or Docker).

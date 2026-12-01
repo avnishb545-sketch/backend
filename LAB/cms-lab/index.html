@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CMS Lab — Content Management System (Express 5, EJS &amp; MongoDB / Docker) | Avnish Bhatt</title>
   <link rel="stylesheet" href="../../assets/css/portal.css" />
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <header class="site-nav">
@@ -81,6 +82,71 @@ docker compose up --build</pre>
       </figure>
     </section>
   </main>
+
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-terminal">RUN ON: VS CODE TERMINAL</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>CMS Lab (Mini Project) — Content Management System (Express 5 + EJS + MongoDB / Docker)</strong></p>
+      <p>Build a full-CRUD Content Management System (MyCMS) using Express 5, EJS templates, and MongoDB (with automatic JSON file persistence fallback and Docker Compose support).</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> Node.js, Express 5, EJS, MongoDB Driver, Docker &amp; Docker Compose</p>
+      <p><strong>Required Software:</strong> VS Code, Node.js 18+, npm, and optional MongoDB or Docker Desktop.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>LAB/cms-lab/app.js</code>, <code>package.json</code>, <code>views/*.ejs</code>, <code>public/style.css</code>, <code>Dockerfile</code>, <code>docker-compose.yml</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p><code>app.js</code> initializes either a MongoDB collection store (<code>cms_lab.posts</code>) or a local JSON file store (<code>data/posts.json</code>) through a unified async CRUD interface rendered by EJS views.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Open VS Code Terminal and navigate to <code>LAB/cms-lab</code>.</li>
+        <li>Run <code>npm install</code>.</li>
+        <li>Start the CMS with <code>npm start</code> (connects to MongoDB if running, or automatically falls back to <code>data/posts.json</code> so it works immediately!).</li>
+        <li>Open <code>http://localhost:3000</code> to list, create, view, edit, and delete blog posts.</li>
+        <li>Optional Docker stack: run <code>docker compose up --build</code> to launch both the CMS container and MongoDB container together.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre"># Option A: Local Node.js (uses MongoDB or automatic JSON fallback)
+cd LAB/cms-lab
+npm install
+npm start
+# Open http://localhost:3000
+
+# Option B: Docker Compose (Express App + MongoDB)
+docker compose up --build</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Terminal confirms store initialization and listens on <code>http://localhost:3000</code>. Browser renders MyCMS where created posts persist across page reloads and can be viewed, edited, and deleted.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong>Cannot find module 'express' or 'ejs':</strong> Run <code>npm install</code> inside <code>LAB/cms-lab</code>.</li>
+        <li><strong>Docker build/compose fails:</strong> Ensure Docker Desktop is running before running <code>docker compose up --build</code>.</li>
+        <li><strong>Do not use Live Server:</strong> EJS templates and Express routes require Node.js in VS Code Terminal.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> Express 5 SSR + database app — MUST run in VS Code Terminal or Docker. GitHub Pages hosts only the interactive CRUD simulator above.
+  </div>
+</section>
+
 
   <script>
     const posts = [

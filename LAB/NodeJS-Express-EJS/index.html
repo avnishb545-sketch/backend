@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Exp 12 — Node.js, Express &amp; EJS Routing | Avnish Bhatt</title>
   <link rel="stylesheet" href="../../assets/css/portal.css" />
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <header class="site-nav">
@@ -57,7 +58,77 @@
     </section>
   </main>
 
-  <script>
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-terminal">RUN ON: VS CODE TERMINAL</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Experiment 12 — Node.js, Express Routing & EJS Templates</strong></p>
+      <p>Create an Express.js web server handling text/HTML/JSON/status responses, dynamic route parameters (<code>/users/:username</code>, <code>/user/:id</code>), query strings (<code>?q=</code>, <code>/search?name=&amp;age=</code>), URL-encoded POST forms, EJS SSR views, and custom 404 pages.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> Node.js, Express.js, EJS (Embedded JavaScript Templates), HTML/CSS</p>
+      <p><strong>Required Software:</strong> VS Code, Node.js 18+, npm, and a modern browser (or curl / Postman).</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>LAB/NodeJS-Express-EJS/app.js</code>, <code>package.json</code>, <code>views/index.ejs</code>, <code>views/profile.ejs</code>, <code>views/404.ejs</code>, <code>public/style.css</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p><code>app.js</code> configures EJS as the view engine, serves static files from <code>public/</code>, parses form bodies with <code>express.urlencoded({ extended: true })</code>, handles GET/POST routes, and renders <code>views/404.ejs</code> for unmatched URLs.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Open the <code>backend</code> repository in VS Code.</li>
+        <li>Open VS Code Terminal (<strong>Terminal → New Terminal</strong>) and change directory to <code>LAB/NodeJS-Express-EJS</code>.</li>
+        <li>Install dependencies using <code>npm install</code>.</li>
+        <li>Start the Express server with <code>npm start</code>.</li>
+        <li>Open <code>http://localhost:3000</code> in your browser and test routes like <code>/</code>, <code>/?q=route</code>, <code>/users/avnish</code>, <code>/text</code>, <code>/html</code>, <code>/json</code>, <code>/status</code>, <code>/user/42</code>, and <code>/search?name=Avnish&amp;age=20</code>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre">cd LAB/NodeJS-Express-EJS
+npm install
+npm start
+
+# Test routes in browser:
+# http://localhost:3000/
+# http://localhost:3000/?q=Express
+# http://localhost:3000/users/avnish
+# http://localhost:3000/json
+# http://localhost:3000/user/42
+# http://localhost:3000/search?name=Avnish&age=20</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Terminal prints <code>Exp 12 Express + EJS running on http://localhost:3000</code>. Browser renders the EJS notes page, lets you filter via <code>?q=</code> and submit <code>POST /notes</code>, and returns proper JSON/HTML/text/status responses on API test routes.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong>Error: Cannot find module 'express':</strong> Run <code>npm install</code> inside <code>LAB/NodeJS-Express-EJS</code> before <code>npm start</code>.</li>
+        <li><strong>EADDRINUSE port 3000 already in use:</strong> Stop any other server using port 3000 or set <code>PORT=3012 npm start</code>.</li>
+        <li><strong>Opened with Live Server and saw source code / simulator only:</strong> Live Server CANNOT run Node.js/Express servers. Always run <code>npm start</code> in VS Code Terminal.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> This page on GitHub Pages provides an interactive frontend simulator. The real Express + EJS backend MUST be run locally in VS Code Terminal — Live Server and GitHub Pages cannot execute Node.js servers.
+  </div>
+</section>
+
+
+  
+
+<script>
     const notes = [
       { id: 1, title: "Express Route Params", author: "Avnish Bhatt" },
       { id: 2, title: "Query String Filtering", author: "Avnish Bhatt" }

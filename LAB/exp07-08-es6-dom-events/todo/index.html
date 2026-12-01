@@ -105,6 +105,7 @@
     }
     .empty { color: #64748b; justify-content: center; padding: 1.25rem; }
   </style>
+  <link rel="stylesheet" href="../../../assets/css/run-guide.css" />
 </head>
 <body>
   <main class="card">
@@ -132,7 +133,68 @@
     <ul id="taskList"></ul>
   </main>
 
-  <script src="todoLogic.js"></script>
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-live">RUN ON: VS CODE LIVE SERVER</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Experiment 07 & 08 (Practical Exercise) — Interactive ES6 To-Do List App</strong></p>
+      <p>Build a clean client-side To-Do List application using ES6 syntax, event delegation, state filtering (All / Active / Completed), and DOM updates.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> HTML5, CSS3, ES6 JavaScript, DOM Event Delegation</p>
+      <p><strong>Required Software:</strong> VS Code + Live Server extension and a modern browser.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>LAB/exp07-08-es6-dom-events/todo/index.html</code>, <code>todo/app.js</code>, <code>todo/todoLogic.js</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p><code>todoLogic.js</code> manages task creation, toggling, filtering, and deletion cleanly, while <code>app.js</code> handles form submission and delegated click events on <code>#taskList</code>.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Open the <code>backend</code> folder in VS Code.</li>
+        <li>Open <code>LAB/exp07-08-es6-dom-events/todo/index.html</code>.</li>
+        <li>Right-click and select <strong>Open with Live Server</strong>.</li>
+        <li>Add tasks, click a task title to toggle completion, filter by All/Active/Completed, or delete items.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre"># Live Server: Right-click LAB/exp07-08-es6-dom-events/todo/index.html -> Open with Live Server
+# Node unit test from parent folder:
+cd LAB/exp07-08-es6-dom-events
+node tests.js</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Tasks appear immediately in the list, clicking a task strikes it through, counters update in real time, and Clear Done removes completed tasks.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong>Blank/empty task alert shown:</strong> Empty inputs are validated and rejected; type a non-empty task title.</li>
+        <li><strong>Tasks reset on refresh:</strong> This practical exercise demonstrates in-memory ES6 state; see Assignment 1 for persistent <code>localStorage</code> storage.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> Static frontend app — runs via VS Code Live Server and on GitHub Pages.
+  </div>
+</section>
+
+
+  
+
+<script src="todoLogic.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

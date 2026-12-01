@@ -124,28 +124,40 @@
     <span class="icon" style="background:rgba(88,166,255,.12);color:var(--accent);">🧪</span>
     1. Laboratory Experiments <code style="font-size:.72em;color:var(--text-muted)">LAB/</code>
   </div>
-  <p class="section-desc">Practical implementations covering HTML5, CSS3, responsive design, Bootstrap, JavaScript &amp; ES6, AJAX/XML/JSON &amp; jQuery, Node.js, Express, MongoDB, PostgreSQL, and Django — as per UPES CSFS3008P Lab Manual.</p>
+  <p class="section-desc">Practical implementations in ascending serial order covering HTML5, CSS3, responsive design, Bootstrap &amp; Tailwind, JavaScript &amp; ES6, AJAX/XML/JSON &amp; jQuery, Node.js, Express, MongoDB, PostgreSQL, Django, Socket.IO, and CMS — as per UPES CSFS3008P Lab Manual. Every experiment page includes a <strong>HOW TO RUN THIS EXPERIMENT</strong> guide.</p>
 
   <div class="wrap">
   <table>
-    <thead><tr><th>Exp</th><th>Title</th><th>Webpage / Docs</th><th>Core Focus</th></tr></thead>
+    <thead><tr><th>Exp</th><th>Title</th><th>Webpage &amp; Run Guide</th><th>Run On (VS Code)</th><th>Core Focus</th></tr></thead>
     <tbody>
       <tr>
         <td><span class="exp-num">Exp 01</span></td>
         <td>HTML5 Elements</td>
-        <td><a href="LAB/ExpHTML5/" class="link-btn web">🌐 Open Webpage</a></td>
+        <td>
+          <a href="LAB/ExpHTML5/" class="link-btn web">🌐 Open Webpage</a>
+          <a href="LAB/ExpHTML5/#how-to-run" class="link-btn docs">📘 How to Run</a>
+        </td>
+        <td><span class="exp-num">VS Code Live Server</span></td>
         <td><span class="focus-tag">Semantic structure, forms, Canvas, SVG, native media</span></td>
       </tr>
       <tr>
         <td><span class="exp-num">Exp 02</span></td>
         <td>CSS Types and Selectors</td>
-        <td><a href="LAB/CSS/" class="link-btn web">🌐 Open Webpage</a></td>
+        <td>
+          <a href="LAB/CSS/" class="link-btn web">🌐 Open Webpage</a>
+          <a href="LAB/CSS/#how-to-run" class="link-btn docs">📘 How to Run</a>
+        </td>
+        <td><span class="exp-num">VS Code Live Server</span></td>
         <td><span class="focus-tag">Cascading, specificity, Flexbox, Grid, keyframe animations</span></td>
       </tr>
       <tr>
         <td><span class="exp-num">Exp 03</span></td>
         <td>Responsive Web Design</td>
-        <td><a href="LAB/ExpResponsive/" class="link-btn web">🌐 Open Webpage</a></td>
+        <td>
+          <a href="LAB/ExpResponsive/" class="link-btn web">🌐 Open Webpage</a>
+          <a href="LAB/ExpResponsive/#how-to-run" class="link-btn docs">📘 How to Run</a>
+        </td>
+        <td><span class="exp-num">VS Code Live Server</span></td>
         <td><span class="focus-tag">Media queries, clamp() typography, mobile-first layout</span></td>
       </tr>
       <tr>
@@ -153,8 +165,9 @@
         <td>Bootstrap vs Tailwind CSS</td>
         <td>
           <a href="LAB/exp04-bootstrap-tailwind/" class="link-btn web">🌐 Open Webpage</a>
-          <a href="LAB/exp04-bootstrap-tailwind/README.md" class="link-btn docs">📄 Docs</a>
+          <a href="LAB/exp04-bootstrap-tailwind/#how-to-run" class="link-btn docs">📘 How to Run</a>
         </td>
+        <td><span class="exp-num">VS Code Live Server</span></td>
         <td><span class="focus-tag">Bootstrap 5.3 vs Tailwind CSS breakpoints &amp; components</span></td>
       </tr>
       <tr>
@@ -162,9 +175,10 @@
         <td>JS Arrays, Objects &amp; Functions</td>
         <td>
           <a href="LAB/exp05-js-arrays-objects-functions/" class="link-btn web">🌐 Open Webpage</a>
-          <a href="LAB/exp05-js-arrays-objects-functions/README.md" class="link-btn docs">📄 Docs</a>
+          <a href="LAB/exp05-js-arrays-objects-functions/#how-to-run" class="link-btn docs">📘 How to Run</a>
         </td>
-        <td><span class="focus-tag">Array/object methods, closures, Student Data Utility</span></td>
+        <td><span class="exp-unit">Live Server + Terminal</span></td>
+        <td><span class="focus-tag">Array/object methods, closures, Student Data Utility, 8/8 tests</span></td>
       </tr>
       <tr>
         <td><span class="exp-num">Exp 07 &amp; 08</span></td>
@@ -172,7 +186,9 @@
         <td>
           <a href="LAB/exp07-08-es6-dom-events/" class="link-btn web">🌐 Open Webpage</a>
           <a href="LAB/exp07-08-es6-dom-events/todo/" class="link-btn live">✅ To-Do App</a>
+          <a href="LAB/exp07-08-es6-dom-events/#how-to-run" class="link-btn docs">📘 How to Run</a>
         </td>
+        <td><span class="exp-num">VS Code Live Server</span></td>
         <td><span class="focus-tag">ES6 import/export, classes, async/await, DOM, event delegation</span></td>
       </tr>
       <tr>
@@ -180,49 +196,75 @@
         <td>AJAX, XML, JSON, jQuery &amp; Node API</td>
         <td>
           <a href="LAB/Experiment09_11/" class="link-btn web">🌐 Open Webpage</a>
-          <a href="LAB/Experiment09_11/README.md" class="link-btn docs">📄 Docs</a>
+          <a href="LAB/Experiment09_11/#how-to-run" class="link-btn docs">📘 How to Run</a>
         </td>
+        <td><span class="exp-unit">Live Server + Terminal</span></td>
         <td><span class="focus-tag">Fetch API, DOMParser XML, jQuery $.ajax, Node HTTP API</span></td>
       </tr>
       <tr>
         <td><span class="exp-num">Exp 12</span></td>
         <td>Node.js, Express and EJS</td>
-        <td><a href="LAB/NodeJS-Express-EJS/" class="link-btn docs">📄 View Docs</a></td>
-        <td><span class="focus-tag">Route params, query strings, POST body parsing, 404 handling</span></td>
+        <td>
+          <a href="LAB/NodeJS-Express-EJS/" class="link-btn web">🌐 Open Experiment</a>
+          <a href="LAB/NodeJS-Express-EJS/#how-to-run" class="link-btn docs">📘 How to Run</a>
+        </td>
+        <td><span class="exp-opt">VS Code Terminal</span></td>
+        <td><span class="focus-tag">EJS views, /text, /html, /json, /user/:id, /search, POST, 404</span></td>
       </tr>
       <tr>
         <td><span class="exp-num">Exp 13A</span></td>
         <td>MongoDB Authentication</td>
-        <td><a href="LAB/MongoDB-Auth/" class="link-btn docs">📄 View Docs</a></td>
-        <td><span class="focus-tag">Mongoose models, session-based auth, password hashing</span></td>
+        <td>
+          <a href="LAB/MongoDB-Auth/" class="link-btn web">🌐 Open Experiment</a>
+          <a href="LAB/MongoDB-Auth/#how-to-run" class="link-btn docs">📘 How to Run</a>
+        </td>
+        <td><span class="exp-opt">VS Code Terminal</span></td>
+        <td><span class="focus-tag">Mongoose models, session-based auth, bcrypt password hashing</span></td>
       </tr>
       <tr>
-        <td><span class="exp-opt">Exp 14 ✦Optional</span></td>
+        <td><span class="exp-opt">Exp 14 ✦Extra</span></td>
         <td>PostgreSQL Relational Database</td>
-        <td><a href="LAB/PostgreSQL/" class="link-btn docs">📄 View Docs</a></td>
-        <td><span class="focus-tag">Schema constraints, SQL CRUD, GROUP BY, indexing</span></td>
+        <td>
+          <a href="LAB/PostgreSQL/" class="link-btn web">🌐 Open Experiment</a>
+          <a href="LAB/PostgreSQL/#how-to-run" class="link-btn docs">📘 How to Run</a>
+        </td>
+        <td><span class="exp-opt">VS Code Terminal</span></td>
+        <td><span class="focus-tag">Schema constraints, SQL CRUD, GROUP BY, indexing, CASE</span></td>
       </tr>
       <tr>
         <td><span class="exp-num">Exp 15</span></td>
         <td>Django To-Do Application</td>
-        <td><a href="LAB/django_todo_app/" class="link-btn docs">📄 View Docs</a></td>
-        <td><span class="focus-tag">Django MVT, Task model CRUD, static files, template partials</span></td>
-      </tr>
-      <tr>
-        <td><span class="exp-num">CMS</span></td>
-        <td>Content Management System</td>
-        <td><a href="LAB/cms-lab/" class="link-btn docs">📄 View Docs</a></td>
-        <td><span class="focus-tag">Node.js, Express, EJS, MongoDB, Docker, full CRUD blog</span></td>
+        <td>
+          <a href="LAB/django_todo_app/" class="link-btn web">🌐 Open Experiment</a>
+          <a href="LAB/django_todo_app/#how-to-run" class="link-btn docs">📘 How to Run</a>
+        </td>
+        <td><span class="exp-opt">VS Code Terminal</span></td>
+        <td><span class="focus-tag">Django MVT, Add/Edit/Toggle/Delete CRUD, Docker bind mount</span></td>
       </tr>
       <tr>
         <td><span class="exp-num">Exp 15+</span></td>
         <td>Real-time Chat – Socket.IO</td>
-        <td><a href="LAB/Exp15-Realtime-Chat-SocketIO/" class="link-btn docs">📄 View Docs</a></td>
+        <td>
+          <a href="LAB/Exp15-Realtime-Chat-SocketIO/" class="link-btn web">🌐 Open Experiment</a>
+          <a href="LAB/Exp15-Realtime-Chat-SocketIO/#how-to-run" class="link-btn docs">📘 How to Run</a>
+        </td>
+        <td><span class="exp-opt">VS Code Terminal</span></td>
         <td><span class="focus-tag">WebSockets, event broadcasting, live client presence tracking</span></td>
+      </tr>
+      <tr>
+        <td><span class="exp-num">CMS</span></td>
+        <td>Content Management System (Mini Project)</td>
+        <td>
+          <a href="LAB/cms-lab/" class="link-btn web">🌐 Open Experiment</a>
+          <a href="LAB/cms-lab/#how-to-run" class="link-btn docs">📘 How to Run</a>
+        </td>
+        <td><span class="exp-opt">VS Code Terminal</span></td>
+        <td><span class="focus-tag">Node.js, Express 5, EJS, MongoDB/JSON, Docker, full CRUD blog</span></td>
       </tr>
     </tbody>
   </table>
   </div>
+  <p style="margin-bottom:24px;"><a href="LAB/" class="link-btn web">📂 Open Full Interactive LAB Index (Filter &amp; Search All 13 Modules) &rarr;</a></p>
 
   <!-- ══ 2. THEORY ══ -->
   <div class="section-title">

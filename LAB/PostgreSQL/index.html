@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Exp 14 — PostgreSQL Relational Database | Avnish Bhatt</title>
   <link rel="stylesheet" href="../../assets/css/portal.css" />
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <header class="site-nav">
@@ -78,5 +79,61 @@
       <pre>psql -U postgres -d postgres -f LAB/PostgreSQL/exp14_postgresql.sql</pre>
     </section>
   </main>
+
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-terminal">RUN ON: VS CODE TERMINAL</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Experiment 14 — PostgreSQL Relational Database, Constraints & Indexing</strong></p>
+      <p>Design normalized relational tables (<code>branches</code> and <code>students</code>) in PostgreSQL with Primary, Unique, Foreign Key, and Check constraints, B-tree indexes, and analytical SQL queries.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> PostgreSQL 14+, SQL (DDL, DML, GROUP BY, JOIN, CASE, B-tree Index), psql CLI</p>
+      <p><strong>Required Software:</strong> VS Code, PostgreSQL 14+ (with <code>psql</code> CLI added to PATH, or pgAdmin 4).</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>LAB/PostgreSQL/exp14_postgresql.sql</code>, <code>README.md</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p>Relational integrity is enforced at the database engine level via <code>FOREIGN KEY (branch_code)</code> and <code>CHECK (marks &gt;= 0 AND marks &lt;= 100)</code>. <code>CREATE INDEX</code> speeds up branch lookups, and <code>GROUP BY</code> computes per-branch aggregates.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Ensure PostgreSQL is installed and its Windows service is running.</li>
+        <li>Open VS Code Terminal (<strong>Terminal → New Terminal</strong>) in the <code>backend</code> workspace.</li>
+        <li>Run the SQL script using <code>psql</code> (enter your <code>postgres</code> user password when prompted).</li>
+        <li>Inspect the printed tables, branch aggregation counts, and <code>CASE</code> grade evaluation output.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre">psql -U postgres -d postgres -f LAB/PostgreSQL/exp14_postgresql.sql</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Creates <code>branches</code> and <code>students</code> tables, inserts 6 student records, builds B-tree index <code>idx_students_branch</code>, and prints <code>GROUP BY branch_code</code> averages and <code>CASE</code> grades (O, A+, A).</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong><code>psql</code> is not recognized:</strong> Add PostgreSQL's <code>bin</code> directory (e.g., <code>C:\Program Files\PostgreSQL\16\bin</code>) to Windows PATH or run via pgAdmin Query Tool.</li>
+        <li><strong>Password authentication failed:</strong> Verify your <code>postgres</code> superuser password or specify the correct database user with <code>-U</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> SQL database experiment — runs in VS Code Terminal via <code>psql</code> (not Live Server or GitHub Pages).
+  </div>
+</section>
+
 </body>
 </html>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lab Experiment 05 — JavaScript Arrays, Objects &amp; Functions</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <header class="topbar">
@@ -161,7 +162,71 @@
     </section>
   </main>
 
-  <script src="js/01_arrays.js"></script>
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-hybrid">RUN ON: VS CODE LIVE SERVER + TERMINAL</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Experiment 05 — JavaScript Arrays, Objects, Functions & Data Utility</strong></p>
+      <p>Demonstrate JavaScript arrays (<code>map</code>, <code>filter</code>, <code>reduce</code>), objects (spread, destructuring, optional chaining), functions (closures, higher-order functions), and an interactive Student Data Manager with automated Node.js unit tests.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> HTML5, CSS3, JavaScript (ES6+), Node.js (for CLI scripts and test suite)</p>
+      <p><strong>Required Software:</strong> VS Code + Live Server extension (for the web app) AND Node.js 18+ (for CLI scripts &amp; <code>tests.js</code>).</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>index.html</code>, <code>app.js</code>, <code>styles.css</code>, <code>js/01_arrays.js</code>, <code>js/02_objects.js</code>, <code>js/03_functions.js</code>, <code>js/dataManager.js</code>, <code>tests.js</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p>Each JS file uses an isomorphic UMD/CommonJS-compatible pattern so the exact same functions run in the browser (via <code>&lt;script&gt;</code> tags) and in Node.js (via <code>require()</code> in <code>tests.js</code>).</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li><strong>To run the Interactive Web App:</strong> Open <code>LAB/exp05-js-arrays-objects-functions/index.html</code> in VS Code, right-click, and click <strong>Open with Live Server</strong>.</li>
+        <li>Click tabs <code>1. Arrays</code>, <code>2. Objects</code>, <code>3. Functions</code>, or <code>Run All</code>, and add/filter/sort student records in the PBL utility.</li>
+        <li><strong>To run the Node.js CLI scripts &amp; unit tests:</strong> Open VS Code Terminal (<code>Ctrl+`</code>), navigate to <code>LAB/exp05-js-arrays-objects-functions</code>, and execute the Node commands below.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre"># Option A (Web UI): Right-click LAB/exp05-js-arrays-objects-functions/index.html -> Open with Live Server
+
+# Option B (VS Code Terminal - Node.js scripts & 8 unit tests):
+cd LAB/exp05-js-arrays-objects-functions
+node js/01_arrays.js
+node js/02_objects.js
+node js/03_functions.js
+node tests.js</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Browser displays formatted console outputs, live KPI cards (Total Students, Average Marks, Highest Score, Pass Rate), and student CRUD table. Terminal prints <code>All 8 tests passed!</code> when running <code>node tests.js</code>.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong><code>node</code> command not recognized:</strong> Install Node.js 18+ from nodejs.org and restart VS Code terminal.</li>
+        <li><strong>Cannot find module when running <code>node tests.js</code>:</strong> Make sure your terminal working directory is <code>LAB/exp05-js-arrays-objects-functions</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> Web UI works on Live Server and GitHub Pages; CLI scripts and automated tests run in VS Code Terminal using Node.js.
+  </div>
+</section>
+
+
+  
+
+<script src="js/01_arrays.js"></script>
   <script src="js/02_objects.js"></script>
   <script src="js/03_functions.js"></script>
   <script src="js/dataManager.js"></script>

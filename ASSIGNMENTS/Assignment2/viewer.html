@@ -105,6 +105,7 @@
     }
     .hidden { display: none; }
   </style>
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <div class="container">
@@ -283,5 +284,62 @@ db.products.createIndex({ "attributes.$**": 1 });</code></pre>
       });
     });
   </script>
+
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-hybrid">RUN ON: VS CODE LIVE SERVER + TERMINAL</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Assignment 02 — PostgreSQL JSONB & MongoDB Script Comparison Viewer</strong></p>
+      <p>Compare PostgreSQL relational + semi-structured <code>JSONB</code> queries and GIN indexing against equivalent MongoDB <code>mongosh</code> queries.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> HTML5 Viewer, PostgreSQL JSONB, GIN Indexes, MongoDB Shell (mongosh)</p>
+      <p><strong>Required Software:</strong> VS Code + Live Server (for interactive viewer) and PostgreSQL / MongoDB (to execute the SQL &amp; JS scripts).</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>ASSIGNMENTS/Assignment2/viewer.html</code>, <code>product_catalog.sql</code>, <code>mongo_comparison.js</code>, <code>590016871assignment2.md</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p>Combines relational columns with PostgreSQL <code>jsonb</code> operators (<code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>@&gt;</code>, <code>?</code>) and compares them directly to MongoDB document queries.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Open <code>ASSIGNMENTS/Assignment2/viewer.html</code> in VS Code and right-click → <strong>Open with Live Server</strong> to inspect scripts and outputs interactively.</li>
+        <li>To execute the database scripts locally in VS Code Terminal, run <code>psql</code> on <code>product_catalog.sql</code> or <code>mongosh</code> on <code>mongo_comparison.js</code>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre"># Viewer: Right-click ASSIGNMENTS/Assignment2/viewer.html -> Open with Live Server
+
+# Execute SQL & MongoDB scripts in Terminal:
+psql -U postgres -d postgres -f ASSIGNMENTS/Assignment2/product_catalog.sql
+mongosh ASSIGNMENTS/Assignment2/mongo_comparison.js</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Interactive HTML viewer displays side-by-side PostgreSQL JSONB and MongoDB queries. Local DB commands execute schema creation, GIN indexing, and document queries.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong><code>psql</code> or <code>mongosh</code> not found:</strong> Install PostgreSQL / MongoDB Shell and ensure their binaries are on your system PATH.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> Viewer works on Live Server &amp; GitHub Pages; database scripts run in VS Code Terminal.
+  </div>
+</section>
+
 </body>
 </html>

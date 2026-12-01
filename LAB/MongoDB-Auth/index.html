@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Exp 13A — MongoDB &amp; Express Authentication | Avnish Bhatt</title>
   <link rel="stylesheet" href="../../assets/css/portal.css" />
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <header class="site-nav">
@@ -68,7 +69,73 @@
     </section>
   </main>
 
-  <script>
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-terminal">RUN ON: VS CODE TERMINAL</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Experiment 13A — MongoDB, Mongoose & Session Authentication</strong></p>
+      <p>Connect Node.js/Express to MongoDB using Mongoose, enforce schema validation and <code>bcryptjs</code> password hashing via pre-save hooks, and protect routes with <code>express-session</code>.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> Node.js, Express.js, MongoDB, Mongoose, bcryptjs, express-session</p>
+      <p><strong>Required Software:</strong> VS Code, Node.js 18+, npm, and MongoDB Community Server (running on <code>127.0.0.1:27017</code>) or a MongoDB Atlas URI.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>LAB/MongoDB-Auth/server.js</code>, <code>package.json</code>, <code>README.md</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p><code>userSchema.pre('save')</code> hashes passwords with 10 salt rounds before writing to MongoDB. <code>password: { select: false }</code> prevents hash exposure on queries, while <code>requireSession</code> middleware guards <code>/dashboard</code>.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Ensure MongoDB service (<code>mongod</code>) is running locally on port <code>27017</code> (or set <code>MONGO_URI</code> to your MongoDB Atlas connection string).</li>
+        <li>Open VS Code Terminal and navigate to <code>LAB/MongoDB-Auth</code>.</li>
+        <li>Run <code>npm install</code> to install Express, Mongoose, bcryptjs, and express-session.</li>
+        <li>Start the server with <code>npm start</code> (listens on port <code>4000</code>).</li>
+        <li>Test <code>POST /auth/register</code>, <code>POST /auth/login</code>, <code>GET /dashboard</code>, and <code>POST /auth/logout</code> using PowerShell <code>Invoke-RestMethod</code>, curl, or Postman/Thunder Client.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre">cd LAB/MongoDB-Auth
+npm install
+npm start
+
+# Optional custom MongoDB Atlas URI (PowerShell):
+$env:MONGO_URI="mongodb+srv://<user>:<pass>@cluster.mongodb.net/exp13a_auth"
+npm start</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Terminal prints <code>Connected to MongoDB: mongodb://127.0.0.1:27017/exp13a_auth</code> and <code>Exp 13A Auth running on http://localhost:4000</code>. Registering returns <code>201 Created</code>, logging in sets an HttpOnly session cookie, and <code>/dashboard</code> returns user details without the password hash.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong>MongoDB connection failed (ECONNREFUSED 127.0.0.1:27017):</strong> Start MongoDB Windows service (<code>net start MongoDB</code> as Admin) or provide a valid <code>MONGO_URI</code>.</li>
+        <li><strong>401 Unauthorized on /dashboard:</strong> You must log in first and pass cookies (e.g., <code>curl -c cookies.txt -b cookies.txt</code>).</li>
+        <li><strong>Live Server does not run this backend:</strong> Always execute via VS Code Terminal.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> Requires Node.js + a running MongoDB server in VS Code Terminal. GitHub Pages only hosts the interactive documentation simulator above.
+  </div>
+</section>
+
+
+  
+
+<script>
     let registered = { id: "6749ab21c9f01234567890ab", username: "avnish", email: "avnish@upes.ac.in", password: "upes2026" };
     let sessionUserId = null;
     const out = (status, data) => {

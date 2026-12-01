@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Exp 15 (Socket.IO) — Real-Time Chat Server | Avnish Bhatt</title>
   <link rel="stylesheet" href="../../assets/css/portal.css" />
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <header class="site-nav">
@@ -59,6 +60,65 @@
       </figure>
     </section>
   </main>
+
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-terminal">RUN ON: VS CODE TERMINAL</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Experiment 15+ — Real-Time Bidirectional Chat with Socket.IO</strong></p>
+      <p>Implement bidirectional WebSocket communication using Express and Socket.IO to broadcast live chat messages and track online users across multiple browser tabs.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> Node.js, Express.js, Socket.IO, WebSockets, HTML/JavaScript</p>
+      <p><strong>Required Software:</strong> VS Code, Node.js 18+, npm, and two browser tabs for testing real-time sync.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>LAB/Exp15-Realtime-Chat-SocketIO/server.js</code>, <code>package.json</code>, <code>public/index.html</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p><code>server.js</code> attaches Socket.IO to an HTTP server wrapping Express, stores connected sockets in an <code>activeUsers</code> Map, and broadcasts <code>join</code>, <code>chat_message</code>, <code>users</code>, and <code>disconnect</code> events.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Open VS Code Terminal and navigate to <code>LAB/Exp15-Realtime-Chat-SocketIO</code>.</li>
+        <li>Install dependencies with <code>npm install</code>.</li>
+        <li>Start the Socket.IO server using <code>npm start</code>.</li>
+        <li>Open <code>http://localhost:3015</code> in TWO separate browser tabs, enter different usernames, and exchange messages in real time.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre">cd LAB/Exp15-Realtime-Chat-SocketIO
+npm install
+npm start
+# Open http://localhost:3015 in two browser tabs</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Server runs on <code>http://localhost:3015</code>. Joining from Tab 1 and Tab 2 updates the active users list and broadcasts every message instantaneously to all connected clients.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong>Cannot find module 'socket.io':</strong> Run <code>npm install</code> inside <code>LAB/Exp15-Realtime-Chat-SocketIO</code>.</li>
+        <li><strong>Opening <code>public/index.html</code> with Live Server fails to connect:</strong> Live Server does not run the Socket.IO Node backend; always run <code>npm start</code> and open <code>http://localhost:3015</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> WebSocket Node.js server — runs via VS Code Terminal on port 3015 (GitHub Pages hosts only the simulator above).
+  </div>
+</section>
+
 
   <script>
     const users = ["Avnish", "Rohan"];

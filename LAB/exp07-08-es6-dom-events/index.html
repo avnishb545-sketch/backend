@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Experiment 07 &amp; 08 — ES6, DOM Manipulation &amp; Event Handling</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <header class="topbar">
@@ -112,7 +113,71 @@
     </section>
   </main>
 
-  <script src="js/es6Demos.js"></script>
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-live">RUN ON: VS CODE LIVE SERVER</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Experiment 07 & 08 — ES6 Modules, DOM Manipulation & Event Handling</strong></p>
+      <p>Apply ES6 features (classes, inheritance, async/await, ES Modules <code>import/export</code>), dynamic DOM node manipulation, event bubbling/delegation, and build an interactive ES6 To-Do List app.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> HTML5, CSS3, ES6 Modules (<code>type="module"</code>), DOM APIs, Event Delegation, Node.js (unit tests)</p>
+      <p><strong>Required Software:</strong> VS Code + Live Server extension (REQUIRED for ES6 modules), modern browser, and optional Node.js 18+ for <code>tests.js</code>.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>index.html</code>, <code>styles.css</code>, <code>js/es6Demos.js</code>, <code>js/main.js</code>, <code>js/math.js</code>, <code>js/moduleBridge.js</code>, <code>todo/index.html</code>, <code>todo/app.js</code>, <code>todo/todoLogic.js</code>, <code>tests.js</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p><code>moduleBridge.js</code> imports named and default exports from <code>math.js</code> over HTTP. <code>main.js</code> binds DOM controls and attaches a single delegated listener on <code>#delegatedList</code>. <code>todo/</code> separates pure state logic (<code>todoLogic.js</code>) from DOM rendering (<code>app.js</code>).</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Open the <code>backend</code> folder in VS Code.</li>
+        <li>Open <code>LAB/exp07-08-es6-dom-events/index.html</code>.</li>
+        <li>Right-click and select <strong>Open with Live Server</strong> (do NOT double-click the file via <code>file://</code>, because browsers block <code>&lt;script type="module"&gt;</code> over <code>file://</code> due to CORS).</li>
+        <li>Test Parts A, B, C and click <strong>Open Section 6: Interactive To-Do App</strong> (<code>todo/index.html</code>).</li>
+        <li>Optional automated tests in VS Code Terminal: <code>cd LAB/exp07-08-es6-dom-events && node tests.js</code>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre"># Web App (MUST use HTTP / Live Server for ES6 modules):
+# Right-click LAB/exp07-08-es6-dom-events/index.html -> Open with Live Server
+
+# Optional Node.js unit tests in VS Code Terminal:
+cd LAB/exp07-08-es6-dom-events
+node tests.js</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>ES6 module badge confirms <code>math.js</code> loaded (<code>PI</code>, <code>add</code>, <code>multiply</code>), DOM stage updates nodes dynamically, event log traces bubbling/delegation, and <code>node tests.js</code> prints <code>All 4 tests passed!</code>.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong>CORS / Module blocked error in Console:</strong> You opened <code>index.html</code> directly using <code>file:///</code>. Always open via <strong>VS Code Live Server</strong> (<code>http://127.0.0.1:5500/...</code>).</li>
+        <li><strong>Module badge stuck on 'Loading...':</strong> Check DevTools Console and verify you are running on Live Server or GitHub Pages HTTP.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> Requires HTTP (VS Code Live Server or GitHub Pages) for ES6 <code>import/export</code> modules; cannot load modules via <code>file://</code>.
+  </div>
+</section>
+
+
+  
+
+<script src="js/es6Demos.js"></script>
   <script src="js/main.js"></script>
   <script type="module" src="js/moduleBridge.js"></script>
 </body>

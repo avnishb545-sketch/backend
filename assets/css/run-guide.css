@@ -1,0 +1,142 @@
+/* Shared styling for the "HOW TO RUN THIS EXPERIMENT" practical guide section */
+.how-to-run-section {
+  max-width: 1080px;
+  margin: 2rem auto 3rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 14px;
+  border: 1px solid #30363d;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.28);
+}
+
+.how-to-run-section * {
+  box-sizing: border-box;
+}
+
+.how-to-run-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #334155;
+}
+
+.how-to-run-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #f8fafc;
+  letter-spacing: 0.01em;
+}
+
+.run-mode-badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.run-mode-live {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.run-mode-terminal {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.run-mode-hybrid {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.run-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.run-guide-box {
+  background: #162033;
+  border: 1px solid #293548;
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+}
+
+.run-guide-box h3 {
+  margin: 0 0 0.55rem;
+  font-size: 0.96rem;
+  color: #93c5fd;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.run-guide-box p,
+.run-guide-box ul,
+.run-guide-box ol {
+  margin: 0.35rem 0;
+  padding-left: 1.2rem;
+  font-size: 0.91rem;
+  color: #cbd5e1;
+}
+
+.run-guide-box p {
+  padding-left: 0;
+}
+
+.run-guide-box li {
+  margin: 0.3rem 0;
+}
+
+.run-guide-box code {
+  background: rgba(148, 163, 184, 0.16);
+  color: #f8fafc;
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85em;
+}
+
+.run-guide-pre {
+  background: #020617;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  margin: 0.5rem 0 0;
+  white-space: pre-wrap;
+}
+
+.run-guide-note {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 4px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+  border-radius: 6px;
+  font-size: 0.89rem;
+  color: #fde68a;
+}
+
+@media (max-width: 640px) {
+  .how-to-run-section {
+    margin: 1.25rem 0.75rem 2rem;
+    padding: 1.1rem;
+  }
+}

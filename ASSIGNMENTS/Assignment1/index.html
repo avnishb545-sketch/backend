@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Assignment 01 — Persistent Notes App (LocalStorage &amp; JSON)</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <header class="topbar">
@@ -83,6 +84,64 @@
       <pre id="storagePreview" class="inspector-pre"></pre>
     </section>
   </main>
+
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-live">RUN ON: VS CODE LIVE SERVER</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Assignment 01 — Persistent Notes App (LocalStorage, SessionStorage & JSON)</strong></p>
+      <p>Develop a persistent browser Notes application using modular ES6 JavaScript, Web Storage APIs (<code>localStorage</code> &amp; <code>sessionStorage</code>), drag-and-drop reordering, and JSON backup export/import with automated Node tests.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> HTML5, CSS3, ES6 JavaScript, localStorage, sessionStorage, JSON, Node.js tests</p>
+      <p><strong>Required Software:</strong> VS Code + Live Server extension (for the app) and optional Node.js 18+ (for <code>tests.js</code>).</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>ASSIGNMENTS/Assignment1/index.html</code>, <code>app.js</code>, <code>notesStore.js</code>, <code>style.css</code>, <code>tests.js</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p><code>notesStore.js</code> encapsulates CRUD, safe JSON parsing, filtering, and backup import validation, while <code>app.js</code> binds DOM events and storage updates.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Open <code>ASSIGNMENTS/Assignment1/index.html</code> in VS Code.</li>
+        <li>Right-click and choose <strong>Open with Live Server</strong>.</li>
+        <li>Create, edit, search, filter, reorder, and export/import notes in the browser.</li>
+        <li>Optional: run <code>node ASSIGNMENTS/Assignment1/tests.js</code> in VS Code Terminal.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre"># Web App: Right-click ASSIGNMENTS/Assignment1/index.html -> Open with Live Server
+
+# Automated Node.js test suite (5 tests):
+node ASSIGNMENTS/Assignment1/tests.js</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Notes persist across browser refreshes in <code>localStorage</code>, theme/filter preferences persist, and <code>node tests.js</code> prints <code>All 5 tests passed!</code>.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong>Notes disappear in Private/Incognito mode:</strong> Incognito clears <code>localStorage</code> when the window closes; use a standard browser profile.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> Client-side web app — runs in VS Code Live Server and on GitHub Pages.
+  </div>
+</section>
+
 
   <script src="notesStore.js"></script>
   <script src="app.js"></script>

@@ -122,6 +122,7 @@
       .grid { padding: 0 14px; }
     }
   </style>
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <header>
@@ -161,7 +162,68 @@
     </article>
   </main>
 
-  <script>
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-live">RUN ON: VS CODE LIVE SERVER</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Experiment 03 — Responsive Web Design (Media Queries & Fluid Layout)</strong></p>
+      <p>Design a mobile-first responsive webpage using CSS media queries, fluid <code>clamp()</code> typography, auto-fit CSS Grid tracks, and an accessible mobile navigation drawer.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> HTML5, CSS3 Media Queries (480px, 768px, 1024px), <code>clamp()</code>, CSS Grid, ARIA attributes, JavaScript</p>
+      <p><strong>Required Software:</strong> VS Code + Live Server extension and a browser with DevTools Device Toolbar (<code>Ctrl+Shift+M</code>).</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>LAB/ExpResponsive/index.html</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p><code>repeat(auto-fit, minmax(260px, 1fr))</code> automatically reflows cards, <code>clamp()</code> scales heading sizes smoothly, and a JS <code>resize</code> listener updates the viewport diagnostic badge.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Open the <code>backend</code> repository folder in VS Code.</li>
+        <li>Install <strong>Live Server</strong> if not already installed.</li>
+        <li>Open <code>LAB/ExpResponsive/index.html</code>, right-click, and choose <strong>Open with Live Server</strong>.</li>
+        <li>Press <code>F12</code> → Toggle Device Toolbar (<code>Ctrl+Shift+M</code>) in Chrome/Edge and resize between 375px, 768px, and 1280px.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre"># Recommended: VS Code Live Server on LAB/ExpResponsive/index.html
+# Or from repo root terminal:
+python -m http.server 5500
+# Open: http://localhost:5500/LAB/ExpResponsive/</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Live viewport badge dynamically switches between Small Mobile (&le;480px), Tablet (&le;768px), Small Desktop (&le;1024px), and Wide Desktop. At &le;768px, the Menu button appears and toggles the mobile nav drawer.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong>Mobile layout does not trigger on resize:</strong> Ensure <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> is present (it is on line 5).</li>
+        <li><strong>Menu button not visible:</strong> Narrow the browser window below <code>768px</code> or enable mobile emulation in DevTools.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> Static frontend experiment — runs in VS Code Live Server and on GitHub Pages.
+  </div>
+</section>
+
+
+  
+
+<script>
     const menuBtn = document.getElementById("menuBtn");
     const mainNav = document.getElementById("mainNav");
     menuBtn.addEventListener("click", () => {

@@ -34,6 +34,36 @@ app.post("/notes", (req, res) => {
   res.redirect("/");
 });
 
+// Additional Express response types, route params & query routes
+app.get("/text", (req, res) => {
+  res.send("This is a text response");
+});
+
+app.get("/html", (req, res) => {
+  res.send("<h1>Hello HTML</h1><p>Exp 12 Express HTML response &mdash; Avnish Bhatt (590016871)</p>");
+});
+
+app.get("/json", (req, res) => {
+  res.json({
+    student: "Avnish Bhatt",
+    sapId: "590016871",
+    course: "Backend Development"
+  });
+});
+
+app.get("/status", (req, res) => {
+  res.status(200).send("Request successful");
+});
+
+app.get("/user/:id", (req, res) => {
+  res.send(`User ID: ${req.params.id}`);
+});
+
+app.get("/search", (req, res) => {
+  const { name = "", age = "", q = "" } = req.query;
+  res.json({ name, age, q });
+});
+
 app.use((req, res) => {
   res.status(404).render("404", { url: req.originalUrl });
 });

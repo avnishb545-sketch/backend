@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Experiment 9, 10 &amp; 11 — AJAX, XML, JSON &amp; jQuery</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <header class="topbar">
@@ -115,8 +116,72 @@
     </section>
   </main>
 
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-hybrid">RUN ON: VS CODE LIVE SERVER + TERMINAL</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Experiment 09, 10 & 11 — AJAX, XML, JSON, jQuery & Node HTTP API</strong></p>
+      <p>Fetch and parse JSON and XML asynchronously without page reloads using the Fetch API, <code>DOMParser</code>, jQuery <code>$.ajax</code>, and a live Node.js HTTP API backend.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> HTML5, CSS3, Fetch API, DOMParser (XML), JSON, jQuery 3.7.1, Node.js HTTP Server</p>
+      <p><strong>Required Software:</strong> VS Code + Live Server extension (for static JSON/XML mode) AND Node.js 18+ (for live <code>/api/students</code> &amp; <code>/api/courses</code> mode).</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>index.html</code>, <code>app.js</code>, <code>style.css</code>, <code>students.json</code>, <code>students.xml</code>, <code>courses.json</code>, <code>server.js</code>, <code>tests.js</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p>Client JS uses <code>fetch()</code> and <code>$.ajax()</code> to request <code>students.json</code>, parses <code>students.xml</code> via <code>new DOMParser().parseFromString(..., 'application/xml')</code>, and optionally hits Node endpoints in <code>server.js</code>.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li><strong>Mode 1 — Static JSON/XML via Live Server:</strong> Open <code>LAB/Experiment09_11/index.html</code> in VS Code, right-click → <strong>Open with Live Server</strong> (NEVER open as <code>file://</code> because <code>fetch()</code> fails on <code>file://</code>). Click <em>Load JSON (Fetch API)</em>, <em>Load JSON (jQuery $.ajax)</em>, <em>Load XML</em>, and <em>Load Courses Directory</em>.</li>
+        <li><strong>Mode 2 — Full Node HTTP API via VS Code Terminal:</strong> Open VS Code Terminal, run <code>cd LAB/Experiment09_11</code> and <code>node server.js</code>, then open <code>http://localhost:3000/</code> in your browser and click <strong>Load from API (/api/students)</strong>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre"># Mode 1 (Static JSON/XML files): Right-click LAB/Experiment09_11/index.html -> Open with Live Server
+
+# Mode 2 (Node HTTP Backend API on port 3000):
+cd LAB/Experiment09_11
+node server.js
+# Open http://localhost:3000/ in your browser
+
+# Run automated tests:
+node tests.js</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Student and Course tables populate asynchronously with HTTP status, duration, and filter controls. On port 3000, <code>/api/students</code> and <code>/api/courses</code> return live JSON from Node.js. <code>node tests.js</code> prints <code>All 4 tests passed!</code>.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong><code>Fetch error / CORS</code> when opening HTML:</strong> You opened the file via <code>file://</code>. Always use VS Code Live Server or <code>node server.js</code>.</li>
+        <li><strong><code>/api/students</code> returns 404 on Live Server / GitHub Pages:</strong> Live Server only serves static files; start <code>node server.js</code> and open <code>http://localhost:3000/</code> to test the Node API route.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> JSON, XML, jQuery, and Course Directory work on Live Server &amp; GitHub Pages; the <code>/api/students</code> backend route requires running <code>node server.js</code> in VS Code Terminal.
+  </div>
+</section>
+
+
   <!-- Load jQuery 3.7.1 before app.js (Part E) -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

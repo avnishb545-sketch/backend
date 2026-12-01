@@ -27,6 +27,22 @@ def add_task(request):
     return render(request, 'todo/add_task.html')
 
 
+def edit_task(request, task_id):
+    task = get_object_or_404(Task, id=task_id)
+    if request.method == 'POST':
+        title = (request.POST.get('title') or '').strip()
+        if title:
+            task.title = title
+            task.save(update_fields=['title'])
+            return redirect('task_list')
+        return render(
+            request,
+            'todo/edit_task.html',
+            {'task': task, 'error': 'Please enter a valid task title.'},
+        )
+    return render(request, 'todo/edit_task.html', {'task': task})
+
+
 def toggle_task(request, task_id):
     task = get_object_or_404(Task, id=task_id)
     task.completed = not task.completed

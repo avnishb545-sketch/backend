@@ -97,6 +97,7 @@
       font-size: 0.86em;
     }
   </style>
+  <link rel="stylesheet" href="../../assets/css/run-guide.css" />
 </head>
 <body>
   <main class="wrap">
@@ -173,5 +174,66 @@
       </table>
     </section>
   </main>
+
+<section class="how-to-run-section" id="how-to-run" aria-label="How to Run This Experiment">
+  <div class="how-to-run-header">
+    <h2>HOW TO RUN THIS EXPERIMENT</h2>
+    <span class="run-mode-badge run-mode-live">RUN ON: VS CODE LIVE SERVER</span>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>1. Experiment &amp; 2. Aim</h3>
+      <p><strong>Experiment 04 — Responsive Web Pages using Bootstrap 5 & Tailwind CSS</strong></p>
+      <p>Build and compare the same responsive landing page (NovaGrid Studio) twice — once with component-first Bootstrap 5.3 and once with utility-first Tailwind CSS.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>3. Technologies &amp; 4. Required Software</h3>
+      <p><strong>Technologies:</strong> HTML5, Bootstrap 5.3 (CDN), Tailwind CSS Play CDN, Responsive Grids</p>
+      <p><strong>Required Software:</strong> VS Code + Live Server extension, modern browser, and an active internet connection (for Bootstrap/Tailwind CDNs).</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>5. Files Required</h3>
+      <p><code>LAB/exp04-bootstrap-tailwind/index.html</code>, <code>bootstrap.html</code>, <code>tailwind.html</code></p>
+      <h3 style="margin-top:0.85rem;">9. How This Experiment Works</h3>
+      <p><code>index.html</code> documents and links both implementations. <code>bootstrap.html</code> uses <code>.container</code>, <code>.row</code>, <code>.col-md-6</code>, <code>.col-lg-4</code>, and Bootstrap collapse JS; <code>tailwind.html</code> composes utility classes like <code>grid md:grid-cols-2 lg:grid-cols-3</code>.</p>
+    </div>
+    <div class="run-guide-box">
+      <h3>6. Step-by-Step Execution Procedure</h3>
+      <ol>
+        <li>Open the <code>backend</code> folder in VS Code.</li>
+        <li>Install the <strong>Live Server</strong> extension if needed.</li>
+        <li>Open <code>LAB/exp04-bootstrap-tailwind/index.html</code>, right-click, and select <strong>Open with Live Server</strong>.</li>
+        <li>Use the launcher buttons to open <strong>Open Bootstrap 5 Page</strong> (<code>bootstrap.html</code>) and <strong>Open Tailwind CSS Page</strong> (<code>tailwind.html</code>).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="run-guide-grid">
+    <div class="run-guide-box">
+      <h3>7. Exact Commands</h3>
+      <pre class="run-guide-pre"># Recommended: VS Code Live Server on LAB/exp04-bootstrap-tailwind/index.html
+# Or via Python HTTP server:
+python -m http.server 5500
+# Open: http://localhost:5500/LAB/exp04-bootstrap-tailwind/</pre>
+    </div>
+    <div class="run-guide-box">
+      <h3>8. Expected Output</h3>
+      <p>Comparison launcher loads cleanly with a class/breakpoint table, and both <code>bootstrap.html</code> and <code>tailwind.html</code> render responsive navbars, hero sections, 3-column feature grids, pricing cards, and contact forms.</p>
+      <h3 style="margin-top:0.85rem;">10. Common Errors &amp; Solutions</h3>
+      <ul>
+        <li><strong>Bootstrap/Tailwind styles missing:</strong> Both pages load framework assets from CDN (<code>cdn.jsdelivr.net</code> / <code>cdn.tailwindcss.com</code>); verify internet access.</li>
+        <li><strong>Clicking links fails:</strong> Keep <code>index.html</code>, <code>bootstrap.html</code>, and <code>tailwind.html</code> in the same <code>LAB/exp04-bootstrap-tailwind/</code> directory.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="run-guide-note">
+    <strong>Execution Mode Note:</strong> Static frontend experiment — runs in VS Code Live Server and on GitHub Pages (requires internet for CDN styles).
+  </div>
+</section>
+
+
+
 </body>
 </html>
