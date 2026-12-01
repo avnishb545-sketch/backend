@@ -2,7 +2,7 @@
 
 **Student:** Avnish Bhatt ([@avnishb545-sketch](https://github.com/avnishb545-sketch))  
 **SAP / Roll No:** 590016871  
-**Navigation:** [Course Home](../../) | [Theory Coursework](../) | [Lab Experiments](../../LAB/)
+**Navigation:** [Course Home](../../) | [Assignments](../) | [Theory Coursework](../../Theory/) | [Lab Experiments](../../LAB/)
 
 ---
 

@@ -40,9 +40,9 @@ Open the full [Laboratory Experiments Index](LAB/) or read the consolidated [Lab
 
 ---
 
-### 2. [Theory Unit Codes and Assignments (`Theory/`)](Theory/)
+### 2. [Theory Unit Implementations (`Theory/`)](Theory/)
 
-Includes seven unit-wise backend implementations spanning Units 1 through 5 along with both course assignments:
+Includes seven unit-wise backend implementations spanning Units 1 through 5:
 
 | Unit | Topic | Demo | Docs |
 |---|---|---|---|
@@ -53,11 +53,6 @@ Includes seven unit-wise backend implementations spanning Units 1 through 5 alon
 | **Unit 4** | Docker, CI/CD Pipeline and Health Monitoring | [Live Demo](Theory/Unit4-Docker-CICD-Monitoring/demo.html) | [Docs](Theory/Unit4-Docker-CICD-Monitoring/) |
 | **Unit 5** | Microservices Service Discovery and Async Events | [Live Demo](Theory/Unit5-Microservices-Discovery/demo.html) | [Docs](Theory/Unit5-Microservices-Discovery/) |
 | **Unit 5** | Serverless FaaS and Performance Profiling | [Live Demo](Theory/Unit5-Serverless-Profiling/demo.html) | [Docs](Theory/Unit5-Serverless-Profiling/) |
-
-Also includes both course theory assignments:
-
-- **Assignment 1:** [Persistent Notes App Report](Theory/assignment01-notes-app/README.md) · [Live Notes App](Theory/assignment01-notes-app/)
-- **Assignment 2:** [PostgreSQL JSONB Report](Theory/590016871assignment2.m/590016871assignment2.md) · [SQL & MongoDB Script Viewer](Theory/590016871assignment2.m/viewer.html)
 
 Open the [Theory Coursework Index](Theory/) for full details across all units.
 
@@ -77,7 +72,7 @@ Open the [CMS Project Docs](LAB/cms-lab/) for route tables, Docker instructions,
 
 ---
 
-### 4. Assignments (`ASSIGNMENTS/`)
+### 4. [Assignments (`ASSIGNMENTS/`)](ASSIGNMENTS/)
 
 | Assignment | Title | Live App | Report |
 |---|---|---|---|
