@@ -1,0 +1,83 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run website with Live Server",
+      "type": "shell",
+      "command": "python",
+      "args": ["-m", "http.server", "5500"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Experiment 09-11 AJAX server",
+      "type": "shell",
+      "command": "node",
+      "args": ["server.js"],
+      "options": { "cwd": "${workspaceFolder}/LAB/Experiment09_11" }
+    },
+    {
+      "label": "Experiment 12 Express + EJS",
+      "type": "shell",
+      "command": "npm",
+      "args": ["install", "&&", "npm", "start"],
+      "options": { "cwd": "${workspaceFolder}/LAB/NodeJS-Express-EJS" }
+    },
+    {
+      "label": "Experiment 13 MongoDB authentication",
+      "type": "shell",
+      "command": "npm",
+      "args": ["install", "&&", "npm", "start"],
+      "options": { "cwd": "${workspaceFolder}/LAB/MongoDB-Auth" }
+    },
+    {
+      "label": "CMS Lab",
+      "type": "shell",
+      "command": "npm",
+      "args": ["install", "&&", "npm", "start"],
+      "options": { "cwd": "${workspaceFolder}/LAB/cms-lab" }
+    },
+    {
+      "label": "Experiment 15 Socket.IO chat",
+      "type": "shell",
+      "command": "npm",
+      "args": ["install", "&&", "npm", "start"],
+      "options": { "cwd": "${workspaceFolder}/LAB/Exp15-Realtime-Chat-SocketIO" }
+    },
+    {
+      "label": "Experiment 15 Django To-Do",
+      "type": "shell",
+      "command": "python",
+      "args": ["manage.py", "runserver"],
+      "options": { "cwd": "${workspaceFolder}/LAB/django_todo_app" }
+    },
+    {
+      "label": "Test JavaScript Experiment 05",
+      "type": "shell",
+      "command": "node",
+      "args": ["tests.js"],
+      "options": { "cwd": "${workspaceFolder}/LAB/exp05-js-arrays-objects-functions" }
+    },
+    {
+      "label": "Test JavaScript Experiment 07-08",
+      "type": "shell",
+      "command": "node",
+      "args": ["tests.js"],
+      "options": { "cwd": "${workspaceFolder}/LAB/exp07-08-es6-dom-events" }
+    },
+    {
+      "label": "Test Assignment 1",
+      "type": "shell",
+      "command": "node",
+      "args": ["tests.js"],
+      "options": { "cwd": "${workspaceFolder}/ASSIGNMENTS/Assignment1" }
+    },
+    {
+      "label": "Test Django To-Do",
+      "type": "shell",
+      "command": "python",
+      "args": ["manage.py", "test"],
+      "options": { "cwd": "${workspaceFolder}/LAB/django_todo_app" }
+    }
+  ]
+}
