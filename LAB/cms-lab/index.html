@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMS Lab — Content Management System (Express 5, EJS &amp; MongoDB / Docker) | Avnish Bhatt</title>
+  <link rel="stylesheet" href="../../assets/css/portal.css" />
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="../../"><span class="brand-dot"></span><span>Backend Dev &middot; UPES 2026</span></a>
+      <nav class="nav-links">
+        <a href="../../">Overview</a>
+        <a class="active" href="../">LAB</a>
+        <a href="../../Theory/">Theory</a>
+        <a href="../../ASSIGNMENTS/">Assignments</a>
+        <a href="../../PBL/">PBL</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../">LAB</a> / <span>CMS Lab — Content Management System</span></div>
+
+    <section class="hero" style="padding:1.4rem 0 1.2rem;">
+      <span class="badge badge-green">CMS Lab &middot; Express 5 + EJS + MongoDB / Docker &middot; Port 3000</span>
+      <h1><span class="gradient-text">Content Management System (MyCMS)</span></h1>
+      <p class="lead">Server-side rendered full-CRUD blog CMS built with Node.js, Express 5, EJS templates, and MongoDB (<code>cms_lab.posts</code>), with automatic JSON file persistence fallback (<code>data/posts.json</code>) when running standalone or in Docker.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="app.js">View app.js</a>
+        <a class="btn" href="README.md">README.md</a>
+        <a class="btn" href="views/posts.ejs">views/posts.ejs</a>
+        <a class="btn" href="Dockerfile">Dockerfile</a>
+        <a class="btn" href="docker-compose.yml">docker-compose.yml</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Interactive CMS CRUD Simulator</h2>
+      <p style="margin-top:0;color:var(--muted);">Try creating, editing, or deleting posts below (mirrors the Express routes in <code>app.js</code>).</p>
+      <div class="sim-controls" style="flex-wrap:wrap;">
+        <input class="sim-input" id="postTitle" placeholder="Post title..." />
+        <input class="sim-input" id="postAuthor" placeholder="Author (e.g. Avnish Bhatt)" />
+        <input class="sim-input" id="postContent" placeholder="Post content..." />
+        <button class="btn btn-sm btn-primary" onclick="createPost()">POST /posts</button>
+        <button class="btn btn-sm" onclick="listPosts()">GET /posts</button>
+      </div>
+      <div id="cmsList" style="display:grid;gap:0.75rem;margin-bottom:1rem;"></div>
+      <div class="terminal">
+        <div class="terminal-bar"><div class="terminal-dots"><span></span><span></span><span></span></div><span>Route &amp; Store Log</span></div>
+        <pre id="cmsLog"></pre>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Express Routes &amp; Persistence</h2>
+      <div class="terminal">
+        <div class="terminal-bar"><div class="terminal-dots"><span></span><span></span><span></span></div><span>Local &amp; Docker Run Commands</span></div>
+        <pre>cd LAB/cms-lab
+npm install
+npm start          # http://localhost:3000 (MongoDB or ./data/posts.json fallback)
+
+# Or run with Docker Compose (App + MongoDB):
+docker compose up --build</pre>
+      </div>
+      <ul style="margin:1rem 0 0 1.2rem;line-height:1.8;">
+        <li><code>GET /</code> or <code>GET /posts</code> &mdash; Lists stored posts sorted newest-first</li>
+        <li><code>GET /posts/new</code> &amp; <code>POST /posts</code> &mdash; Create post form &amp; submission</li>
+        <li><code>GET /posts/:id</code> &mdash; Single post detail page</li>
+        <li><code>GET /posts/:id/edit</code> &amp; <code>POST /posts/:id/edit</code> &mdash; Update existing post</li>
+        <li><code>POST /posts/:id/delete</code> &mdash; Delete post</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Verified Output Screenshot</h2>
+      <figure class="screenshot-card" style="margin:0;">
+        <img src="screenshots/screenshot.png" alt="CMS Lab Running Output" />
+        <figcaption>Simple CMS listing, creating, editing, and deleting blog posts</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <script>
+    const posts = [
+      {
+        _id: "67a1f001",
+        title: "Containerized Express 5 CMS",
+        author: "Avnish Bhatt",
+        content: "Backed by MongoDB with automatic JSON persistence fallback.",
+        createdAt: new Date().toISOString()
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function renderList(logMsg) {
+      const container = document.getElementById("cmsList");
+      if (!posts.length) {
+        container.innerHTML = `<div style="padding:0.8rem;border:1px solid var(--border);border-radius:8px;">No posts yet. Create one above!</div>`;
+      } else {
+        container.innerHTML = posts.map((p) => `
+          <div style="padding:0.9rem;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,0.02);">
+            <strong>${escapeHtml(p.title)}</strong> <span style="color:var(--muted);font-size:0.85rem;">by ${escapeHtml(p.author)} (${escapeHtml(p._id)})</span>
+            <p style="margin:0.4rem 0 0.6rem;">${escapeHtml(p.content)}</p>
+            <button class="btn btn-sm" onclick="viewPost('${p._id}')">GET /posts/${p._id}</button>
+            <button class="btn btn-sm" onclick="deletePost('${p._id}')">POST /posts/${p._id}/delete</button>
+          </div>
+        `).join("");
+      }
+      document.getElementById("cmsLog").textContent = logMsg + "\n\n" + JSON.stringify(posts, null, 2);
+    }
+
+    function listPosts() {
+      renderList("GET /posts -> 200 OK (sorted newest-first)");
+    }
+
+    function createPost() {
+      const title = document.getElementById("postTitle").value.trim();
+      const author = document.getElementById("postAuthor").value.trim() || "Avnish Bhatt";
+      const content = document.getElementById("postContent").value.trim();
+      if (!title || !content) {
+        document.getElementById("cmsLog").textContent = "POST /posts -> 400 Bad Request: Title, content, and author are required.";
+        return;
+      }
+      posts.unshift({
+        _id: Math.random().toString(16).slice(2, 10),
+        title,
+        author,
+        content,
+        createdAt: new Date().toISOString()
+      });
+      document.getElementById("postTitle").value = "";
+      document.getElementById("postContent").value = "";
+      renderList("POST /posts -> 302 Redirect /");
+    }
+
+    function viewPost(id) {
+      const found = posts.find((p) => p._id === id);
+      document.getElementById("cmsLog").textContent = `GET /posts/${id} -> 200 OK\n\n` + JSON.stringify(found, null, 2);
+    }
+
+    function deletePost(id) {
+      const idx = posts.findIndex((p) => p._id === id);
+      if (idx !== -1) posts.splice(idx, 1);
+      renderList(`POST /posts/${id}/delete -> 302 Redirect /`);
+    }
+
+    listPosts();
+  </script>
+</body>
+</html>
