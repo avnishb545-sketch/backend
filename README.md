@@ -7,8 +7,11 @@ layout: default
 **Author:** Avnish Bhatt ([@avnishb545-sketch](https://github.com/avnishb545-sketch))  
 **SAP / Roll No:** 590016871  
 **Course:** B.Tech CSE (5th Semester) | Backend Development (`CSFS3008P`) | UPES, Dehradun  
-**Live Portal:** [https://avnishb545-sketch.github.io/backend/](https://avnishb545-sketch.github.io/backend/)  
-**Repository:** [https://github.com/avnishb545-sketch/backend](https://github.com/avnishb545-sketch/backend)
+**Live Portal (Static Pages):** [https://avnishb545-sketch.github.io/backend/](https://avnishb545-sketch.github.io/backend/)  
+**Repository:** [https://github.com/avnishb545-sketch/backend](https://github.com/avnishb545-sketch/backend)  
+**Guides & Reports:** [EXECUTION_GUIDE.md](EXECUTION_GUIDE.md) | [RUNNING_EXPERIMENTS.md](RUNNING_EXPERIMENTS.md) | [VSCODE_RUN_GUIDE.md](VSCODE_RUN_GUIDE.md) | [TESTING_REPORT.md](TESTING_REPORT.md) | [render.yaml](render.yaml)
+
+> **Static Hosting vs. Local / Render Execution:** GitHub Pages hosts static HTML/CSS/JS showcases and documentation only—it cannot directly execute Node.js, Django, FastAPI, MongoDB, PostgreSQL, or Docker containers. Open the repository locally in **desktop VS Code** (`code .`) for Live Server or terminal execution, or deploy backend services via the multi-service [render.yaml](render.yaml) Blueprint.
 
 ---
 

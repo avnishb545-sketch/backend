@@ -30,19 +30,25 @@ class TaskModelAndCrudTests(TestCase):
         self.assertEqual(blank_res.status_code, 200)
         self.assertContains(blank_res, 'Please enter a valid task title.')
 
-        # Edit (Update title)
-        edit_page = self.client.get(reverse('edit_task', args=[task.id]))
-        self.assertEqual(edit_page.status_code, 200)
-        edit_res = self.client.post(reverse('edit_task', args=[task.id]), {'title': 'Build Updated To-Do App'})
-        self.assertRedirects(edit_res, reverse('task_list'))
-        task.refresh_from_db()
-        self.assertEqual(task.title, 'Build Updated To-Do App')
-
-        # Toggle completion (Update)
+        # Toggle completion (Update status)
         toggle_res = self.client.get(reverse('toggle_task', args=[task.id]))
         self.assertRedirects(toggle_res, reverse('task_list'))
         task.refresh_from_db()
         self.assertTrue(task.completed)
+
+        # Edit title (GET + invalid POST + valid POST)
+        edit_get = self.client.get(reverse('edit_task', args=[task.id]))
+        self.assertEqual(edit_get.status_code, 200)
+        self.assertContains(edit_get, 'Build To-Do App')
+
+        edit_blank = self.client.post(reverse('edit_task', args=[task.id]), {'title': '   '})
+        self.assertEqual(edit_blank.status_code, 200)
+        self.assertContains(edit_blank, 'Please enter a valid task title.')
+
+        edit_post = self.client.post(reverse('edit_task', args=[task.id]), {'title': 'Build Dockerized To-Do App'})
+        self.assertRedirects(edit_post, reverse('task_list'))
+        task.refresh_from_db()
+        self.assertEqual(task.title, 'Build Dockerized To-Do App')
 
         # Delete
         delete_res = self.client.get(reverse('delete_task', args=[task.id]))
@@ -52,6 +58,8 @@ class TaskModelAndCrudTests(TestCase):
     def test_missing_task_returns_404(self):
         res = self.client.get(reverse('toggle_task', args=[9999]))
         self.assertEqual(res.status_code, 404)
+        edit_res = self.client.get(reverse('edit_task', args=[9999]))
+        self.assertEqual(edit_res.status_code, 404)
 
     def test_static_css_is_discoverable(self):
         path = finders.find('todo/style.css')

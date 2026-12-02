@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Manual Pages trigger only — automatic branch pushes deploy via GitHub's built-in
+# "pages build and deployment" (respecting .nojekyll) so two workflows do not race.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

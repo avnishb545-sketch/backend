@@ -11,20 +11,15 @@ exclude:
   - LAB/django_todo_app/todo/templates/
   - LAB/django_todo_app/todo/migrations/
   # EJS view files - <% %> tags break Jekyll
-  - LAB/EXP1/views/
-  - LAB/Exp05-EJS-Templating/views/
+  - LAB/cms-lab/views/
   - LAB/NodeJS-Express-EJS/views/
   # node_modules in every sub-project
-  - LAB/EXP1/node_modules/
+  - LAB/cms-lab/node_modules/
   - LAB/Exp15-Realtime-Chat-SocketIO/node_modules/
   - LAB/NodeJS-Express-EJS/node_modules/
   - LAB/MongoDB-Auth/node_modules/
   - LAB/PostgreSQL/node_modules/
   - LAB/exp04-bootstrap-tailwind/node_modules/
-  - LAB/Exp04-Middleware/node_modules/
-  - LAB/Exp05-EJS-Templating/node_modules/
-  - LAB/Exp07-REST-API-and-Auth/node_modules/
-  - LAB/Exp09-11-Security-RateLimit-Deploy/node_modules/
   - LAB/exp05-js-arrays-objects-functions/node_modules/
   - LAB/exp07-08-es6-dom-events/node_modules/
   - LAB/Experiment09_11/node_modules/

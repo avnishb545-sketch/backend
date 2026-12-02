@@ -11,3 +11,34 @@ services:
         value: 3.12.0
       - key: PORT
         value: 10000
+
+  - type: web
+    name: avnish-exp12-express-ejs
+    runtime: node
+    rootDir: LAB/NodeJS-Express-EJS
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+
+  - type: web
+    name: avnish-exp15-django-todo
+    runtime: python
+    rootDir: LAB/django_todo_app
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput
+    startCommand: gunicorn todo_project.wsgi:application --bind 0.0.0.0:$PORT
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: "*"
+
+  - type: web
+    name: avnish-cms-lab
+    runtime: node
+    rootDir: LAB/cms-lab
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free

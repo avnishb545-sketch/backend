@@ -31,8 +31,21 @@
       <div class="hero-actions">
         <a class="btn btn-primary" href="todo/models.py">models.py</a>
         <a class="btn" href="todo/views.py">views.py</a>
+        <a class="btn" href="todo/urls.py">urls.py</a>
         <a class="btn" href="todo/tests.py">tests.py</a>
+        <a class="btn" href="Dockerfile">Dockerfile</a>
+        <a class="btn" href="docker-compose.yml">docker-compose.yml</a>
         <a class="btn" href="README.md">README.md</a>
+        <a class="btn" href="https://github.com/avnishb545-sketch/backend/tree/main/LAB/django_todo_app" target="_blank" rel="noopener">GitHub Source</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Live Django Deployment (Render Blueprint)</h2>
+      <p style="margin-top:0;color:var(--text-muted);">Configured in root <a href="../../render.yaml"><code>render.yaml</code></a> as service <code>avnish-exp15-django-todo</code> (Gunicorn + WhiteNoise static files + SQLite migrations). Deploy via Render Blueprints or run locally via Django / Docker.</p>
+      <div class="hero-actions" style="margin-top:0.5rem;">
+        <a class="btn btn-sm btn-primary" href="../../render.yaml">View render.yaml</a>
+        <a class="btn btn-sm" href="https://dashboard.render.com/blueprints" target="_blank" rel="noopener">Deploy on Render Dashboard &#8599;</a>
       </div>
     </section>
 
@@ -146,13 +159,17 @@ docker run -d --name django-todo -p 8080:8000 -v "${PWD}/docker-data:/app/data" 
     let djTasks = [
       { id: 1, title: "Configure STATICFILES_DIRS and modular partials", completed: true },
       { id: 2, title: "Register Task model in Django Admin", completed: true },
-      { id: 3, title: "Verify task_list, add_task, toggle_task, delete_task", completed: false }
+      { id: 3, title: "Verify task_list, add_task, edit_task, toggle_task, delete_task", completed: false }
     ];
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
     function renderDj() {
       document.getElementById("djList").innerHTML = djTasks.map(t => `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.7rem 0.9rem;background:var(--bg-code);border:1px solid var(--border);border-radius:8px;">
-          <span style="text-decoration:${t.completed ? "line-through" : "none"};color:${t.completed ? "var(--text-dim)" : "var(--text)"};">${t.title}</span>
+          <span style="text-decoration:${t.completed ? "line-through" : "none"};color:${t.completed ? "var(--text-dim)" : "var(--text)"};">${escapeHtml(t.title)}</span>
           <div style="display:flex;gap:0.4rem;">
+            <button class="btn btn-sm" onclick="djEdit(${t.id})">Edit</button>
             <button class="btn btn-sm" onclick="djToggle(${t.id})">${t.completed ? "Undo" : "Complete"}</button>
             <button class="btn btn-sm btn-danger" onclick="djDel(${t.id})">Delete</button>
           </div>
@@ -165,6 +182,15 @@ docker run -d --name django-todo -p 8080:8000 -v "${PWD}/docker-data:/app/data" 
       djTasks.unshift({ id: Date.now(), title: val, completed: false });
       document.getElementById("djInput").value = "";
       renderDj();
+    }
+    function djEdit(id) {
+      const target = djTasks.find(t => t.id === id);
+      if (!target) return;
+      const next = prompt("Edit task title:", target.title);
+      if (next !== null && next.trim()) {
+        target.title = next.trim();
+        renderDj();
+      }
     }
     function djToggle(id) {
       djTasks = djTasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);

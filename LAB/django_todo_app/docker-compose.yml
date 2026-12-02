@@ -1,0 +1,12 @@
+services:
+  django-todo:
+    build: .
+    container_name: django-todo
+    ports:
+      - "8080:8000"
+    environment:
+      - DB_PATH=/app/data/db.sqlite3
+      - DJANGO_DEBUG=False
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0,*
+    volumes:
+      - ./docker-data:/app/data
