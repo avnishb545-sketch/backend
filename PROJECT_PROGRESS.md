@@ -22,7 +22,6 @@
 
 ## Pending External / Host-Dependent Items
 
-1. **Git Commit & Push (Fixes GitHub Red Cross):** Commit and push synced local changes (including `.github/workflows/pages.yml` fix and `render.yaml` expansion) to `origin/main` after confirming repository/branch.
-2. **Render Blueprint Sync:** Open Render Dashboard Blueprints to deploy the newly added `avnish-exp12-express-ejs`, `avnish-exp15-django-todo`, and `avnish-cms-lab` services (`avnish-student-api` is already live and returning `200 OK`).
-3. **Docker Desktop Daemon:** Start Docker Desktop and run `docker build` / `docker run` / `docker compose up` for `LAB/django_todo_app/`, `LAB/cms-lab/`, `PBL/DockerAPI/`, and `Theory/Unit4-Docker-CICD-Monitoring/`.
-4. **PostgreSQL & MongoDB Services:** Run `Exp 14`, `Assignment 2`, `Theory Unit 2 SQL`, and `Exp 13A` against live local `psql` and `mongod`/`mongosh` services when available.
+1. **Render Blueprint Sync:** Open Render Dashboard Blueprints (`render.yaml`) to deploy the newly added `avnish-exp12-express-ejs`, `avnish-exp15-django-todo`, and `avnish-cms-lab` services (`avnish-student-api` is already live and returning `200 OK`).
+2. **Docker Desktop Daemon:** Start Docker Desktop and run `docker build` / `docker run` / `docker compose up` for `LAB/django_todo_app/`, `LAB/cms-lab/`, `PBL/DockerAPI/`, and `Theory/Unit4-Docker-CICD-Monitoring/`.
+3. **PostgreSQL & MongoDB Services:** Run `Exp 14`, `Assignment 2`, `Theory Unit 2 SQL`, and `Exp 13A` against live local `psql` and `mongod`/`mongosh` services when available.

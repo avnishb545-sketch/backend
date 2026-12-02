@@ -23,7 +23,7 @@
 | Experiment 15 | **PASS (Django/SQLite) / NOT TESTED (Docker)** | Django app starts, Add/Edit/Toggle/Delete CRUD works, static CSS works, SQLite `DB_PATH` persists across restarts; Docker image build/run **NOT TESTED** (Docker daemon off) |
 | VS Code instructions and links | **PASS** | Desktop VS Code instructions, GitHub source links, exact commands, and [EXECUTION_GUIDE.md](EXECUTION_GUIDE.md) added across portals and project pages; 0 broken relative links across 75 HTML/MD files |
 | Live Server links | **PASS** | Applicable static modules (`Exp 01–08`, `Assignment 1`) mapped to valid `http://127.0.0.1:5500/...` paths; non-static backends explicitly marked Not Applicable |
-| GitHub Pages deployment | **NOT TESTED** | Local edits have not yet been committed/pushed to `origin/main` pending final review/confirmation |
+| GitHub Pages deployment | **PASS** | Commit `0a87f13` passed `Backend Coursework CI` + `pages build and deployment`; all 8 portal URLs returned HTTP `200 OK` |
 
 ---
 
@@ -95,12 +95,12 @@ cd LAB/MongoDB-Auth && npm start
 mongosh product_db ASSIGNMENTS/Assignment2/mongo_comparison.js
 ```
 
-### 4. GitHub Actions Red Cross & Pages Deployment — Root Cause Found & Fixed Locally / Remote NOT TESTED Yet
+### 4. GitHub Actions Red Cross & Pages Deployment — PASS (Fixed)
 - **Why commit `794f248` showed a red cross (`X`) on GitHub:**
   - `Backend Coursework CI` (`46708084900`) **PASSED** and `pages build and deployment` (`46708081735`) **PASSED** (GitHub Pages is set to deploy from branch `main`).
   - `.github/workflows/pages.yml` (`Deploy to GitHub Pages`, run `46708084966`) **FAILED** on step 5 (`Deploy to GitHub Pages`) because it ALSO triggered on `push: branches: [main]` and raced/conflicted with GitHub's built-in branch deployment.
 - **What was changed:** Updated `.github/workflows/pages.yml` to `workflow_dispatch:` only so `push` to `main` runs `Backend Coursework CI` + `pages build and deployment` (respecting `.nojekyll`) without duplicate deployment conflicts.
-- **What remains:** Commit and push local changes to `origin/main` (if desired) and verify the green checkmark and updated GitHub Pages site (`https://avnishb545-sketch.github.io/backend/`).
+- **Verified result on `0a87f13`:** Both `Backend Coursework CI` (`46802727968`) and `pages build and deployment` (`46802726568`) completed with `success`, and all 8 live portal URLs returned HTTP `200 OK`.
 
 ### 5. Render Live Server Blueprint (`render.yaml`)
 - **Live verified service:** `https://avnish-student-api.onrender.com/health` returned `HTTP/1.1 200 OK` (`{"status":"healthy","students_count":1}`).
